@@ -10,7 +10,7 @@ import java.util.List;
 
 public class CardThreadFunction implements ThreadFunction {
     private final List<AbstractCard> storedCards = new ArrayList<>();
-    private final ThreadCardPlayback playback = new ThreadCardPlayback();
+    protected final ThreadCardPlayback playback = new ThreadCardPlayback();
 
     public CardThreadFunction(AbstractCard card) {
         this(Collections.singletonList(card));
@@ -65,4 +65,7 @@ public class CardThreadFunction implements ThreadFunction {
         return this.playback.isPending(player);
     }
 
+    protected final void clearStoredCards() {
+        this.storedCards.clear();
+    }
 }

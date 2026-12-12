@@ -22,10 +22,9 @@ public class ThreadCommandAction extends AbstractGameAction {
 
     @Override
     public void update() {
-        if (!(this.target instanceof AbstractPlayer) || this.target.isDeadOrEscaped()) {
-            this.isDone = true;
-            return;
-        }
+        if (this.isDone) { return; }
+        this.isDone = true;
+        if (!(this.target instanceof AbstractPlayer) || this.target.isDeadOrEscaped()) { return; }
 
         AbstractPlayer player = (AbstractPlayer) this.target;
         ThreadNetwork network = ThreadNetwork.forPlayer(player);
@@ -33,11 +32,20 @@ public class ThreadCommandAction extends AbstractGameAction {
             case TRIGGER_ALL_DESTRUCT_EFFECTS:
                 network.triggerAllDestructEffects();
                 break;
+            case TRIGGER_LEFTMOST_DESTRUCT_EFFECT:
+                network.triggerLeftmostDestructEffect();
+                break;
+            case ROTATE_LEFT_TO_RIGHT:
+                network.rotateLeftToRight();
+                break;
             case TRIGGER_ALL_END_OF_TURN_EFFECTS:
                 network.triggerAllEndOfTurnEffects();
                 break;
             case CREATE_EMPTY_MUTABLE:
                 network.createEmptyMutableSlot();
+                break;
+            case LOSE_SLOT_CREATE_MUTABLE:
+                network.loseSlotAndCreateMutableThread();
                 break;
             case INSTALL_READ_ONLY:
                 network.installReadOnly(this.function);
@@ -45,18 +53,17 @@ public class ThreadCommandAction extends AbstractGameAction {
             case MOUNT_MUTABLE:
                 network.mountMutable(this.function);
                 break;
-            default:
-                break;
         }
-
-        this.isDone = true;
     }
 
     public enum Command {
         CREATE_EMPTY_MUTABLE,
+        LOSE_SLOT_CREATE_MUTABLE,
         INSTALL_READ_ONLY,
         MOUNT_MUTABLE,
         TRIGGER_ALL_DESTRUCT_EFFECTS,
+        TRIGGER_LEFTMOST_DESTRUCT_EFFECT,
+        ROTATE_LEFT_TO_RIGHT,
         TRIGGER_ALL_END_OF_TURN_EFFECTS
     }
 }

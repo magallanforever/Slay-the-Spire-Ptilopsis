@@ -25,7 +25,7 @@ foreach ($language in @('ZHS', 'ENG')) {
                 throw "Card descriptions must use Arabic numerals: $($card.Name)"
             }
             foreach ($token in [regex]::Matches($description, '!([^!]+)!')) {
-                if ($token.Groups[1].Value -notin @('Ptilopsis:D', 'Ptilopsis:B', 'Ptilopsis:M')) {
+                if ($token.Groups[1].Value -notin @('Ptilopsis:D', 'Ptilopsis:B', 'Ptilopsis:M', 'Ptilopsis:T')) {
                     throw "Unregistered card number variable: $($token.Value)"
                 }
             }

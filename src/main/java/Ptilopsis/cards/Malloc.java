@@ -16,7 +16,10 @@ public class Malloc extends AbstractPtilopsisCard {
 
     @Override
     public void use(AbstractPlayer player, AbstractMonster monster) {
-        addToBot(new MallocAction(player, this.energyOnUse, this.upgraded, this.freeToPlayOnce));
+        // A generated 0-cost malloc uses the current energy as X without spending it.
+        boolean fixedFree = this.cost == 0;
+        addToBot(new MallocAction(player, fixedFree ? -1 : this.energyOnUse, this.upgraded,
+                fixedFree || this.freeToPlayOnce));
     }
 
     @Override

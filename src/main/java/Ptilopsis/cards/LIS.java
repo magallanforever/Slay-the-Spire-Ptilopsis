@@ -1,12 +1,10 @@
 package Ptilopsis.cards;
 
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
-import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
 import Ptilopsis.Ptilopsis;
-import Ptilopsis.powers.MasterTheoremPower;
 
 public class LIS extends AbstractPtilopsisCard {
     public static final String ID = Ptilopsis.makeID(LIS.class.getSimpleName());
@@ -20,12 +18,7 @@ public class LIS extends AbstractPtilopsisCard {
     @Override
     public void use(AbstractPlayer player, AbstractMonster monster) {
         dealDamage(player, monster, AbstractGameAction.AttackEffect.SLASH_HORIZONTAL);
-        addToBot(new ApplyPowerAction(
-                monster,
-                player,
-                new MasterTheoremPower(monster, player, this.magicNumber),
-                this.magicNumber
-        ));
+        applyMasterTheorem(player, monster);
     }
 
     @Override

@@ -30,7 +30,12 @@ public final class ThreadCardPlayback {
         queue(player, templates, true);
     }
 
-    private void queue(AbstractPlayer player, List<AbstractCard> templates, boolean destruction) {
+    /** A card-play event may legitimately respond to this thread's own construction card. */
+    public void playTriggered(AbstractPlayer player, List<AbstractCard> templates) {
+        queue(player, templates, true);
+    }
+
+    private void queue(AbstractPlayer player, List<AbstractCard> templates, boolean allowReentry) {
         if (player == null || player.isDeadOrEscaped()
                 || AbstractDungeon.getMonsters().areMonstersBasicallyDead()) {
             return;
@@ -38,7 +43,7 @@ public final class ThreadCardPlayback {
         Set<ThreadCardPlayback> ancestors = player.cardInUse == null
                 ? new HashSet<>() : new HashSet<>(Origin.ancestors.get(player.cardInUse));
         // Allow separate triggers, but stop a replay chain from calling itself recursively.
-        if (!ancestors.add(this) && !destruction) {
+        if (!ancestors.add(this) && !allowReentry) {
             return;
         }
         this.queuedCards.removeIf(card -> !isPending(player, card));
@@ -75,6 +80,6 @@ public final class ThreadCardPlayback {
 
     @SpirePatch(clz = AbstractCard.class, method = SpirePatch.CLASS)
     public static class Origin {
-        public static final SpireField<Set<ThreadCardPlayback>> ancestors = new SpireField<>(HashSet::new);
+        public static SpireField<Set<ThreadCardPlayback>> ancestors = new SpireField<>(HashSet::new);
     }
 }

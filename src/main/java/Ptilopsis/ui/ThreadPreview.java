@@ -1,5 +1,6 @@
 package Ptilopsis.ui;
 
+import Ptilopsis.cards.GoldCardVariable;
 import Ptilopsis.threads.ThreadFunction;
 import basemod.helpers.CardPowerTip;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -31,10 +32,10 @@ public final class ThreadPreview {
             effect += ThreadUiText.expiresAfterPlayback();
         }
         String body = ThreadUiText.effectsBody(describe(this.constructCards), effect,
-                describe(this.destructCards), this.function.runsAtStartOfTurn());
+                describe(this.destructCards), this.function.runsAtStartOfTurn(), this.function.runsOnCardPlay());
         String note = this.function.getPreviewNote();
         if (!note.isEmpty()) {
-            body += " NL " + plainKeywords(note);
+            body += " NL " + ThreadUiText.plainKeywords(note);
         }
         String title = this.mutable ? ThreadUiText.mutableTitle() : this.function.getDisplayName();
         ArrayList<PowerTip> tips = new ArrayList<>();
@@ -59,16 +60,16 @@ public final class ThreadPreview {
         for (AbstractCard card : cards) {
             // Only fixed effect cards are summarized; mounted cards retain their native card view.
             card.applyPowers();
-            descriptions.add(plainKeywords(card.rawDescription)
+            String description = ThreadUiText.plainKeywords(card.rawDescription);
+            if (description.contains("!Ptilopsis:T!")) {
+                description = description.replace("!Ptilopsis:T!", "#y" + GoldCardVariable.theoremAmount(card));
+            }
+            descriptions.add(description
                     .replace("!Ptilopsis:B!", "#y" + card.block)
                     .replace("!Ptilopsis:D!", "#y" + card.damage)
                     .replace("!Ptilopsis:M!", "#y" + card.magicNumber)
                     .replace(" NL ", " "));
         }
         return String.join(" ", descriptions);
-    }
-
-    private static String plainKeywords(String text) {
-        return text.replace("ptilopsis:", "").replace('_', ' ');
     }
 }

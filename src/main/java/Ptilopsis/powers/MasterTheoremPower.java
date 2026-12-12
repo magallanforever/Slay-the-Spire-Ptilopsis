@@ -8,6 +8,7 @@ import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.PowerStrings;
 import com.megacrit.cardcrawl.powers.AbstractPower;
+import com.megacrit.cardcrawl.powers.FocusPower;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
 
 public class MasterTheoremPower extends AbstractPower {
@@ -25,6 +26,21 @@ public class MasterTheoremPower extends AbstractPower {
         this.amount = amount;
         loadRegion("poison");
         updateDescription();
+    }
+
+    public static int applicationAmount(AbstractCreature source, int baseAmount) {
+        if (source == null) { return Math.max(0, baseAmount); }
+        AbstractPower focus = source.getPower(FocusPower.POWER_ID);
+        AbstractPower constant = source.getPower(BigConstantPower.POWER_ID);
+        long stacks = Math.max(0L, (long) baseAmount + (focus == null ? 0 : focus.amount));
+        int doublings = constant == null ? 0 : Math.max(0, constant.amount);
+        // Saturate before returning to the game's int stack counts.
+        return (int) Math.min(Integer.MAX_VALUE, stacks << Math.min(31, doublings));
+    }
+
+    @Override
+    public void stackPower(int stackAmount) {
+        super.stackPower(Math.min(stackAmount, Integer.MAX_VALUE - this.amount));
     }
 
     @Override
@@ -62,7 +78,7 @@ public class MasterTheoremPower extends AbstractPower {
         }
 
         flashWithoutSound();
-        this.amount = (this.amount + 1) / 2;
+        this.amount -= this.amount / 2;
         updateDescription();
     }
 

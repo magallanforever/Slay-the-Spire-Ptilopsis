@@ -199,6 +199,13 @@ public class ThreadCombatTest {
         SilenceTest.run(player);
         CardInteractionTest.run(player);
         FFTTest.run(player);
+        ThreadExpansionTest.run(player);
+        DelayCompensationTest.run(player);
+        StaticPulseTest.run(player);
+        CipherThreadTest.run(player);
+        CommonCardBatchTest.run(player);
+        BlueCardBatchTest.run();
+        RhineLabGoldCardTest.run();
         testStun();
         testBloodBrainBarrier();
         System.out.println("thread_combat_ok");
@@ -536,8 +543,8 @@ public class ThreadCombatTest {
         @Override public long play(String key, float pitchVariation) { return 0L; }
     }
 
-    private static class ProbeOrbPlayer extends PtilopsisCharacter {
-        private ProbeOrbPlayer() { super("probe"); }
+    static class ProbeOrbPlayer extends PtilopsisCharacter {
+        ProbeOrbPlayer() { super("probe"); }
         @Override public void channelOrb(AbstractOrb orb) {
             super.channelOrb(orb);
             // The headless runner does not inject ModTheSpire patches.

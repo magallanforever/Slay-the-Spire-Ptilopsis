@@ -1,4 +1,40 @@
 {
+  "Ptilopsis:MayerPower": {
+    "NAME": "梅尔",
+    "DESCRIPTIONS": ["回合开始时，ptilopsis:构造 #y", " 个 ptilopsis:咪波 ptilopsis:线程 。"]
+  },
+  "Ptilopsis:ClockSyncPower": {
+    "NAME": "时钟同步",
+    "DESCRIPTIONS": ["每当你 ptilopsis:构造 1 个固定 ptilopsis:线程 ，获得 #y", " 点 格挡 。"]
+  },
+  "Ptilopsis:BigConstantPower": {
+    "NAME": "大常数",
+    "DESCRIPTIONS": ["每层大常数都会使你新施加的主定理层数翻倍。"]
+  },
+  "Ptilopsis:RandomFormPower": {
+    "NAME": "随机形态",
+    "DESCRIPTIONS": ["每回合开始时，用普通抽牌将手牌补到 10 张。回合结束时，将随机本职业攻击、技能、能力牌各 #y", " 张洗入抽牌堆。它们的费用为 0，并获得消耗。"]
+  },
+  "Ptilopsis:AsymmetricEncryptionPower": {
+    "NAME": "非对称加密",
+    "DESCRIPTIONS": ["本场战斗，当前及后续构造的加密／解密线程均为升级版，初始值增加 3。保留已有成长，不能重复升级。"]
+  },
+  "Ptilopsis:EncryptionGrowth": {
+    "NAME": "加密成长",
+    "DESCRIPTIONS": ["本场战斗所有加密的基础伤害增加 #y", "。新构造的加密继承此成长。"]
+  },
+  "Ptilopsis:DecryptionGrowth": {
+    "NAME": "解密成长",
+    "DESCRIPTIONS": ["本场战斗所有解密的基础格挡增加 #y", "。新构造的解密继承此成长。"]
+  },
+  "Ptilopsis:StaticPulsePower": {
+    "NAME": "静态脉冲",
+    "DESCRIPTIONS": ["本回合，接下来打出 1 张牌后抽 #y", " 张非技能牌，再打出 1 张牌后抽 #y", " 张非技能牌，交替重复。"]
+  },
+  "Ptilopsis:DelayCompensationPower": {
+    "NAME": "延迟补偿",
+    "DESCRIPTIONS": ["接下来 #y", " 个回合开始时，从抽牌堆额外抽取 1 张能力牌。再次获得此效果时延长持续回合数。"]
+  },
   "Ptilopsis:FreePowerCardsPower": {
     "NAME": "启动智慧",
     "DESCRIPTIONS": ["本回合接下来打出的 #y", " 张能力牌费用为 0。"]

@@ -1,6 +1,7 @@
 package Ptilopsis.cards;
 
 import Ptilopsis.Ptilopsis;
+import Ptilopsis.powers.MasterTheoremPower;
 import basemod.BaseMod;
 import basemod.abstracts.DynamicVariable;
 import basemod.helpers.dynamicvariables.BlockVariable;
@@ -9,6 +10,7 @@ import basemod.helpers.dynamicvariables.MagicNumberVariable;
 import com.badlogic.gdx.graphics.Color;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.core.Settings;
+import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 
 /** Mod-local aliases preserve native values and use gold in every display state. */
 public final class GoldCardVariable extends DynamicVariable {
@@ -22,6 +24,18 @@ public final class GoldCardVariable extends DynamicVariable {
         BaseMod.addDynamicVariable(new GoldCardVariable(new DamageVariable()));
         BaseMod.addDynamicVariable(new GoldCardVariable(new BlockVariable()));
         BaseMod.addDynamicVariable(new GoldCardVariable(new MagicNumberVariable()));
+        BaseMod.addDynamicVariable(new GoldCardVariable(new MagicNumberVariable() {
+            @Override public String key() { return "T"; }
+            @Override public int value(AbstractCard card) { return theoremAmount(card); }
+            @Override public boolean isModified(AbstractCard card) {
+                return super.isModified(card) || value(card) != baseValue(card);
+            }
+        }));
+    }
+
+    public static int theoremAmount(AbstractCard card) {
+        return MasterTheoremPower.applicationAmount(
+                CombatCardCounter.isCombatActive() ? AbstractDungeon.player : null, card.magicNumber);
     }
 
     @Override public String key() { return Ptilopsis.makeID(this.delegate.key()); }

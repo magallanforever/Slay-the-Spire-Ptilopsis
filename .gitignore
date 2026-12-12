@@ -13,10 +13,19 @@ release.properties
 
 # Local behavior-check and inspection output
 .tmp/
+analysis/
 sendToDevs/
+preferences/
+saves/
+runs/
 *.log
 *.log.zip
 info.displayconfig
+steam_appid.txt
+
+# Python cache
+__pycache__/
+*.py[cod]
 
 # IDE and editor state
 .vscode/
@@ -30,6 +39,7 @@ info.displayconfig
 .agent/
 .agents/
 .codex/
+.gemini/
 
 # OS files
 .DS_Store
@@ -45,3 +55,6 @@ desktop.ini
 
 # Keep Maven wrapper JAR trackable if one is added later.
 !.mvn/wrapper/maven-wrapper.jar
+
+# Steam workshop file folder
+workshop/

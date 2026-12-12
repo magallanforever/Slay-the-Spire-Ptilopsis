@@ -1,8 +1,6 @@
 package Ptilopsis.cards;
 
 import Ptilopsis.Ptilopsis;
-import Ptilopsis.powers.MasterTheoremPower;
-import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
@@ -18,8 +16,7 @@ public class OverflowCheck extends AbstractPtilopsisCard {
     @Override
     public void use(AbstractPlayer player, AbstractMonster monster) {
         gainBlock(player);
-        addToBot(new ApplyPowerAction(monster, player,
-                new MasterTheoremPower(monster, player, this.magicNumber), this.magicNumber));
+        applyMasterTheorem(player, monster);
     }
 
     @Override

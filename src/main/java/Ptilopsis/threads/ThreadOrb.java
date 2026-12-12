@@ -2,6 +2,7 @@ package Ptilopsis.threads;
 
 import Ptilopsis.Ptilopsis;
 import Ptilopsis.actions.ManualMountAction;
+import Ptilopsis.powers.ClockSyncPower;
 import Ptilopsis.ui.ThreadUiText;
 import Ptilopsis.ui.ThreadPreview;
 import com.badlogic.gdx.Gdx;
@@ -20,6 +21,7 @@ import com.megacrit.cardcrawl.helpers.PowerTip;
 import com.megacrit.cardcrawl.helpers.TipHelper;
 import com.megacrit.cardcrawl.helpers.input.InputHelper;
 import com.megacrit.cardcrawl.orbs.AbstractOrb;
+import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
 import com.megacrit.cardcrawl.ui.panels.EnergyPanel;
 import com.megacrit.cardcrawl.vfx.ThoughtBubble;
@@ -60,8 +62,15 @@ public class ThreadOrb extends AbstractOrb {
 
     public void onChannel(AbstractPlayer player) {
         if (this.pendingConstruct) {
+            boolean constructsFixedThread = !this.mutable && this.function != null;
             this.pendingConstruct = false;
             this.function.onConstruct(player);
+            if (constructsFixedThread) {
+                AbstractPower power = player.getPower(ClockSyncPower.POWER_ID);
+                if (power instanceof ClockSyncPower) {
+                    ((ClockSyncPower) power).onFixedThreadConstructed();
+                }
+            }
         }
         player.hand.applyPowers();
     }
@@ -109,6 +118,12 @@ public class ThreadOrb extends AbstractOrb {
     public void triggerDestructEffect(AbstractPlayer player) {
         if (this.function != null) {
             this.function.triggerDestructEffect(player);
+        }
+    }
+
+    public void onCardPlayed(AbstractPlayer player, com.megacrit.cardcrawl.cards.AbstractCard card, int count) {
+        if (this.function != null) {
+            this.function.onCardPlayed(player, card, count);
         }
     }
 

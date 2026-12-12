@@ -1,5 +1,6 @@
 package Ptilopsis.cards;
 
+import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
 
@@ -19,5 +20,18 @@ final class CombatCardCounter {
             return 0;
         }
         return AbstractDungeon.actionManager.cardsPlayedThisCombat.size();
+    }
+
+    static int powersPlayedThisCombat() {
+        if (!isCombatActive()) {
+            return 0;
+        }
+        int count = 0;
+        for (AbstractCard card : AbstractDungeon.actionManager.cardsPlayedThisCombat) {
+            if (card.type == AbstractCard.CardType.POWER) {
+                count++;
+            }
+        }
+        return count;
     }
 }

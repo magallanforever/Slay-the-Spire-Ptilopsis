@@ -1,9 +1,14 @@
 package Ptilopsis.ui;
 
+import Ptilopsis.Ptilopsis;
 import com.megacrit.cardcrawl.core.Settings;
 
 public final class ThreadUiText {
     private ThreadUiText() {
+    }
+
+    public static String plainKeywords(String text) {
+        return text.replace(Ptilopsis.keywordID(""), "").replace('_', ' ');
     }
 
     public static String selectCardPrompt(int energyCost) {
@@ -31,8 +36,15 @@ public final class ThreadUiText {
     }
 
     public static String effectsBody(String construct, String function, String destruct, boolean atStart) {
+        return effectsBody(construct, function, destruct, atStart, false);
+    }
+
+    public static String effectsBody(String construct, String function, String destruct, boolean atStart, boolean onCardPlay) {
         String timing = isChinese() ? (atStart ? "回合开始，" : "回合结束，")
                 : (atStart ? "At turn start: " : "At turn end: ");
+        if (onCardPlay) {
+            timing = "";
+        }
         return (isChinese() ? "构造：" : "Construct: ") + orNone(construct)
                 + " NL " + (isChinese() ? "函数：" : "Function: ")
                 + (function.isEmpty() ? orNone(function) : timing + function)

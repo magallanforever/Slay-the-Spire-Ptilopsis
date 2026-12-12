@@ -8,7 +8,7 @@ public class ReadOnlyThread extends AbstractThreadEffectCard {
     public static final String ID = Ptilopsis.makeID(ReadOnlyThread.class.getSimpleName());
 
     public ReadOnlyThread() {
-        super(ID, 1, CardRarity.BASIC, InstallMode.READ_ONLY);
+        super(ID, 1, CardRarity.BASIC);
         this.block = this.baseBlock = 3;
         this.magicNumber = this.baseMagicNumber = 1;
         this.selfRetain = true;

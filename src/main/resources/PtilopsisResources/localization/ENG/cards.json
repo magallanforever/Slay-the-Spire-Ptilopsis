@@ -1,4 +1,116 @@
 {
+  "Ptilopsis:DistributedStrike": {
+    "NAME": "Distributed Strike",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage !Ptilopsis:M! times. NL Hits 1 additional time for each Power card played this combat."
+  },
+  "Ptilopsis:StackOverflow": {
+    "NAME": "Stack Overflow",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL ptilopsis:Destruct your leftmost ptilopsis:Thread. If successful, repeat the damage once."
+  },
+  "Ptilopsis:RecursiveSpread": {
+    "NAME": "Recursive Spread",
+    "DESCRIPTION": "Apply half the target's ptilopsis:master_theorem stacks, rounded down, to each other living enemy. NL If only the target is alive, increase its stacks by 50%, rounded up. NL Exhaust",
+    "UPGRADE_DESCRIPTION": "Apply the target's ptilopsis:master_theorem stack count to each other living enemy. NL If only the target is alive, double its stacks. NL Exhaust"
+  },
+  "Ptilopsis:ClockSync": {
+    "NAME": "Clock Sync",
+    "DESCRIPTION": "Gain !Ptilopsis:M! Focus immediately. NL Gain 3 Block whenever you ptilopsis:Construct a fixed ptilopsis:Thread.",
+    "UPGRADE_DESCRIPTION": "Gain !Ptilopsis:M! Focus immediately. NL Gain 4 Block whenever you ptilopsis:Construct a fixed ptilopsis:Thread."
+  },
+  "Ptilopsis:BigConstant": {
+    "NAME": "Big Constant",
+    "DESCRIPTION": "Whenever you apply ptilopsis:Master_Theorem, double the stacks applied.",
+    "UPGRADE_DESCRIPTION": "Innate. NL Whenever you apply ptilopsis:Master_Theorem, double the stacks applied."
+  },
+  "Ptilopsis:RandomForm": {
+    "NAME": "Random Form",
+    "DESCRIPTION": "At the start of each turn, draw until you have 10 cards in hand. NL At the end of your turn, shuffle 2 random Attacks, 2 Skills and 2 Powers of your character into your draw pile. They cost 0 and Exhaust."
+  },
+  "Ptilopsis:AsymmetricEncryption": {
+    "NAME": "Asymmetric Encryption",
+    "DESCRIPTION": "Upgrade all current and future ptilopsis:Encryption and ptilopsis:Decryption Threads this combat, increasing their initial values by 3."
+  },
+  "Ptilopsis:UltimateExploit": {
+    "NAME": "Ultimate Exploit",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Apply !Ptilopsis:T! ptilopsis:Master_Theorem. NL Gain !Ptilopsis:B! Block. NL Construct 1 ptilopsis:Encryption and 1 ptilopsis:Decryption fixed Thread."
+  },
+  "Ptilopsis:SSHProtocol": {
+    "NAME": "SSH Protocol",
+    "DESCRIPTION": "Construct !Ptilopsis:M! ptilopsis:Encryption or ptilopsis:Decryption fixed Threads, choosing each time. NL Exhaust.",
+    "UPGRADE_DESCRIPTION": "Construct !Ptilopsis:M! ptilopsis:Encryption or ptilopsis:Decryption fixed Threads, choosing each time.",
+    "EXTENDED_DESCRIPTION": ["Choose an Encryption or Decryption Thread to construct"]
+  },
+  "Ptilopsis:SqrtDecomposition": {
+    "NAME": "Square Root Decomposition",
+    "DESCRIPTION": "If only 1 enemy is alive, deal !Ptilopsis:D! damage to it. NL If at least 2 enemies are alive, deal !Ptilopsis:M! damage to ALL enemies."
+  },
+  "Ptilopsis:HardwareInterrupt": {
+    "NAME": "Hardware Interrupt",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Trigger your leftmost ptilopsis:Thread's ptilopsis:Destruct effect 1 time."
+  },
+  "Ptilopsis:HashCollision": {
+    "NAME": "Hash Collision",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Activate ptilopsis:Encryption !Ptilopsis:M! times."
+  },
+  "Ptilopsis:BranchPruning": {
+    "NAME": "Branch Pruning",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Increase this attack's base damage by 1 for each stack of ptilopsis:Master_Theorem on the target."
+  },
+  "Ptilopsis:ContextSwitch": {
+    "NAME": "Context Switch",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Move your leftmost ptilopsis:Thread to the right end. NL Draw 1 card."
+  },
+  "Ptilopsis:GarbageCollection": {
+    "NAME": "Garbage Collection",
+    "DESCRIPTION": "ptilopsis:Destruct your leftmost ptilopsis:Thread. If you do, gain !Ptilopsis:M! Energy. NL Draw 1 card."
+  },
+  "Ptilopsis:HashSalt": {
+    "NAME": "Hash Salting",
+    "DESCRIPTION": "Activate ptilopsis:Encryption or ptilopsis:Decryption !Ptilopsis:M! times, choosing each time.",
+    "EXTENDED_DESCRIPTION": ["Choose Encryption or Decryption"]
+  },
+  "Ptilopsis:Encryption": {
+    "NAME": "Encryption",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to a random enemy. NL Increase the base damage of all Encryption effects by 1 this combat."
+  },
+  "Ptilopsis:Decryption": {
+    "NAME": "Decryption",
+    "DESCRIPTION": "Gain !Ptilopsis:B! Block. NL Increase the base Block of all Decryption effects by 1 this combat."
+  },
+  "Ptilopsis:StaticPulse": {
+    "NAME": "Static Pulse",
+    "DESCRIPTION": "Shuffle all non-Skill cards from your discard pile and hand into your draw pile. NL Skills in your hand cost 0 this turn. NL Whenever you play 2 cards this turn, draw 1 non-Skill card. NL Exhaust.",
+    "UPGRADE_DESCRIPTION": "Shuffle all non-Skill cards from your discard pile and hand into your draw pile. NL Skills in your hand cost 0 this turn. NL Whenever you play 2 cards this turn, draw 1 non-Skill card."
+  },
+  "Ptilopsis:MemoryCheck": {
+    "NAME": "Virtual Memory",
+    "DESCRIPTION": "Gain !Ptilopsis:M! ptilopsis:Thread slots. NL ptilopsis:Construct 2 empty mutable ptilopsis:Threads."
+  },
+  "Ptilopsis:DelayCompensation": {
+    "NAME": "Delay Compensation",
+    "DESCRIPTION": "Exhaust. NL Shuffle 3 random Powers of your character into your draw pile. They cost 1 less this combat. NL At the start of your next 3 turns, draw 1 additional Power from your draw pile."
+  },
+  "Ptilopsis:MemoryExpansion": {
+    "NAME": "Memory Expansion",
+    "DESCRIPTION": "Exhaust. NL Lose 1 ptilopsis:Thread slot. NL ptilopsis:Construct 1 empty mutable ptilopsis:Thread.",
+    "UPGRADE_DESCRIPTION": "Lose 1 ptilopsis:Thread slot. NL ptilopsis:Construct 1 empty mutable ptilopsis:Thread."
+  },
+  "Ptilopsis:EmergencyOverload": {
+    "NAME": "Emergency Overload",
+    "DESCRIPTION": "Exhaust. NL ptilopsis:Construct 1 fixed ptilopsis:Thread. NL ptilopsis:Construct: Gain !Ptilopsis:B! Block for each enemy. NL ptilopsis:Function: When you play your 3rd card each turn, discard 1 random card. NL ptilopsis:Destruct: Draw 2 cards."
+  },
+  "Ptilopsis:OverloadGuard": {
+    "NAME": "Overload Guard",
+    "DESCRIPTION": "Gain !Ptilopsis:B! Block for each enemy."
+  },
+  "Ptilopsis:OverloadDiscard": {
+    "NAME": "Overload Cost",
+    "DESCRIPTION": "When you play your 3rd card each turn, discard 1 random card."
+  },
+  "Ptilopsis:OverloadDraw": {
+    "NAME": "Overload Release",
+    "DESCRIPTION": "Draw 2 cards."
+  },
   "Ptilopsis:FFT": {
     "NAME": "FFT",
     "DESCRIPTION": "From left to right, deal !Ptilopsis:M! × i damage to enemy i. NL i starts at 1."
@@ -10,8 +122,8 @@
   },
   "Ptilopsis:Malloc": {
     "NAME": "malloc",
-    "DESCRIPTION": "Exhaust. NL ptilopsis:Construct #yX empty Mutable ptilopsis:Threads.",
-    "UPGRADE_DESCRIPTION": "Exhaust. NL ptilopsis:Construct #yX empty Mutable ptilopsis:Threads. NL If #yX is at least 1, gain [E]."
+    "DESCRIPTION": "Exhaust. NL ptilopsis:Construct X empty Mutable ptilopsis:Threads.",
+    "UPGRADE_DESCRIPTION": "Exhaust. NL ptilopsis:Construct X empty Mutable ptilopsis:Threads. NL If X is at least 1, gain [E]."
   },
   "Ptilopsis:Silence": {
     "NAME": "Silence",
@@ -24,6 +136,27 @@
     "DESCRIPTION": "Deal !Ptilopsis:D! damage 3 times. NL ptilopsis:Stun the target. NL ptilopsis:Construct 1 ptilopsis:Calcification ptilopsis:Thread.",
     "UPGRADE_DESCRIPTION": "Deal !Ptilopsis:D! damage 3 times. NL ptilopsis:Stun the target. NL ptilopsis:Construct 1 ptilopsis:Calcification+ ptilopsis:Thread."
   },
+  "Ptilopsis:Ifrit": {
+    "NAME": "Ifrit",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply 2 Vulnerable to ALL surviving enemies. NL ptilopsis:Construct 1 fixed ptilopsis:scorched_earth ptilopsis:Thread.",
+    "UPGRADE_DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply 2 Vulnerable to ALL surviving enemies. NL ptilopsis:Construct 1 fixed ptilopsis:scorched_earth+ ptilopsis:Thread."
+  },
+  "Ptilopsis:ScorchedEarth": {
+    "NAME": "Scorched Earth",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies."
+  },
+  "Ptilopsis:ScorchedEarthRelease": {
+    "NAME": "Scorched Earth Eruption",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply 2 Vulnerable to ALL surviving enemies."
+  },
+  "Ptilopsis:Mayer": {
+    "NAME": "Mayer",
+    "DESCRIPTION": "ptilopsis:Construct 1 fixed ptilopsis:Meebo ptilopsis:Thread in each empty slot. NL At the start of each turn, ptilopsis:Construct 1 more ptilopsis:Meebo."
+  },
+  "Ptilopsis:MeeboExplosion": {
+    "NAME": "Meebo",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply 1 Weak to ALL surviving enemies."
+  },
   "Ptilopsis:CalcificationGuard": {
     "NAME": "Calcification",
     "DESCRIPTION": "Gain !Ptilopsis:B! Block.",
@@ -35,7 +168,7 @@
   },
   "Ptilopsis:OverflowCheck": {
     "NAME": "Overflow Check",
-    "DESCRIPTION": "Gain !Ptilopsis:B! Block. NL Apply !Ptilopsis:M! ptilopsis:Master_Theorem."
+    "DESCRIPTION": "Gain !Ptilopsis:B! Block. NL Apply !Ptilopsis:T! ptilopsis:Master_Theorem."
   },
   "Ptilopsis:MedicalInstruction": {
     "NAME": "Medic: Instruction",
@@ -65,19 +198,19 @@
   "Ptilopsis:BloodBrainBarrier": {
     "NAME": "Blood-Brain Barrier",
     "DESCRIPTION": "Immediately trigger ALL enemies' ptilopsis:Master_Theorem and its decay. NL Gain Block equal to the total damage dealt.",
-    "UPGRADE_DESCRIPTION": "Apply 3 ptilopsis:Master_Theorem to ALL enemies. NL Immediately trigger ALL enemies' ptilopsis:Master_Theorem and its decay. NL Gain Block equal to the total damage dealt."
+    "UPGRADE_DESCRIPTION": "Apply !Ptilopsis:T! ptilopsis:Master_Theorem to ALL enemies. NL Immediately trigger ALL enemies' ptilopsis:Master_Theorem and its decay. NL Gain Block equal to the total damage dealt."
   },
   "Ptilopsis:GradientDescent": {
     "NAME": "Gradient Descent",
-    "DESCRIPTION": "ptilopsis:Construct 1 fixed ptilopsis:Thread. NL ptilopsis:Function: Apply !Ptilopsis:M! ptilopsis:Master_Theorem to a random enemy. NL ptilopsis:Destruct: Apply !Ptilopsis:M! ptilopsis:Master_Theorem to ALL enemies."
+    "DESCRIPTION": "ptilopsis:Construct 1 fixed ptilopsis:Thread. NL ptilopsis:Function: Apply !Ptilopsis:T! ptilopsis:Master_Theorem to a random enemy. NL ptilopsis:Destruct: Apply !Ptilopsis:T! ptilopsis:Master_Theorem to ALL enemies."
   },
   "Ptilopsis:GradientStep": {
     "NAME": "Gradient Step",
-    "DESCRIPTION": "Apply !Ptilopsis:M! ptilopsis:Master_Theorem to a random enemy."
+    "DESCRIPTION": "Apply !Ptilopsis:T! ptilopsis:Master_Theorem to a random enemy."
   },
   "Ptilopsis:GradientRelease": {
     "NAME": "Gradient Diffusion",
-    "DESCRIPTION": "Apply !Ptilopsis:M! ptilopsis:Master_Theorem to ALL enemies."
+    "DESCRIPTION": "Apply !Ptilopsis:T! ptilopsis:Master_Theorem to ALL enemies."
   },
   "Ptilopsis:MemoryLeak": {
     "NAME": "Memory Leak",
@@ -96,7 +229,7 @@
     "DESCRIPTION": "Exhaust. NL Retain. NL ptilopsis:Construct 1 Fixed ptilopsis:Thread. NL ptilopsis:Construct and ptilopsis:Function: Gain !Ptilopsis:B! Block. NL ptilopsis:Destruct: Draw 1 card."
   },
   "Ptilopsis:WakeRoutine": {
-    "NAME": "Wake Routine",
+    "NAME": "Circadian Rhythm",
     "DESCRIPTION": "Draw 1 card. NL ptilopsis:Construct 1 Fixed ptilopsis:Thread. NL At turn start, draw 1 card. NL ptilopsis:Destruct: Gain [E] and draw 1 card.",
     "UPGRADE_DESCRIPTION": "Innate. NL Draw 1 card. NL ptilopsis:Construct 1 Fixed ptilopsis:Thread. NL At turn start, draw 1 card. NL ptilopsis:Destruct: Gain [E] and draw 1 card."
   },
@@ -109,25 +242,29 @@
     "DESCRIPTION": "Each turn, when you play your 1st card manually, ptilopsis:Mount its ptilopsis:Function for free and draw 1 card.",
     "UPGRADE_DESCRIPTION": "Gain 1 ptilopsis:Thread slot. NL Each turn, when you play your 1st card manually, ptilopsis:Mount its ptilopsis:Function for free and draw 1 card."
   },
+  "Ptilopsis:Reprogram": {
+    "NAME": "Reprogram",
+    "DESCRIPTION": "Lose !Ptilopsis:M! Focus. NL Gain !Ptilopsis:M! each of Strength and Dexterity."
+  },
   "Ptilopsis:Capacitor": {
     "NAME": "Capacitor",
     "DESCRIPTION": "Gain !Ptilopsis:M! ptilopsis:Thread slots."
   },
   "Ptilopsis:DivideAndConquer": {
     "NAME": "Divide and Conquer",
-    "DESCRIPTION": "Apply 12 ptilopsis:Master_Theorem to ALL enemies.",
-    "UPGRADE_DESCRIPTION": "Exhaust. NL Apply 12 ptilopsis:Master_Theorem to ALL enemies."
+    "DESCRIPTION": "Apply !Ptilopsis:T! ptilopsis:Master_Theorem to ALL enemies.",
+    "UPGRADE_DESCRIPTION": "Exhaust. NL Apply !Ptilopsis:T! ptilopsis:Master_Theorem to ALL enemies."
   },
   "Ptilopsis:LIS": {
     "NAME": "Longest Increasing Subsequence",
-    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Apply !Ptilopsis:M! ptilopsis:Master_Theorem."
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Apply !Ptilopsis:T! ptilopsis:Master_Theorem."
   },
   "Ptilopsis:ProtocolConcurrency": {
     "NAME": "Protocol Concurrency",
     "DESCRIPTION": "Trigger all ptilopsis:Threads' end-of-turn effects 1 time."
   },
   "Ptilopsis:CoroutineYield": {
-    "NAME": "Coroutine Yield",
+    "NAME": "Pulsatile Secretion",
     "DESCRIPTION": "Exhaust. NL Trigger all ptilopsis:Threads' ptilopsis:Destruct effects 1 time."
   },
   "Ptilopsis:CrystallineDream": {

@@ -1,23 +1,22 @@
 package Ptilopsis.cards;
 
 import Ptilopsis.Ptilopsis;
-import Ptilopsis.character.PtilopsisCharacter;
-import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.core.CardCrawlGame;
-import com.megacrit.cardcrawl.localization.CardStrings;
+import com.megacrit.cardcrawl.actions.defect.IncreaseMaxOrbAction;
+import com.megacrit.cardcrawl.characters.AbstractPlayer;
+import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
-/** The Defect's Capacitor, exposed in Ptilopsis's pool without replacing the original card. */
-public class Capacitor extends com.megacrit.cardcrawl.cards.blue.Capacitor {
+/** Capacitor's gameplay with Ptilopsis's card frame, energy orb, and localization. */
+public class Capacitor extends AbstractPtilopsisCard {
     public static final String ID = Ptilopsis.makeID(Capacitor.class.getSimpleName());
 
     public Capacitor() {
-        super();
-        CardStrings strings = CardCrawlGame.languagePack.getCardStrings(ID);
-        this.cardID = ID;
-        this.name = strings.NAME;
-        this.rawDescription = strings.DESCRIPTION;
-        this.color = PtilopsisCharacter.Enums.PTILOPSIS_COLOR;
-        initializeDescription();
+        super(ID, 1, CardType.POWER, CardRarity.UNCOMMON, CardTarget.SELF);
+        this.magicNumber = this.baseMagicNumber = 2;
+    }
+
+    @Override
+    public void use(AbstractPlayer player, AbstractMonster monster) {
+        addToBot(new IncreaseMaxOrbAction(this.magicNumber));
     }
 
     @Override
@@ -28,8 +27,4 @@ public class Capacitor extends com.megacrit.cardcrawl.cards.blue.Capacitor {
         }
     }
 
-    @Override
-    public AbstractCard makeCopy() {
-        return new Capacitor();
-    }
 }

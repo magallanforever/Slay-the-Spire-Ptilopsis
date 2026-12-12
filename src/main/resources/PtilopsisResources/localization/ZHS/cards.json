@@ -1,4 +1,116 @@
 {
+  "Ptilopsis:DistributedStrike": {
+    "NAME": "分布式攻击",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害 !Ptilopsis:M! 次。 NL 本场战斗每打出 1 张能力牌，额外攻击 1 次。"
+  },
+  "Ptilopsis:StackOverflow": {
+    "NAME": "栈溢出",
+    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL ptilopsis:析构 最左侧的 ptilopsis:线程 。若成功，再造成 1 次同等群体伤害。"
+  },
+  "Ptilopsis:RecursiveSpread": {
+    "NAME": "递归扩散",
+    "DESCRIPTION": "向其他存活敌人各施加目标 ptilopsis:主定理 层数的 50%（向下取整）。 NL 若仅目标存活，使其层数变为 1.5 倍（向上取整）。 NL 消耗 。",
+    "UPGRADE_DESCRIPTION": "向其他存活敌人各施加等同于目标的 ptilopsis:主定理 层数。 NL 若仅目标存活，使其层数翻倍。 NL 消耗 。"
+  },
+  "Ptilopsis:ClockSync": {
+    "NAME": "时钟同步",
+    "DESCRIPTION": "获得 !Ptilopsis:M! 点 集中 。 NL 每当你 ptilopsis:构造 1 个固定 ptilopsis:线程 ，获得 3 点 格挡 。",
+    "UPGRADE_DESCRIPTION": "获得 !Ptilopsis:M! 点 集中 。 NL 每当你 ptilopsis:构造 1 个固定 ptilopsis:线程 ，获得 4 点 格挡 。"
+  },
+  "Ptilopsis:BigConstant": {
+    "NAME": "大常数",
+    "DESCRIPTION": "施加 ptilopsis:主定理 时，使新增层数翻倍。",
+    "UPGRADE_DESCRIPTION": "固有 。 NL 施加 ptilopsis:主定理 时，使新增层数翻倍。"
+  },
+  "Ptilopsis:RandomForm": {
+    "NAME": "随机形态",
+    "DESCRIPTION": "每回合开始时，用普通抽牌将手牌补到 10 张。 NL 回合结束时，将随机本职业攻击、技能、能力牌各 2 张洗入抽牌堆。它们的费用为 0，并获得 消耗 。"
+  },
+  "Ptilopsis:AsymmetricEncryption": {
+    "NAME": "非对称加密",
+    "DESCRIPTION": "升级 当前及本场战斗后续 ptilopsis:构造 的所有 ptilopsis:加密 和 ptilopsis:解密 ptilopsis:线程 ，使其初始值增加 3。"
+  },
+  "Ptilopsis:UltimateExploit": {
+    "NAME": "终极漏洞",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 给予 !Ptilopsis:T! 层 ptilopsis:主定理 。 NL 获得 !Ptilopsis:B! 点 格挡 。 NL ptilopsis:构造 1 个 ptilopsis:加密 和 1 个 ptilopsis:解密 固定 ptilopsis:线程 。"
+  },
+  "Ptilopsis:SSHProtocol": {
+    "NAME": "SSH协议",
+    "DESCRIPTION": "ptilopsis:构造 !Ptilopsis:M! 个 ptilopsis:加密 或 ptilopsis:解密 固定 ptilopsis:线程 ，每个自行选择。 NL 消耗 。",
+    "UPGRADE_DESCRIPTION": "ptilopsis:构造 !Ptilopsis:M! 个 ptilopsis:加密 或 ptilopsis:解密 固定 ptilopsis:线程 ，每个自行选择。",
+    "EXTENDED_DESCRIPTION": ["选择构造加密或解密线程"]
+  },
+  "Ptilopsis:SqrtDecomposition": {
+    "NAME": "根号分治",
+    "DESCRIPTION": "仅有 1 名敌人存活时，对其造成 !Ptilopsis:D! 点伤害。 NL 至少有 2 名敌人存活时，对所有敌人造成 !Ptilopsis:M! 点伤害。"
+  },
+  "Ptilopsis:HardwareInterrupt": {
+    "NAME": "硬件中断",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 触发最左侧 ptilopsis:线程 的 ptilopsis:析构 效果 1 次。"
+  },
+  "Ptilopsis:HashCollision": {
+    "NAME": "哈希碰撞",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 发动 !Ptilopsis:M! 次 ptilopsis:加密 。"
+  },
+  "Ptilopsis:BranchPruning": {
+    "NAME": "剪枝",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 目标每有 1 层 ptilopsis:主定理 ，本次攻击的基础伤害增加 1 点。"
+  },
+  "Ptilopsis:ContextSwitch": {
+    "NAME": "上下文切换",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 将最左侧的 ptilopsis:线程 移到最右侧。 NL 抽 1 张牌。"
+  },
+  "Ptilopsis:GarbageCollection": {
+    "NAME": "垃圾回收",
+    "DESCRIPTION": "ptilopsis:析构 最左侧的 ptilopsis:线程 。若成功，获得 !Ptilopsis:M! 点能量。 NL 抽 1 张牌。"
+  },
+  "Ptilopsis:HashSalt": {
+    "NAME": "哈希加盐",
+    "DESCRIPTION": "发动 !Ptilopsis:M! 次 ptilopsis:加密 或 ptilopsis:解密 ，每次自行选择。",
+    "EXTENDED_DESCRIPTION": ["选择发动加密或解密"]
+  },
+  "Ptilopsis:Encryption": {
+    "NAME": "加密",
+    "DESCRIPTION": "对随机敌人造成 !Ptilopsis:D! 点伤害。 NL 本场战斗所有加密的基础伤害增加 1。"
+  },
+  "Ptilopsis:Decryption": {
+    "NAME": "解密",
+    "DESCRIPTION": "获得 !Ptilopsis:B! 点 格挡 。 NL 本场战斗所有解密的基础 格挡 增加 1。"
+  },
+  "Ptilopsis:StaticPulse": {
+    "NAME": "静态脉冲",
+    "DESCRIPTION": "将弃牌堆和手牌中的所有非技能牌洗入抽牌堆。 NL 手牌中的技能牌本回合费用为 0。 NL 本回合每打出 2 张牌，抽 1 张非技能牌。 NL 消耗 。",
+    "UPGRADE_DESCRIPTION": "将弃牌堆和手牌中的所有非技能牌洗入抽牌堆。 NL 手牌中的技能牌本回合费用为 0。 NL 本回合每打出 2 张牌，抽 1 张非技能牌。"
+  },
+  "Ptilopsis:MemoryCheck": {
+    "NAME": "虚拟内存",
+    "DESCRIPTION": "增加 !Ptilopsis:M! 个 ptilopsis:线程 栏位。 NL ptilopsis:构造 2 个空可变 ptilopsis:线程 。"
+  },
+  "Ptilopsis:DelayCompensation": {
+    "NAME": "延迟补偿",
+    "DESCRIPTION": "消耗 。 NL 将 3 张随机本职业能力牌随机置入抽牌堆。它们本场战斗费用降低 1。 NL 接下来 3 个回合开始时，从抽牌堆额外抽取 1 张能力牌。"
+  },
+  "Ptilopsis:MemoryExpansion": {
+    "NAME": "内存扩容",
+    "DESCRIPTION": "消耗 。 NL 失去 1 个 ptilopsis:线程 栏位。 NL ptilopsis:构造 1 个空可变 ptilopsis:线程 。",
+    "UPGRADE_DESCRIPTION": "失去 1 个 ptilopsis:线程 栏位。 NL ptilopsis:构造 1 个空可变 ptilopsis:线程 。"
+  },
+  "Ptilopsis:EmergencyOverload": {
+    "NAME": "应急过载",
+    "DESCRIPTION": "消耗 。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL ptilopsis:构造 ：每有 1 个敌人，获得 !Ptilopsis:B! 点 格挡 。 NL ptilopsis:函数 ：每回合打出第 3 张牌时，随机丢弃 1 张手牌。 NL ptilopsis:析构 ：抽 2 张牌。"
+  },
+  "Ptilopsis:OverloadGuard": {
+    "NAME": "过载防御",
+    "DESCRIPTION": "每有 1 个敌人，获得 !Ptilopsis:B! 点 格挡 。"
+  },
+  "Ptilopsis:OverloadDiscard": {
+    "NAME": "过载代价",
+    "DESCRIPTION": "每回合打出第 3 张牌时，随机丢弃 1 张手牌。"
+  },
+  "Ptilopsis:OverloadDraw": {
+    "NAME": "过载释放",
+    "DESCRIPTION": "抽 2 张牌。"
+  },
   "Ptilopsis:FFT": {
     "NAME": "FFT",
     "DESCRIPTION": "从左到右，对第 i 名敌人造成 !Ptilopsis:M! × i 点伤害。 NL i 从 1 开始。"
@@ -10,8 +122,8 @@
   },
   "Ptilopsis:Malloc": {
     "NAME": "malloc",
-    "DESCRIPTION": "消耗 。 NL ptilopsis:构造 #yX 个空可变 ptilopsis:线程 。",
-    "UPGRADE_DESCRIPTION": "消耗 。 NL ptilopsis:构造 #yX 个空可变 ptilopsis:线程 。 NL 若 #yX 至少为 1，获得 [E] 。"
+    "DESCRIPTION": "消耗 。 NL ptilopsis:构造 X 个空可变 ptilopsis:线程 。",
+    "UPGRADE_DESCRIPTION": "消耗 。 NL ptilopsis:构造 X 个空可变 ptilopsis:线程 。 NL 若 X 至少为 1，获得 [E] 。"
   },
   "Ptilopsis:Silence": {
     "NAME": "赫默",
@@ -26,6 +138,27 @@
     "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害 3 次。 NL ptilopsis:击晕 目标。 NL ptilopsis:构造 1 个 ptilopsis:钙质化 ptilopsis:线程 。",
     "UPGRADE_DESCRIPTION": "造成 !Ptilopsis:D! 点伤害 3 次。 NL ptilopsis:击晕 目标。 NL ptilopsis:构造 1 个 ptilopsis:钙质化+ ptilopsis:线程 。"
   },
+  "Ptilopsis:Ifrit": {
+    "NAME": "伊芙利特",
+    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有存活敌人 2 层 易伤 。 NL ptilopsis:构造 1 个固定 ptilopsis:灼地 ptilopsis:线程 。",
+    "UPGRADE_DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有存活敌人 2 层 易伤 。 NL ptilopsis:构造 1 个固定 ptilopsis:灼地+ ptilopsis:线程 。"
+  },
+  "Ptilopsis:ScorchedEarth": {
+    "NAME": "灼地",
+    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。"
+  },
+  "Ptilopsis:ScorchedEarthRelease": {
+    "NAME": "灼地爆发",
+    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有存活敌人 2 层 易伤 。"
+  },
+  "Ptilopsis:Mayer": {
+    "NAME": "梅尔",
+    "DESCRIPTION": "在每个空栏位 ptilopsis:构造 1 个固定 ptilopsis:咪波 ptilopsis:线程 。 NL 每回合开始时，再 ptilopsis:构造 1 个 ptilopsis:咪波 。"
+  },
+  "Ptilopsis:MeeboExplosion": {
+    "NAME": "咪波",
+    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有存活敌人 1 层 虚弱 。"
+  },
   "Ptilopsis:CalcificationGuard": {
     "NAME": "钙质化",
     "DESCRIPTION": "获得 !Ptilopsis:B! 点 格挡 。",
@@ -39,7 +172,7 @@
   },
   "Ptilopsis:OverflowCheck": {
     "NAME": "溢出检查",
-    "DESCRIPTION": "获得 !Ptilopsis:B! 点 格挡 。 NL 给予 !Ptilopsis:M! 层 ptilopsis:主定理 。"
+    "DESCRIPTION": "获得 !Ptilopsis:B! 点 格挡 。 NL 给予 !Ptilopsis:T! 层 ptilopsis:主定理 。"
   },
   "Ptilopsis:MedicalInstruction": {
     "NAME": "医者·典训",
@@ -69,19 +202,19 @@
   "Ptilopsis:BloodBrainBarrier": {
     "NAME": "血脑屏障",
     "DESCRIPTION": "立即结算所有敌人的 ptilopsis:主定理 ，获得等同于总伤害的 格挡 。",
-    "UPGRADE_DESCRIPTION": "给予所有敌人 3 层 ptilopsis:主定理 。 NL 立即结算所有敌人的 ptilopsis:主定理 ，获得等同于总伤害的 格挡 。"
+    "UPGRADE_DESCRIPTION": "给予所有敌人 !Ptilopsis:T! 层 ptilopsis:主定理 。 NL 立即结算所有敌人的 ptilopsis:主定理 ，获得等同于总伤害的 格挡 。"
   },
   "Ptilopsis:GradientDescent": {
     "NAME": "梯度下降",
-    "DESCRIPTION": "ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL ptilopsis:函数 ：给予随机敌人 !Ptilopsis:M! 层 ptilopsis:主定理 。 NL ptilopsis:析构 ：给予所有敌人 !Ptilopsis:M! 层 ptilopsis:主定理 。"
+    "DESCRIPTION": "ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL ptilopsis:函数 ：给予随机敌人 !Ptilopsis:T! 层 ptilopsis:主定理 。 NL ptilopsis:析构 ：给予所有敌人 !Ptilopsis:T! 层 ptilopsis:主定理 。"
   },
   "Ptilopsis:GradientStep": {
     "NAME": "梯度迭代",
-    "DESCRIPTION": "给予随机敌人 !Ptilopsis:M! 层 ptilopsis:主定理 。"
+    "DESCRIPTION": "给予随机敌人 !Ptilopsis:T! 层 ptilopsis:主定理 。"
   },
   "Ptilopsis:GradientRelease": {
     "NAME": "梯度扩散",
-    "DESCRIPTION": "给予所有敌人 !Ptilopsis:M! 层 ptilopsis:主定理 。"
+    "DESCRIPTION": "给予所有敌人 !Ptilopsis:T! 层 ptilopsis:主定理 。"
   },
   "Ptilopsis:MemoryLeak": {
     "NAME": "内存泄漏",
@@ -100,7 +233,7 @@
     "DESCRIPTION": "消耗 。 NL 保留 。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL ptilopsis:构造 和 ptilopsis:函数 ：获得 !Ptilopsis:B! 点 格挡 。 NL ptilopsis:析构 ：抽 1 张牌。"
   },
   "Ptilopsis:WakeRoutine": {
-    "NAME": "唤醒例程",
+    "NAME": "昼夜节律",
     "DESCRIPTION": "抽 1 张牌。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL 回合开始时，抽 1 张牌。 NL ptilopsis:析构 ：获得 [E] 并抽 1 张牌。",
     "UPGRADE_DESCRIPTION": "固有 。 NL 抽 1 张牌。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL 回合开始时，抽 1 张牌。 NL ptilopsis:析构 ：获得 [E] 并抽 1 张牌。"
   },
@@ -113,21 +246,25 @@
     "DESCRIPTION": "每回合打出第 1 张牌时， ptilopsis:挂载 该牌并抽 1 张牌。",
     "UPGRADE_DESCRIPTION": "增加 1 个 ptilopsis:线程 栏位。 NL 每回合打出第 1 张牌时， ptilopsis:挂载 该牌并抽 1 张牌。"
   },
+  "Ptilopsis:Reprogram": {
+    "NAME": "重编程",
+    "DESCRIPTION": "失去 !Ptilopsis:M! 点 集中 。 NL 各获得 !Ptilopsis:M! 点 力量 和 敏捷 。"
+  },
   "Ptilopsis:Capacitor": {
     "NAME": "扩容",
     "DESCRIPTION": "增加 !Ptilopsis:M! 个 ptilopsis:线程 栏位。"
   },
   "Ptilopsis:DivideAndConquer": {
     "NAME": "分治法",
-    "DESCRIPTION": "给予所有敌人 12 层 ptilopsis:主定理 。",
-    "UPGRADE_DESCRIPTION": "消耗 。 NL 给予所有敌人 12 层 ptilopsis:主定理 。"
+    "DESCRIPTION": "给予所有敌人 !Ptilopsis:T! 层 ptilopsis:主定理 。",
+    "UPGRADE_DESCRIPTION": "消耗 。 NL 给予所有敌人 !Ptilopsis:T! 层 ptilopsis:主定理 。"
   },
   "Ptilopsis:LIS": {
     "NAME": "LIS",
-    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 给予 !Ptilopsis:M! 层 ptilopsis:主定理 。"
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 给予 !Ptilopsis:T! 层 ptilopsis:主定理 。"
   },
   "Ptilopsis:CoroutineYield": {
-    "NAME": "协程让渡",
+    "NAME": "脉冲分泌",
     "DESCRIPTION": "消耗 。 NL 触发所有 ptilopsis:线程 的 ptilopsis:析构 效果 1 次。"
   },
   "Ptilopsis:ProtocolConcurrency": {

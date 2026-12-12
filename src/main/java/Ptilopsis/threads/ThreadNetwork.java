@@ -5,6 +5,7 @@ import com.megacrit.cardcrawl.orbs.AbstractOrb;
 import com.megacrit.cardcrawl.orbs.EmptyOrbSlot;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 public final class ThreadNetwork {
     private final AbstractPlayer owner;
@@ -41,8 +42,40 @@ public final class ThreadNetwork {
         getOwner().channelOrb(new ThreadOrb(true));
     }
 
+    public void loseSlotAndCreateMutableThread() {
+        AbstractPlayer player = getOwner();
+        AbstractOrb removed = player.orbs.isEmpty() ? null : player.orbs.get(player.orbs.size() - 1);
+        player.decreaseMaxOrbSlots(1);
+        // Native slot loss removes the rightmost orb without invoking its lifecycle.
+        if (removed instanceof ThreadOrb && !player.orbs.contains(removed)) {
+            ((ThreadOrb) removed).destroy(player);
+        }
+        if (player.maxOrbs > 0) {
+            createEmptyMutableSlot();
+        }
+        refreshCards();
+    }
+
+    public void onCardPlayed(com.megacrit.cardcrawl.cards.AbstractCard card, int count) {
+        for (ThreadOrb orb : threadOrbs()) {
+            orb.onCardPlayed(getOwner(), card, count);
+        }
+    }
+
     public void installReadOnly(ThreadFunction function) {
         getOwner().channelOrb(new ThreadOrb(false, function));
+    }
+
+    public void fillEmptyReadOnlySlots(Supplier<ThreadFunction> createFunction) {
+        int emptySlots = 0;
+        for (AbstractOrb orb : getOwner().orbs) {
+            if (orb instanceof EmptyOrbSlot) {
+                emptySlots++;
+            }
+        }
+        for (int i = 0; i < emptySlots; i++) {
+            installReadOnly(createFunction.get());
+        }
     }
 
     public void mountMutable(ThreadFunction function) {
@@ -90,6 +123,23 @@ public final class ThreadNetwork {
         orbs.get(0).triggerDestructEffect(getOwner());
     }
 
+    public void rotateLeftToRight() {
+        List<ThreadOrb> threads = threadOrbs();
+        if (threads.size() < 2) {
+            return;
+        }
+
+        List<AbstractOrb> slots = getOwner().orbs;
+        int threadIndex = 0;
+        for (int slot = 0; slot < slots.size(); slot++) {
+            if (slots.get(slot) instanceof ThreadOrb) {
+                threadIndex++;
+                slots.set(slot, threads.get(threadIndex % threads.size()));
+            }
+        }
+        relayoutOrbs();
+    }
+
     public void triggerEdgeDestructEffects() {
         List<ThreadOrb> orbs = threadOrbs();
         if (orbs.isEmpty()) {
@@ -116,10 +166,21 @@ public final class ThreadNetwork {
     }
 
     public void destructThread(ThreadOrb orb) {
-        if (removeThreadOrb(orb)) {
-            relayoutOrbs();
-            refreshCards();
+        destructAndRefresh(orb);
+    }
+
+    public boolean destructLeftmost() {
+        List<ThreadOrb> orbs = threadOrbs();
+        return !orbs.isEmpty() && destructAndRefresh(orbs.get(0));
+    }
+
+    private boolean destructAndRefresh(ThreadOrb orb) {
+        if (!removeThreadOrb(orb)) {
+            return false;
         }
+        relayoutOrbs();
+        refreshCards();
+        return true;
     }
 
     private boolean removeThreadOrb(ThreadOrb orb) {

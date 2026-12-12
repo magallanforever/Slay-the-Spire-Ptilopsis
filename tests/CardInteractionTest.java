@@ -1,21 +1,35 @@
 package Ptilopsis.threads;
 
 import Ptilopsis.actions.GenerateDiscountedPtilopsisCardsAction;
+import Ptilopsis.actions.BloodBrainBarrierAction;
+import Ptilopsis.actions.GenerateRandomFormCardsAction;
 import Ptilopsis.actions.MallocAction;
 import Ptilopsis.actions.ManualMountAction;
+import Ptilopsis.actions.OfflineAction;
 import Ptilopsis.actions.SourcePrivateKeyAction;
 import Ptilopsis.actions.ThreadCommandAction;
 import Ptilopsis.cards.Hyperthreading;
 import Ptilopsis.cards.Malloc;
 import Ptilopsis.cards.BootWisdom;
 import Ptilopsis.cards.GoldCardVariable;
+import Ptilopsis.cards.RandomForm;
+import Ptilopsis.cards.RandomFormCardMod;
+import Ptilopsis.cards.Reprogram;
+import Ptilopsis.cards.BigConstant;
+import Ptilopsis.cards.BloodBrainBarrier;
+import Ptilopsis.cards.ThreadEffectCard;
+import Ptilopsis.cards.UltimateExploit;
 import Ptilopsis.powers.FreePowerCardsPower;
 import Ptilopsis.patches.FreePowerCardsPatch;
+import Ptilopsis.patches.RandomFormPatches;
 import basemod.BaseMod;
 import basemod.abstracts.DynamicVariable;
 import Ptilopsis.character.PtilopsisCharacter;
 import Ptilopsis.powers.EnkephalinPower;
 import Ptilopsis.powers.HyperthreadingPower;
+import Ptilopsis.powers.RandomFormPower;
+import Ptilopsis.powers.BigConstantPower;
+import Ptilopsis.powers.MasterTheoremPower;
 import Ptilopsis.threads.effects.CardThreadFunction;
 import Ptilopsis.threads.effects.OfflineThreadEffect;
 import Ptilopsis.threads.effects.GuardThreadEffect;
@@ -23,6 +37,8 @@ import Ptilopsis.threads.effects.WakeRoutineThreadEffect;
 import Ptilopsis.threads.effects.MedicalPulseThreadEffect;
 import Ptilopsis.threads.effects.GradientDescentThreadEffect;
 import Ptilopsis.threads.effects.CalcificationThreadEffect;
+import Ptilopsis.threads.effects.MeeboThreadEffect;
+import Ptilopsis.threads.effects.ScorchedEarthThreadEffect;
 import Ptilopsis.ui.ThreadPreview;
 import Ptilopsis.ui.ThreadUiText;
 import basemod.helpers.CardPowerTip;
@@ -43,6 +59,8 @@ import com.megacrit.cardcrawl.actions.common.GainEnergyAction;
 import com.megacrit.cardcrawl.actions.common.RemoveSpecificPowerAction;
 import com.megacrit.cardcrawl.actions.utility.DrawPileToHandAction;
 import com.megacrit.cardcrawl.actions.common.MakeTempCardInHandAction;
+import com.megacrit.cardcrawl.actions.common.MakeTempCardInDrawPileAction;
+import com.megacrit.cardcrawl.actions.utility.UseCardAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.CardGroup;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
@@ -63,10 +81,12 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.monsters.exordium.JawWorm;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.powers.DexterityPower;
+import com.megacrit.cardcrawl.powers.FocusPower;
 import com.megacrit.cardcrawl.orbs.AbstractOrb;
 import com.megacrit.cardcrawl.orbs.EmptyOrbSlot;
 import com.megacrit.cardcrawl.relics.ChemicalX;
 import com.megacrit.cardcrawl.relics.AbstractRelic;
+import com.megacrit.cardcrawl.random.Random;
 import com.megacrit.cardcrawl.screens.CardRewardScreen;
 import com.megacrit.cardcrawl.screens.select.HandCardSelectScreen;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
@@ -74,11 +94,14 @@ import com.megacrit.cardcrawl.ui.panels.EnergyPanel;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import javassist.ClassPool;
+import javassist.LoaderClassPath;
 
 final class CardInteractionTest {
     static void run(AbstractPlayer player) throws Exception {
@@ -95,13 +118,15 @@ final class CardInteractionTest {
         AbstractDungeon.getMonsters().monsters.add(enemy);
         try {
             testStartingDeck();
+            testReprogram(player);
+            testMasterTheorem(player, enemy);
             testEnkephalin(player);
             testHyperthreading(player, false, true);
             testHyperthreading(player, true, false);
             testHyperthreading(player, false, false);
             testHyperthreading(player, true, true);
             testHyperthreading(player, false, true, false, true);
-            testQuickIteration(player);
+            testGeneratedCards(player);
             testSourcePrivateKey(player);
             testMalloc(player, 0, -1, false, false, false, 0, 0);
             testMalloc(player, 0, -1, true, false, false, 0, 0);
@@ -127,6 +152,83 @@ final class CardInteractionTest {
         player.relics.clear();
         EnergyPanel.totalCount = 0;
         AbstractDungeon.actionManager = new GameActionManager();
+    }
+
+    private static void testReprogram(AbstractPlayer player) {
+        List<AbstractGameAction> actions = AbstractDungeon.actionManager.actions;
+        Reprogram card = new Reprogram();
+        for (int amount = 1; amount <= 2; amount++) {
+            AbstractCard copy = card.makeStatEquivalentCopy();
+            if (!Reprogram.ID.equals(copy.cardID) || copy.color != PtilopsisCharacter.Enums.PTILOPSIS_COLOR
+                    || copy.type != AbstractCard.CardType.SKILL || copy.rarity != AbstractCard.CardRarity.UNCOMMON
+                    || copy.cost != 1) {
+                throw new AssertionError("Reprogram copies must belong to Ptilopsis and keep their native card properties");
+            }
+            copy.use(player, null);
+            equal(3, actions.size(), "Reprogram applies three powers");
+            String[] ids = {"Focus", "Strength", "Dexterity"};
+            for (int i = 0; i < ids.length; i++) {
+                AbstractGameAction action = actions.get(i);
+                AbstractPower power = ReflectionHacks.getPrivate(action, ApplyPowerAction.class, "powerToApply");
+                if (!ids[i].equals(power.ID) || action.target != player) {
+                    throw new AssertionError("unexpected Reprogram power or target: " + power.ID);
+                }
+                equal(i == 0 ? -amount : amount, power.amount, "Reprogram effect magnitude");
+            }
+            actions.clear();
+            card.upgrade();
+        }
+    }
+
+    private static void testMasterTheorem(AbstractPlayer player, AbstractMonster enemy) {
+        List<AbstractGameAction> actions = AbstractDungeon.actionManager.actions;
+        BigConstant card = new BigConstant();
+        if (card.isInnate || card.type != AbstractCard.CardType.POWER || card.rarity != AbstractCard.CardRarity.UNCOMMON) {
+            throw new AssertionError("Big Constant is an Uncommon Power");
+        }
+        card.upgrade();
+        if (!card.isInnate || card.cost != 2) { throw new AssertionError("Big Constant+ gains Innate at the same cost"); }
+        card.use(player, null);
+        BigConstantPower constant = ReflectionHacks.getPrivate(actions.remove(0), ApplyPowerAction.class, "powerToApply");
+        equal(1, constant.amount, "one play supplies one doubling");
+
+        FocusPower focus = new FocusPower(player, -1);
+        player.powers.add(focus);
+        player.powers.add(constant);
+        try {
+            ThreadPreview gradient = new ThreadPreview(new GradientDescentThreadEffect("gradient", 4), false);
+            if (!gradient.makeTips(0).get(0).body.contains("#y6")) {
+                throw new AssertionError("gradient preview must show the doubled result after applying negative Focus");
+            }
+            BloodBrainBarrier barrier = new BloodBrainBarrier();
+            barrier.upgrade();
+            barrier.use(player, null);
+            // A buff can change before the queued debuff application resolves.
+            focus.amount = 1;
+            constant.stackPower(1);
+            actions.remove(0).update();
+            AbstractGameAction applyAction = actions.remove(0);
+            MasterTheoremPower theorem = ReflectionHacks.getPrivate(applyAction, ApplyPowerAction.class, "powerToApply");
+            equal(16, theorem.amount, "(3 + 1) doubled twice before Barrier resolves");
+            if (applyAction.target != enemy || !(actions.remove(0) instanceof BloodBrainBarrierAction)) {
+                throw new AssertionError("native debuff application must precede Barrier's damage");
+            }
+            if (!gradient.makeTips(0).get(0).body.contains("#y20")) {
+                throw new AssertionError("cached thread preview must refresh when Focus and Big Constant change");
+            }
+            new ThreadEffectCard(ThreadEffectCard.Effect.THEOREM_ALL, 4).use(player, null);
+            actions.remove(0).update();
+            equal(20, actions.remove(0).amount, "generated thread cards share the application rule");
+            focus.amount = -4;
+            new ThreadEffectCard(ThreadEffectCard.Effect.THEOREM, 4).use(player, enemy);
+            actions.remove(0).update();
+            equal(0, actions.size(), "a zero-stack application cannot use up Artifact");
+            equal(16, theorem.amount, "Focus changes never rescale existing stacks");
+        } finally {
+            player.powers.remove(constant);
+            player.powers.remove(focus);
+            actions.clear();
+        }
     }
 
     private static void testBootWisdom(AbstractPlayer player) throws Exception {
@@ -271,6 +373,14 @@ final class CardInteractionTest {
                         chinese ? "获得 5 点 格挡" : "Gain 5 Block", chinese ? "抽 2 张牌" : "Draw 2 card");
                 PowerTip wake = new ThreadPreview(new WakeRoutineThreadEffect("wake", 1), false).makeTips(0).get(0);
                 assertPhases(wake, chinese, none, chinese ? "回合开始" : "At turn start", "[E]");
+                PowerTip overload = new ThreadPreview(
+                        new Ptilopsis.threads.effects.EmergencyOverloadThreadEffect("overload", 20), false)
+                        .makeTips(0).get(0);
+                assertPhases(overload, chinese, chinese ? "获得 20 点 格挡" : "Gain 20 Block",
+                        chinese ? "第 3 张牌" : "3rd card", chinese ? "抽 2 张牌" : "Draw 2 cards");
+                if (overload.body.contains(chinese ? "回合结束" : "At turn end")) {
+                    throw new AssertionError("event-driven thread must display its own trigger timing");
+                }
                 for (int amount : new int[] {4, 6}) {
                     assertPhases(new ThreadPreview(new GradientDescentThreadEffect("gradient", amount), false).makeTips(0).get(0),
                             chinese, none, chinese ? "给予随机敌人 " + amount : "Apply " + amount,
@@ -284,6 +394,18 @@ final class CardInteractionTest {
                         chinese ? "2 倍" : "by 2");
                 if (!calcium.body.contains(chinese ? "常驻" : "Passive")) {
                     throw new AssertionError("Calcification must retain its passive bonus note");
+                }
+                PowerTip scorched = new ThreadPreview(new ScorchedEarthThreadEffect(true), false).makeTips(0).get(0);
+                assertPhases(scorched, chinese, none, chinese ? "造成 9 点伤害" : "Deal 9 damage",
+                        chinese ? "造成 18 点伤害" : "Deal 18 damage");
+                PowerTip meebo = new ThreadPreview(new MeeboThreadEffect(), false).makeTips(0).get(0);
+                assertPhases(meebo, chinese, none, chinese ? "获得 4 点 格挡" : "Gain 4 Block",
+                        chinese ? "造成 14 点伤害" : "Deal 14 damage");
+                if (!scorched.header.equals(chinese ? "灼地+" : "Scorched Earth+")
+                        || !scorched.body.contains(chinese ? "2 层 易伤" : "2 Vulnerable")
+                        || !meebo.header.equals(chinese ? "咪波" : "Meebo")
+                        || !meebo.body.contains(chinese ? "1 层 虚弱" : "1 Weak")) {
+                    throw new AssertionError("Rhine Lab previews show localized names and debuffs");
                 }
 
                 OfferCard first = offerCard("first", 1);
@@ -452,6 +574,16 @@ final class CardInteractionTest {
                 throw new AssertionError("ended combat must discard the abandoned selection");
             }
             equal(1, EnergyPanel.totalCount, "ended combat cannot charge energy");
+
+            AbstractDungeon.getCurrRoom().phase = AbstractRoom.RoomPhase.COMBAT;
+            player.hand.addToTop(card);
+            OfflineAction offline = new OfflineAction(player, 2, "offline", 4);
+            offline.update();
+            screen.choose(player, null);
+            screen.wereCardsRetrieved = true;
+            offline.update();
+            if (!offline.isDone) { throw new AssertionError("an already retrieved Offline selection must finish"); }
+            equal(1, player.hand.size(), "abandoned Offline selection must not change the hand");
         } finally {
             AbstractDungeon.getCurrRoom().phase = AbstractRoom.RoomPhase.COMBAT;
             AbstractDungeon.handCardSelectScreen = previousScreen;
@@ -597,7 +729,7 @@ final class CardInteractionTest {
         }
     }
 
-    private static void testQuickIteration(AbstractPlayer player) throws Exception {
+    private static void testGeneratedCards(AbstractPlayer player) throws Exception {
         Map<String, UIStrings> ui = ReflectionHacks.getPrivateStatic(LocalizedStrings.class, "ui");
         ui.putAll(new Gson().fromJson(Gdx.files.classpath("localization/basemod/eng/cardMods.json").readString("UTF-8"),
                 new TypeToken<Map<String, UIStrings>>() { }.getType()));
@@ -641,12 +773,116 @@ final class CardInteractionTest {
                     throw new AssertionError("generation modified the library template");
                 }
             }
+            testRandomForm(player);
         } finally {
             CardModifierPatches.CardModifierFields.cardModifiers = originalField;
             PtilopsisCharacter.LibraryEnums.PTILOPSIS_COLOR = originalColor;
             CardLibrary.cards.clear();
             CardLibrary.cards.putAll(originalCards);
         }
+    }
+
+    private static void testRandomForm(AbstractPlayer player) throws Exception {
+        CardGroup common = AbstractDungeon.srcCommonCardPool;
+        CardGroup uncommon = AbstractDungeon.srcUncommonCardPool;
+        CardGroup rare = AbstractDungeon.srcRareCardPool;
+        Random rng = AbstractDungeon.cardRandomRng;
+        int energy = EnergyPanel.totalCount;
+        RandomFormPower power = new RandomFormPower(player, 2) {
+            @Override public void flash() { }
+        };
+        try {
+            AbstractDungeon.actionManager = new GameActionManager();
+            AbstractDungeon.cardRandomRng = new Random(31L);
+            Malloc skill = new Malloc();
+            UltimateExploit attack = new UltimateExploit();
+            RandomForm card = new RandomForm();
+            equal(3, card.cost, "Random Form costs 3");
+            if (card.type != AbstractCard.CardType.POWER || card.rarity != AbstractCard.CardRarity.RARE) {
+                throw new AssertionError("Random Form must be a rare Power");
+            }
+            card.upgrade();
+            card.upgrade();
+            equal(2, card.cost, "Random Form+ costs 2");
+            AbstractDungeon.srcCommonCardPool = new CardGroup(CardGroup.CardGroupType.CARD_POOL);
+            AbstractDungeon.srcUncommonCardPool = new CardGroup(CardGroup.CardGroupType.CARD_POOL);
+            AbstractDungeon.srcRareCardPool = new CardGroup(CardGroup.CardGroupType.CARD_POOL);
+            AbstractDungeon.srcCommonCardPool.addToTop(skill);
+            AbstractDungeon.srcUncommonCardPool.addToTop(attack);
+            AbstractDungeon.srcRareCardPool.addToTop(new RandomForm());
+            equal(3, RandomFormPower.turnDraw(player, 3), "normal draw is unchanged without the Power");
+            player.powers.add(power);
+            equal(10, RandomFormPower.turnDraw(player, 3), "reduced normal draw becomes 10");
+            equal(10, RandomFormPower.turnDraw(player, 12), "increased normal draw becomes 10");
+            power.atEndOfTurn(false);
+            List<AbstractGameAction> actions = AbstractDungeon.actionManager.actions;
+            equal(0, actions.size(), "no generation on enemy turn end");
+            power.atEndOfTurn(true);
+            AbstractGameAction generate = actions.remove(0);
+            if (!(generate instanceof GenerateRandomFormCardsAction)) {
+                throw new AssertionError("Random Form must generate at player turn end");
+            }
+            generate.update();
+            generate.update();
+            equal(6, actions.size(), "one turn queues six cards");
+            Map<AbstractCard.CardType, Integer> counts = new EnumMap<>(AbstractCard.CardType.class);
+            AbstractCard generatedMalloc = null;
+            for (AbstractGameAction action : actions) {
+                AbstractCard generated = ReflectionHacks.getPrivate(action, MakeTempCardInDrawPileAction.class, "cardToMake");
+                if (!Boolean.TRUE.equals(ReflectionHacks.getPrivate(action, MakeTempCardInDrawPileAction.class, "randomSpot"))) {
+                    throw new AssertionError("generated cards should go into random draw pile positions");
+                }
+                AbstractCard copy = generated.makeStatEquivalentCopy();
+                CardModifierPatches.CardModifierStatEquivalentCopyModifiers.Insert(generated, copy);
+                copy.resetAttributes();
+                equal(0, copy.cost, "base cost survives the draw pile action's copy");
+                equal(0, copy.costForTurn, "turn cost survives reset");
+                if (!copy.exhaust || !RandomFormCardMod.isGenerated(copy)) {
+                    throw new AssertionError("Exhaust and its marker survive the draw pile action's copy");
+                }
+                if (copy.type == AbstractCard.CardType.POWER
+                        && RandomFormPatches.dispositionType(copy, true) == AbstractCard.CardType.POWER) {
+                    throw new AssertionError("generated Powers must reach the native Exhaust branch");
+                }
+                if (copy instanceof Malloc) { generatedMalloc = copy; }
+                counts.merge(copy.type, 1, Integer::sum);
+            }
+            for (AbstractCard.CardType type : new AbstractCard.CardType[] {
+                    AbstractCard.CardType.ATTACK, AbstractCard.CardType.SKILL, AbstractCard.CardType.POWER}) {
+                equal(2, counts.getOrDefault(type, 0), "each type supplies two cards");
+            }
+            if (RandomFormPatches.dispositionType(card, true) != AbstractCard.CardType.POWER) {
+                throw new AssertionError("ordinary Powers keep their native removal path");
+            }
+            equal(-1, skill.cost, "X-cost pool template remains untouched");
+            equal(2, attack.cost, "attack pool template remains untouched");
+            actions.clear();
+            EnergyPanel.totalCount = 3;
+            generatedMalloc.use(player, null);
+            actions.remove(0).update();
+            equal(3, actions.size(), "generated malloc uses current energy as X");
+            equal(3, EnergyPanel.totalCount, "generated malloc does not spend that energy");
+            power.stackPower(2);
+            equal(10, RandomFormPower.turnDraw(player, 5), "stacking does not raise normal draw");
+            equal(4, power.amount, "each active copy adds two more cards of each type");
+
+            // Compile both edits against the installed game methods in the headless test.
+            ClassPool classes = new ClassPool(true);
+            classes.insertClassPath(new LoaderClassPath(RandomForm.class.getClassLoader()));
+            classes.get(GameActionManager.class.getName()).getDeclaredMethod("getNextAction")
+                    .instrument(RandomFormPatches.TurnDraw.Instrument());
+            classes.get(UseCardAction.class.getName()).getDeclaredMethod("update")
+                    .instrument(RandomFormPatches.ExhaustGeneratedPowers.Instrument());
+        } finally {
+            player.powers.remove(power);
+            AbstractDungeon.srcCommonCardPool = common;
+            AbstractDungeon.srcUncommonCardPool = uncommon;
+            AbstractDungeon.srcRareCardPool = rare;
+            AbstractDungeon.cardRandomRng = rng;
+            EnergyPanel.totalCount = energy;
+            AbstractDungeon.actionManager = new GameActionManager();
+        }
+        System.out.println("random_form_ok");
     }
 
     private static void testSourcePrivateKey(AbstractPlayer player) throws Exception {
@@ -719,7 +955,7 @@ final class CardInteractionTest {
         ReflectionHacks.setPrivate(relic, AbstractRelic.class, "relicId", ChemicalX.ID);
         if (chemicalX) { player.relics.add(relic); }
         AbstractDungeon.actionManager = new GameActionManager();
-        Malloc card = ThreadCombatTest.bare(Malloc.class);
+        Malloc card = new Malloc();
         card.energyOnUse = energyOnUse;
         card.upgraded = upgraded;
         card.freeToPlayOnce = free;

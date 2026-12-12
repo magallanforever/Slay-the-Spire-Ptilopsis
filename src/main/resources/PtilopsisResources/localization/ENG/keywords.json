@@ -1,5 +1,25 @@
 [
   {
+    "NAMES": ["Scorched Earth", "scorched_earth"],
+    "DESCRIPTION": "At turn end, deal 6 base damage to ALL enemies. When removed or its removal effect triggers, deal 12 base damage to ALL enemies and apply 2 Vulnerable to ALL surviving enemies."
+  },
+  {
+    "NAMES": ["Scorched Earth+", "scorched_earth+"],
+    "DESCRIPTION": "At turn end, deal 9 base damage to ALL enemies. When removed or its removal effect triggers, deal 18 base damage to ALL enemies and apply 2 Vulnerable to ALL surviving enemies."
+  },
+  {
+    "NAMES": ["Meebo"],
+    "DESCRIPTION": "Gain 4 Block at turn end. When removed or its removal effect triggers, deal 14 base damage to ALL enemies and apply 1 Weak to ALL surviving enemies."
+  },
+  {
+    "NAMES": ["encryption", "encryption+"],
+    "DESCRIPTION": "Fixed Thread. Function: deal damage to a random enemy, then increase all Encryption base damage by 1 this combat. Starts at 1 base damage, or 4 when upgraded. Destruct: execute the effect 1 time."
+  },
+  {
+    "NAMES": ["decryption", "decryption+"],
+    "DESCRIPTION": "Fixed Thread. Function: gain Block, then increase all Decryption base Block by 1 this combat. Starts at 1 base Block, or 4 when upgraded. Destruct: execute the effect 1 time."
+  },
+  {
     "NAMES": ["Stun"],
     "DESCRIPTION": "Skip the enemy's next action. Can be blocked by Artifact."
   },
@@ -21,7 +41,7 @@
   },
   {
     "NAMES": ["Function"],
-    "DESCRIPTION": "At turn end, play temporary effect cards for free with random targets. All Threads count as playing cards. A Mutable Thread mounted with an Exhaust card or a Power destructs after resolving."
+    "DESCRIPTION": "Execute at the stated time, or at turn end if no time is specified. Play temporary effect cards for free with random targets; these count as playing cards. A Mutable Thread mounted with an Exhaust card or a Power destructs after resolving at turn end."
   },
   {
     "NAMES": ["Mount"],
@@ -33,7 +53,7 @@
   },
   {
     "NAMES": ["Master Theorem", "master_theorem"],
-    "DESCRIPTION": "At the start of the affected enemy's turn, it loses HP equal to the stacks. Unless another effect prevents it, halve the stacks at the end of that enemy's turn, rounded up. The final stack does not expire on its own."
+    "DESCRIPTION": "Focus changes the number of stacks applied, to a minimum of 0. At the start of the affected enemy's turn, it loses HP equal to the stacks. At the end of its turn, halve the stacks, rounded up."
   },
   {
     "NAMES": ["Inversion", "inversions"],

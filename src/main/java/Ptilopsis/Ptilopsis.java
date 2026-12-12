@@ -20,11 +20,35 @@ import com.megacrit.cardcrawl.localization.RelicStrings;
 import com.megacrit.cardcrawl.unlock.UnlockTracker;
 
 import Ptilopsis.cards.BootThread;
+import Ptilopsis.cards.BranchPruning;
+import Ptilopsis.cards.ContextSwitch;
+import Ptilopsis.cards.GarbageCollection;
+import Ptilopsis.cards.HardwareInterrupt;
+import Ptilopsis.cards.HashCollision;
+import Ptilopsis.cards.SqrtDecomposition;
+import Ptilopsis.cards.DelayCompensation;
+import Ptilopsis.cards.StaticPulse;
+import Ptilopsis.cards.HashSalt;
+import Ptilopsis.cards.SSHProtocol;
+import Ptilopsis.cards.UltimateExploit;
+import Ptilopsis.cards.AsymmetricEncryption;
+import Ptilopsis.cards.RandomForm;
+import Ptilopsis.cards.MemoryExpansion;
+import Ptilopsis.cards.MemoryCheck;
+import Ptilopsis.cards.EmergencyOverload;
+import Ptilopsis.cards.Ifrit;
+import Ptilopsis.cards.Mayer;
 import Ptilopsis.cards.BootWisdom;
 import Ptilopsis.cards.FFT;
 import Ptilopsis.cards.GoldCardVariable;
 import Ptilopsis.cards.CacheRefresh;
 import Ptilopsis.cards.Capacitor;
+import Ptilopsis.cards.Reprogram;
+import Ptilopsis.cards.BigConstant;
+import Ptilopsis.cards.ClockSync;
+import Ptilopsis.cards.DistributedStrike;
+import Ptilopsis.cards.RecursiveSpread;
+import Ptilopsis.cards.StackOverflow;
 import Ptilopsis.cards.Closure;
 import Ptilopsis.cards.CoroutineYield;
 import Ptilopsis.cards.CrystallineDream;
@@ -145,6 +169,22 @@ public class Ptilopsis implements EditCardsSubscriber, EditCharactersSubscriber,
                 new NeuralStrike(),
                 new MemoryGuard(),
                 new BootThread(),
+                new SqrtDecomposition(),
+                new HardwareInterrupt(),
+                new HashCollision(),
+                new BranchPruning(),
+                new ContextSwitch(),
+                new GarbageCollection(),
+                new DelayCompensation(),
+                new StaticPulse(),
+                new HashSalt(),
+                new SSHProtocol(),
+                new UltimateExploit(),
+                new AsymmetricEncryption(),
+                new RandomForm(),
+                new MemoryExpansion(),
+                new MemoryCheck(),
+                new EmergencyOverload(),
                 new BootWisdom(),
                 new FFT(),
                 new ReadOnlyThread(),
@@ -154,6 +194,12 @@ public class Ptilopsis implements EditCardsSubscriber, EditCharactersSubscriber,
                 new Malloc(),
                 new Enkephalin(),
                 new Capacitor(),
+                new Reprogram(),
+                new BigConstant(),
+                new DistributedStrike(),
+                new StackOverflow(),
+                new RecursiveSpread(),
+                new ClockSync(),
                 new DivideAndConquer(),
                 new LIS(),
                 new OverflowCheck(),
@@ -170,6 +216,8 @@ public class Ptilopsis implements EditCardsSubscriber, EditCharactersSubscriber,
                 new Magallan(),
                 new Rosmontis(),
                 new Saria(),
+                new Ifrit(),
+                new Mayer(),
                 new Silence(),
                 new ExtremeDataConstruction(),
                 new Muelsyse(),

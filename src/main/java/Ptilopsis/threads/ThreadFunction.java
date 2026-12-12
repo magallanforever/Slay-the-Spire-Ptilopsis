@@ -28,6 +28,13 @@ public interface ThreadFunction {
         return false;
     }
 
+    default boolean runsOnCardPlay() {
+        return false;
+    }
+
+    default void onCardPlayed(AbstractPlayer player, AbstractCard card, int cardsPlayedThisTurn) {
+    }
+
     default boolean expiresAtEndOfTurn() {
         return false;
     }

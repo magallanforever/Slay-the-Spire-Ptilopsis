@@ -1,22 +1,17 @@
 package Ptilopsis.actions;
 
 import Ptilopsis.cards.Silence;
-import Ptilopsis.character.PtilopsisCharacter;
 import Ptilopsis.threads.ThreadNetwork;
 import Ptilopsis.threads.effects.CardThreadFunction;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.CardGroup;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.powers.watcher.MasterRealityPower;
-import com.megacrit.cardcrawl.random.Random;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 public class SilenceDraftAction extends AbstractGameAction {
     private final AbstractPlayer player;
@@ -53,7 +48,7 @@ public class SilenceDraftAction extends AbstractGameAction {
                 this.isDone = true;
                 return;
             }
-            this.selectedCards.add(selected.makeStatEquivalentCopy());
+            this.selectedCards.add(selected);
             if (this.selectedCards.size() == 2) {
                 ThreadNetwork.forPlayer(this.player).installNewMutable(new CardThreadFunction(this.selectedCards));
                 this.isDone = true;
@@ -61,7 +56,7 @@ public class SilenceDraftAction extends AbstractGameAction {
             }
         }
 
-        ArrayList<AbstractCard> choices = rollChoices(combatClassPool(), AbstractDungeon.cardRandomRng);
+        ArrayList<AbstractCard> choices = rollChoices();
         if (choices.isEmpty()) {
             this.isDone = true;
             return;
@@ -77,39 +72,16 @@ public class SilenceDraftAction extends AbstractGameAction {
         this.opened = true;
     }
 
-    private static List<AbstractCard> combatClassPool() {
-        List<AbstractCard> cards = new ArrayList<>();
-        for (CardGroup pool : new CardGroup[] {AbstractDungeon.srcCommonCardPool,
-                AbstractDungeon.srcUncommonCardPool, AbstractDungeon.srcRareCardPool}) {
-            if (pool != null) {
-                for (AbstractCard card : pool.group) {
-                    if (card.color == PtilopsisCharacter.Enums.PTILOPSIS_COLOR) {
-                        cards.add(card);
-                    }
-                }
-            }
-        }
-        return cards;
-    }
-
-    private static ArrayList<AbstractCard> rollChoices(List<AbstractCard> pool, Random random) {
-        Map<String, AbstractCard> unique = new LinkedHashMap<>();
-        if (pool != null) {
-            for (AbstractCard card : pool) {
-                if ((card.rarity == AbstractCard.CardRarity.COMMON
-                        || card.rarity == AbstractCard.CardRarity.UNCOMMON
+    private static ArrayList<AbstractCard> rollChoices() {
+        List<AbstractCard> candidates = CombatCardPool.collect(card ->
+                (card.rarity == AbstractCard.CardRarity.COMMON || card.rarity == AbstractCard.CardRarity.UNCOMMON
                         || card.rarity == AbstractCard.CardRarity.RARE)
                         && (card.type == AbstractCard.CardType.ATTACK || card.type == AbstractCard.CardType.SKILL
                         || card.type == AbstractCard.CardType.POWER)
-                        && !card.hasTag(AbstractCard.CardTags.HEALING)) {
-                    unique.putIfAbsent(card.cardID, card);
-                }
-            }
-        }
-        List<AbstractCard> candidates = new ArrayList<>(unique.values());
+                        && !card.hasTag(AbstractCard.CardTags.HEALING));
         ArrayList<AbstractCard> choices = new ArrayList<>();
         while (choices.size() < 3 && !candidates.isEmpty()) {
-            choices.add(candidates.remove(random.random(candidates.size() - 1)).makeCopy());
+            choices.add(candidates.remove(AbstractDungeon.cardRandomRng.random(candidates.size() - 1)).makeCopy());
         }
         return choices;
     }

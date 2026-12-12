@@ -1,4 +1,40 @@
 {
+  "Ptilopsis:MayerPower": {
+    "NAME": "Mayer",
+    "DESCRIPTIONS": ["At the start of each turn, ptilopsis:Construct #y", " ptilopsis:Meebo ptilopsis:Threads."]
+  },
+  "Ptilopsis:ClockSyncPower": {
+    "NAME": "Clock Sync",
+    "DESCRIPTIONS": ["Gain #y", " Block whenever you ptilopsis:Construct a fixed ptilopsis:Thread."]
+  },
+  "Ptilopsis:BigConstantPower": {
+    "NAME": "Big Constant",
+    "DESCRIPTIONS": ["Each stack doubles the number of Master Theorem stacks you apply."]
+  },
+  "Ptilopsis:RandomFormPower": {
+    "NAME": "Random Form",
+    "DESCRIPTIONS": ["At the start of each turn, draw until you have 10 cards in hand. At the end of your turn, shuffle #y", " random cards of each type (Attack, Skill, Power) from your character into your draw pile. They cost 0 and Exhaust."]
+  },
+  "Ptilopsis:AsymmetricEncryptionPower": {
+    "NAME": "Asymmetric Encryption",
+    "DESCRIPTIONS": ["Current and future Encryption/Decryption Threads are upgraded this combat, increasing their initial values by 3. Existing growth is preserved. Threads cannot be upgraded twice."]
+  },
+  "Ptilopsis:EncryptionGrowth": {
+    "NAME": "Encryption Growth",
+    "DESCRIPTIONS": ["All Encryption effects gain #y", " base damage this combat, including newly constructed Threads."]
+  },
+  "Ptilopsis:DecryptionGrowth": {
+    "NAME": "Decryption Growth",
+    "DESCRIPTIONS": ["All Decryption effects gain #y", " base Block this combat, including newly constructed Threads."]
+  },
+  "Ptilopsis:StaticPulsePower": {
+    "NAME": "Static Pulse",
+    "DESCRIPTIONS": ["This turn, draw #y", " non-Skill cards after your next card, then #y", " after the following card. Repeat alternately."]
+  },
+  "Ptilopsis:DelayCompensationPower": {
+    "NAME": "Delay Compensation",
+    "DESCRIPTIONS": ["At the start of your next #y", " turns, draw 1 additional Power from your draw pile. Gaining this effect again extends its duration."]
+  },
   "Ptilopsis:FreePowerCardsPower": {
     "NAME": "Boot Wisdom",
     "DESCRIPTIONS": ["The next #y", " Power cards you play this turn cost 0."]

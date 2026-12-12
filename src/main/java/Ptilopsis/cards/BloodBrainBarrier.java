@@ -2,11 +2,8 @@ package Ptilopsis.cards;
 
 import Ptilopsis.Ptilopsis;
 import Ptilopsis.actions.BloodBrainBarrierAction;
-import Ptilopsis.powers.MasterTheoremPower;
-import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
-import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
 public class BloodBrainBarrier extends AbstractPtilopsisCard {
@@ -20,12 +17,7 @@ public class BloodBrainBarrier extends AbstractPtilopsisCard {
     @Override
     public void use(AbstractPlayer player, AbstractMonster monster) {
         if (this.upgraded) {
-            for (AbstractMonster enemy : AbstractDungeon.getMonsters().monsters) {
-                if (!enemy.isDeadOrEscaped()) {
-                    addToBot(new ApplyPowerAction(enemy, player,
-                            new MasterTheoremPower(enemy, player, this.magicNumber), this.magicNumber));
-                }
-            }
+            applyMasterTheoremToAll(player);
         }
         // Read the stacks only after every application (including Artifact) has resolved.
         addToBot(new BloodBrainBarrierAction(player));

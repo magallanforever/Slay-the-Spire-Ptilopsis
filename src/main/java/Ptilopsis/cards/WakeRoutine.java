@@ -11,7 +11,7 @@ public class WakeRoutine extends AbstractThreadEffectCard {
     public static final String ID = Ptilopsis.makeID(WakeRoutine.class.getSimpleName());
 
     public WakeRoutine() {
-        super(ID, 1, CardRarity.COMMON, InstallMode.READ_ONLY);
+        super(ID, 1, CardRarity.COMMON);
         this.magicNumber = this.baseMagicNumber = 1;
         this.exhaust = false;
     }

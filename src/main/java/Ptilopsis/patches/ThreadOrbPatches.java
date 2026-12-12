@@ -4,10 +4,26 @@ import Ptilopsis.character.PtilopsisCharacter;
 import Ptilopsis.threads.ThreadOrb;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePostfixPatch;
+import com.evacipated.cardcrawl.modthespire.lib.SpirePrefixPatch;
+import com.megacrit.cardcrawl.cards.AbstractCard;
+import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
+import Ptilopsis.threads.ThreadNetwork;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.orbs.AbstractOrb;
 
 public class ThreadOrbPatches {
+    @SpirePatch(clz = AbstractPlayer.class, method = "useCard")
+    public static class PlayCard {
+        @SpirePrefixPatch
+        public static void Prefix(AbstractPlayer __instance, AbstractCard c) {
+            // The action manager has counted this play; newly constructed threads are not active yet.
+            if (!c.dontTriggerOnUseCard) {
+                ThreadNetwork.forPlayer(__instance).onCardPlayed(c,
+                        AbstractDungeon.actionManager.cardsPlayedThisTurn.size());
+            }
+        }
+    }
+
     @SpirePatch(clz = AbstractPlayer.class, method = "channelOrb")
     public static class ChannelOrb {
         @SpirePostfixPatch
