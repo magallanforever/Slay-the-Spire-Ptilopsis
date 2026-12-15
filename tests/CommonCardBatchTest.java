@@ -158,14 +158,19 @@ final class CommonCardBatchTest {
         EmptyOrbSlot emptySlot = new EmptyOrbSlot();
         player.maxOrbs = 4;
         player.orbs.clear();
-        player.orbs.addAll(Arrays.asList(left, right, emptyMutable, emptySlot));
+        player.orbs.addAll(Arrays.asList(emptyMutable, right, left, emptySlot));
+        for (int i = 0; i < player.orbs.size(); i++) {
+            player.orbs.get(i).setSlot(i, player.maxOrbs);
+        }
+        check(left.hb.cX < right.hb.cX && right.hb.cX < emptyMutable.hb.cX,
+                "native slot coordinates place the queue head on the right");
 
         HardwareInterrupt interrupt = new HardwareInterrupt();
         interrupt.use(player, enemy);
         assertDamage(enemy, 7);
         updateNextAction();
         check(leftFunction.effects == 1 && leftFunction.destructs == 0 && rightFunction.effects == 0
-                && player.orbs.equals(Arrays.asList(left, right, emptyMutable, emptySlot)),
+                && player.orbs.equals(Arrays.asList(emptyMutable, right, left, emptySlot)),
                 "Hardware Interrupt fires only the leftmost effect and keeps the orb");
         interrupt.upgrade();
         check(interrupt.baseDamage == 10, "upgraded Hardware Interrupt damage");
@@ -175,8 +180,9 @@ final class CommonCardBatchTest {
         assertDamage(enemy, 4);
         updateNextAction();
         assertDraw();
-        check(player.orbs.equals(Arrays.asList(right, emptyMutable, left, emptySlot))
-                && right.slot == 0 && left.slot == 2 && player.orbs.size() == player.maxOrbs,
+        check(player.orbs.equals(Arrays.asList(left, emptyMutable, right, emptySlot))
+                && left.hb.cX > emptyMutable.hb.cX && emptyMutable.hb.cX > right.hb.cX
+                && right.slot == 2 && left.slot == 0 && player.orbs.size() == player.maxOrbs,
                 "rotation updates the layout and keeps native empty slots at the end");
         check(leftFunction.effects == 1 && leftFunction.destructs == 0 && rightFunction.effects == 0
                 && leftFunction.constructs == 0 && rightFunction.constructs == 0,
@@ -190,7 +196,7 @@ final class CommonCardBatchTest {
         assertEnergy(1);
         assertDraw();
         check(rightFunction.destructs == 1 && rightFunction.effects == 1 && right.isEmpty()
-                && player.orbs.get(0) == emptyMutable && player.orbs.get(1) == left
+                && player.orbs.get(0) == left && player.orbs.get(1) == emptyMutable
                 && player.orbs.get(2) instanceof EmptyOrbSlot && player.orbs.size() == 4,
                 "Garbage Collection removes and destructs the current leftmost thread once");
         garbage.upgrade();

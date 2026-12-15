@@ -1,10 +1,13 @@
 package Ptilopsis.threads;
 
 import Ptilopsis.cards.EmergencyOverload;
+import Ptilopsis.cards.Magallan;
+import Ptilopsis.cards.MemoryGuard;
 import Ptilopsis.cards.MemoryExpansion;
 import Ptilopsis.cards.MemoryCheck;
 import Ptilopsis.patches.ThreadOrbPatches;
 import Ptilopsis.threads.effects.EmergencyOverloadThreadEffect;
+import Ptilopsis.threads.effects.OfflineThreadEffect;
 import Ptilopsis.ui.ThreadPreview;
 import basemod.ReflectionHacks;
 import com.evacipated.cardcrawl.modthespire.lib.SpireField;
@@ -23,23 +26,13 @@ import com.megacrit.cardcrawl.powers.DexterityPower;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
 
 final class ThreadExpansionTest {
     static void run(AbstractPlayer player) throws Exception {
         List<AbstractMonster> saved = new ArrayList<>(AbstractDungeon.getMonsters().monsters);
         SpireField<Set<ThreadCardPlayback>> original = ThreadCardPlayback.Origin.ancestors;
-        // Match injected per-card storage in a process without ModTheSpire instrumentation.
-        ThreadCardPlayback.Origin.ancestors = new SpireField<Set<ThreadCardPlayback>>(HashSet::new) {
-            private final Map<Object, Set<ThreadCardPlayback>> values = new IdentityHashMap<>();
-            @Override public Set<ThreadCardPlayback> get(Object card) {
-                return values.computeIfAbsent(card, ignored -> new HashSet<>());
-            }
-            @Override public void set(Object card, Set<ThreadCardPlayback> value) { values.put(card, value); }
-        };
+        ThreadCardPlayback.Origin.ancestors = ThreadCombatTest.playbackOriginField();
         try {
             AbstractDungeon.getMonsters().monsters.clear();
             AbstractDungeon.getMonsters().monsters.add(enemy());
@@ -47,6 +40,7 @@ final class ThreadExpansionTest {
             testExpansion(player);
             testMemoryCheck(player);
             testOverload(player);
+            testOfflineLifetime(player);
         } finally {
             ThreadCardPlayback.Origin.ancestors = original;
             AbstractDungeon.getMonsters().monsters.clear();
@@ -57,6 +51,47 @@ final class ThreadExpansionTest {
             AbstractDungeon.actionManager = new GameActionManager();
         }
         System.out.println("thread_expansion_ok");
+    }
+
+    private static void testOfflineLifetime(AbstractPlayer player) {
+        for (AbstractCard payload : new AbstractCard[] {new Magallan(), new MemoryCheck(), new MemoryGuard()}) {
+            reset(player, 1);
+            OfflineThreadEffect function = new OfflineThreadEffect("Offline",
+                    java.util.Arrays.asList(payload, new MemoryGuard()), 4);
+            ThreadNetwork network = ThreadNetwork.forPlayer(player);
+            network.installReadOnly(function);
+            ThreadOrb orb = (ThreadOrb) player.orbs.get(0);
+            GameActionManager manager = AbstractDungeon.actionManager;
+            network.triggerAllEndOfTurnEffects();
+            check(manager.cardQueue.size() == 2, "additional playback queues the whole group");
+            manager.cardQueue.clear();
+            orb.update();
+            check(player.orbs.get(0) == orb, "Protocol Concurrency does not expire Offline");
+
+            orb.onEndOfTurn();
+            check(manager.cardQueue.size() == 2 && manager.cardQueue.remove(0).card.cardID.equals(payload.cardID),
+                    "Offline replays the selected cards in order");
+            orb.update();
+            check(player.orbs.get(0) == orb, "second queued card prevents early destruction");
+            player.cardInUse = manager.cardQueue.remove(0).card;
+            orb.update();
+            check(player.orbs.get(0) == orb && manager.cardQueue.isEmpty(), "wait for the last card in use");
+            player.cardInUse = null;
+            orb.update();
+            if (payload instanceof MemoryGuard) {
+                check(player.orbs.get(0) == orb && manager.cardQueue.isEmpty(), "ordinary cards persist");
+                orb.onEndOfTurn();
+                check(manager.cardQueue.size() == 2, "ordinary cards replay again next turn");
+            } else {
+                check(player.orbs.get(0) instanceof EmptyOrbSlot && function.makePreviewCards().isEmpty(),
+                        "Power or Exhaust expires the whole fixed thread");
+                network.triggerAllEndOfTurnEffects();
+                check(manager.cardQueue.size() == 1, "only the destruction effect remains");
+                AbstractCard guard = manager.cardQueue.remove(0).card;
+                guard.use(player, null);
+                assertBlock(4, 1);
+            }
+        }
     }
 
     private static void testMemoryCheck(AbstractPlayer player) {
@@ -100,7 +135,7 @@ final class ThreadExpansionTest {
     private static void testExpansion(AbstractPlayer player) {
         MemoryExpansion card = new MemoryExpansion();
         check(card.cost == 1 && card.exhaust && card.rarity == AbstractCard.CardRarity.UNCOMMON,
-                "Memory Expansion base settings");
+                "Memory Fragmentation base settings");
         reset(player, 3);
         card.use(player, null);
         drainActions();
@@ -119,7 +154,7 @@ final class ThreadExpansionTest {
         card.use(player, null);
         drainActions();
         check(last.destructs == 1 && first.destructs == 1,
-                "slot loss removes the rightmost thread; full-channel evicts the oldest exactly once");
+                "slot loss removes the last slot; full-channel evicts the oldest exactly once");
         check(player.orbs.get(0) == middle && player.maxOrbs == 2,
                 "surviving thread retains queue order");
 

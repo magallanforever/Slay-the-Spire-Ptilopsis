@@ -1,5 +1,7 @@
 package Ptilopsis.threads;
 
+import Ptilopsis.cards.DrawPileBlueCardTest;
+import Ptilopsis.cards.DrawPileCardBatchTest;
 import Ptilopsis.patches.CalcificationBlockPatch;
 import Ptilopsis.patches.ThreadOrbPatches;
 import Ptilopsis.powers.StunPower;
@@ -20,6 +22,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.utils.GdxNativesLoader;
+import com.evacipated.cardcrawl.modthespire.lib.SpireField;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.CardGroup;
 import com.megacrit.cardcrawl.actions.GameActionManager;
@@ -51,6 +54,7 @@ import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.powers.WeakPower;
 import com.megacrit.cardcrawl.rooms.MonsterRoom;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
+import com.megacrit.cardcrawl.screens.select.HandCardSelectScreen;
 import com.megacrit.cardcrawl.stances.NeutralStance;
 import com.megacrit.cardcrawl.unlock.UnlockTracker;
 import java.lang.reflect.Field;
@@ -58,7 +62,11 @@ import java.lang.reflect.Proxy;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import sun.misc.Unsafe;
 
 /** Uses the installed game's combat calculations without constructing graphical objects. */
@@ -70,8 +78,10 @@ public class ThreadCombatTest {
         GdxNativesLoader.load();
         Gdx.gl = Gdx.gl20 = graphicsStub(GL20.class);
         Gdx.graphics = graphicsStub(Graphics.class);
+        Gdx.input = graphicsStub(com.badlogic.gdx.Input.class);
         Gdx.app = graphicsStub(Application.class);
         Settings.language = Settings.GameLanguage.ENG;
+        Settings.scale = 1.0F;
         Settings.gamePref = new Prefs() { @Override public void flush() { } };
         Settings.soundPref = Settings.gamePref;
         CardCrawlGame.playerPref = Settings.gamePref;
@@ -203,9 +213,16 @@ public class ThreadCombatTest {
         DelayCompensationTest.run(player);
         StaticPulseTest.run(player);
         CipherThreadTest.run(player);
+        ThreadFocusTest.run(player);
         CommonCardBatchTest.run(player);
         BlueCardBatchTest.run();
+        WhiteCardBatchTest.run();
         RhineLabGoldCardTest.run();
+        SecondBlueCardBatchTest.run();
+        SecondRhineLabGoldCardTest.run();
+        ThirdRhineLabGoldCardTest.run();
+        DrawPileCardBatchTest.run();
+        DrawPileBlueCardTest.run();
         testStun();
         testBloodBrainBarrier();
         System.out.println("thread_combat_ok");
@@ -274,12 +291,12 @@ public class ThreadCombatTest {
         assertQueue(player, c, e, f);
         network.triggerEdgeDestructEffects();
         assertQueue(player, c, e, f);
-        if (!destructOrder.equals(java.util.Arrays.asList("A", "B", "D", "C", "F"))) {
-            throw new AssertionError("edge effects must use the updated queue head and tail");
+        if (!destructOrder.equals(java.util.Arrays.asList("A", "B", "D", "F", "C"))) {
+            throw new AssertionError("edge effects run from screen left to right after expiration");
         }
         equal(3, network.destructAllThreads(), "remove all threads in queue order");
         assertQueue(player);
-        if (!destructOrder.equals(java.util.Arrays.asList("A", "B", "D", "C", "F", "C", "E", "F"))) {
+        if (!destructOrder.equals(java.util.Arrays.asList("A", "B", "D", "F", "C", "C", "E", "F"))) {
             throw new AssertionError("mass destruction must run from head to tail");
         }
 
@@ -541,6 +558,7 @@ public class ThreadCombatTest {
     private static class SilentSound extends SoundMaster {
         @Override public long play(String key) { return 0L; }
         @Override public long play(String key, float pitchVariation) { return 0L; }
+        @Override public long playAV(String key, float volume, float pitchVariation) { return 0L; }
     }
 
     static class ProbeOrbPlayer extends PtilopsisCharacter {
@@ -573,9 +591,11 @@ public class ThreadCombatTest {
         @Override public void updateDescription() { }
     }
 
-    private static class ProbeBlockPlayer extends PtilopsisCharacter {
+    public static class ProbeBlockPlayer extends PtilopsisCharacter {
         int blockGains;
+        public int energyGained;
         private ProbeBlockPlayer() { super("probe"); }
+        @Override public void gainEnergy(int amount) { this.energyGained += amount; }
         @Override public void addBlock(int amount) {
             this.currentBlock += amount;
             this.blockGains++;
@@ -710,7 +730,50 @@ public class ThreadCombatTest {
         public AbstractCard makeCopy() { throw new UnsupportedOperationException(); }
     }
 
-    static <T> T bare(Class<T> type) throws InstantiationException {
+    static SpireField<Set<ThreadCardPlayback>> playbackOriginField() {
+        // The offline runner has no ModTheSpire field injection.
+        return new SpireField<Set<ThreadCardPlayback>>(HashSet::new) {
+            private final Map<Object, Set<ThreadCardPlayback>> values = new IdentityHashMap<>();
+
+            @Override public Set<ThreadCardPlayback> get(Object card) {
+                return this.values.computeIfAbsent(card, ignored -> new HashSet<>());
+            }
+
+            @Override public void set(Object card, Set<ThreadCardPlayback> value) {
+                this.values.put(card, value);
+            }
+        };
+    }
+
+    public static class MockHandScreen extends HandCardSelectScreen {
+        public int opens;
+
+        @Override public void open(String prompt, int count, boolean anyNumber, boolean canPickZero) {
+            open(prompt, count, anyNumber, canPickZero, false, false, false);
+        }
+
+        @Override public void open(String prompt, int count, boolean anyNumber, boolean canPickZero,
+                boolean forTransform, boolean forUpgrade, boolean upTo) {
+            opens++;
+            this.numCardsToSelect = count;
+            this.canPickZero = canPickZero;
+            this.upTo = upTo;
+            this.selectionReason = prompt;
+            this.selectedCards.clear();
+            this.wereCardsRetrieved = false;
+            AbstractDungeon.isScreenUp = true;
+        }
+
+        public void choose(AbstractPlayer player, AbstractCard card) {
+            if (card != null) {
+                player.hand.removeCard(card);
+                this.selectedCards.addToTop(card);
+            }
+            AbstractDungeon.isScreenUp = false;
+        }
+    }
+
+    public static <T> T bare(Class<T> type) throws InstantiationException {
         return type.cast(UNSAFE.allocateInstance(type));
     }
 

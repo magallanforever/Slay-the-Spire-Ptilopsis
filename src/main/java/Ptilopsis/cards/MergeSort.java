@@ -2,7 +2,6 @@ package Ptilopsis.cards;
 
 import Ptilopsis.Ptilopsis;
 import com.megacrit.cardcrawl.actions.common.GainBlockAction;
-import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
@@ -18,7 +17,7 @@ public class MergeSort extends AbstractPtilopsisCard {
 
     @Override
     public void use(AbstractPlayer player, AbstractMonster monster) {
-        int inversions = DrawPileOrder.sortAndCountInversions(player.drawPile.group, MergeSort::effectiveCost);
+        int inversions = DrawPileOrder.sortAndCountInversions(player.drawPile.group, CardCostOrder::effectiveCost);
         player.drawPile.applyPowers();
 
         if (inversions > 0) {
@@ -36,15 +35,5 @@ public class MergeSort extends AbstractPtilopsisCard {
             this.rawDescription = CardCrawlGame.languagePack.getCardStrings(ID).UPGRADE_DESCRIPTION;
             initializeDescription();
         }
-    }
-
-    private static int effectiveCost(AbstractCard card) {
-        if (card.costForTurn >= 0) {
-            return card.costForTurn;
-        }
-        if (card.cost >= 0) {
-            return card.cost;
-        }
-        return Integer.MAX_VALUE;
     }
 }

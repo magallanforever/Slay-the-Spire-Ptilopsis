@@ -1,11 +1,15 @@
 {
   "Ptilopsis:MayerPower": {
     "NAME": "梅尔",
-    "DESCRIPTIONS": ["回合开始时，ptilopsis:构造 #y", " 个 ptilopsis:咪波 ptilopsis:线程 。"]
+    "DESCRIPTIONS": ["回合开始时，构造 #y", " 个咪波线程。"]
   },
   "Ptilopsis:ClockSyncPower": {
     "NAME": "时钟同步",
-    "DESCRIPTIONS": ["每当你 ptilopsis:构造 1 个固定 ptilopsis:线程 ，获得 #y", " 点 格挡 。"]
+    "DESCRIPTIONS": ["每当你构造 1 个固定线程，获得 #y", " 点格挡。"]
+  },
+  "Ptilopsis:SortedCachePower": {
+    "NAME": "有序缓存",
+    "DESCRIPTIONS": ["回合结束时，若抽牌堆非空且已按费用升序排列，获得 #y", " 点 格挡 ，并在下回合开始时获得 #y", " 点 能量 。"]
   },
   "Ptilopsis:BigConstantPower": {
     "NAME": "大常数",
@@ -41,7 +45,7 @@
   },
   "Ptilopsis:SilencePower": {
     "NAME": "赫默",
-    "DESCRIPTIONS": ["回合开始时，执行 #b", " 次： NL 从 3 张随机本职业牌中选 1 张，重复一次。将两张牌挂载进同一个新可变线程。"]
+    "DESCRIPTIONS": ["回合开始时，执行 #b", " 次： NL 从 3 张随机本职业牌中选 1 张，重复 1 次。将选出的 2 张牌挂载到新建的可变线程中。"]
   },
   "Ptilopsis:StunPower": {
     "NAME": "击晕",
@@ -58,14 +62,14 @@
     "NAME": "脑啡肽",
     "DESCRIPTIONS": [
       "每回合，你主动打出的前 #b",
-      " 张牌各免费挂载一次，每次抽 1 张牌。获得能力的当回合，从下一张起计。"
+      " 张牌各免费挂载 1 次，每次抽 1 张牌。获得此能力的当回合，从之后主动打出的牌开始计数。"
     ]
   },
   "Ptilopsis:MasterTheoremPower": {
     "NAME": "主定理",
     "DESCRIPTIONS": [
       "该敌人回合开始时，失去 #b",
-      " 点生命。回合结束时层数减半，向上取整。",
+      " 点生命。回合结束时层数减半，向上取整。最后 1 层不会自行消失。",
       " 点生命。层数不再衰减。"
     ]
   },

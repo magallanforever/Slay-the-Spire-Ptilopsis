@@ -1,11 +1,15 @@
 {
   "Ptilopsis:MayerPower": {
     "NAME": "Mayer",
-    "DESCRIPTIONS": ["At the start of each turn, ptilopsis:Construct #y", " ptilopsis:Meebo ptilopsis:Threads."]
+    "DESCRIPTIONS": ["At the start of each turn, Construct #y", " Meebo Threads."]
   },
   "Ptilopsis:ClockSyncPower": {
     "NAME": "Clock Sync",
-    "DESCRIPTIONS": ["Gain #y", " Block whenever you ptilopsis:Construct a fixed ptilopsis:Thread."]
+    "DESCRIPTIONS": ["Gain #y", " Block whenever you Construct a fixed Thread."]
+  },
+  "Ptilopsis:SortedCachePower": {
+    "NAME": "Sorted Cache",
+    "DESCRIPTIONS": ["At the end of your turn, if your draw pile is nonempty and sorted by cost from lowest to highest, gain #y", " Block and gain #y", " Energy at the start of your next turn."]
   },
   "Ptilopsis:BigConstantPower": {
     "NAME": "Big Constant",

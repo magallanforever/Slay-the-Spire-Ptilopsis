@@ -1,15 +1,23 @@
 [
   {
     "NAMES": ["Scorched Earth", "scorched_earth"],
-    "DESCRIPTION": "At turn end, deal 6 base damage to ALL enemies. When removed or its removal effect triggers, deal 12 base damage to ALL enemies and apply 2 Vulnerable to ALL surviving enemies."
+    "DESCRIPTION": "Fixed Thread. Function: Deal 6 base damage to ALL enemies. Destruct: Deal 12 base damage and apply 2 Vulnerable to ALL enemies."
   },
   {
     "NAMES": ["Scorched Earth+", "scorched_earth+"],
-    "DESCRIPTION": "At turn end, deal 9 base damage to ALL enemies. When removed or its removal effect triggers, deal 18 base damage to ALL enemies and apply 2 Vulnerable to ALL surviving enemies."
+    "DESCRIPTION": "Fixed Thread. Function: Deal 9 base damage to ALL enemies. Destruct: Deal 18 base damage and apply 2 Vulnerable to ALL enemies."
   },
   {
     "NAMES": ["Meebo"],
-    "DESCRIPTION": "Gain 4 Block at turn end. When removed or its removal effect triggers, deal 14 base damage to ALL enemies and apply 1 Weak to ALL surviving enemies."
+    "DESCRIPTION": "Fixed Thread. Function: Gain 4 Block. Destruct: Deal 14 base damage and apply 1 Weak to ALL enemies."
+  },
+  {
+    "NAMES": ["Resonance Device", "resonance_device"],
+    "DESCRIPTION": "Fixed Thread. Function: Whenever you play a card manually, deal 3 base damage to a random living enemy. Destruct: Deal 12 base damage and apply 5 ptilopsis:Master_Theorem to ALL enemies."
+  },
+  {
+    "NAMES": ["Lone Trail", "lone_trail"],
+    "DESCRIPTION": "Fixed Thread. Function: At turn end, trigger the ptilopsis:Destruct effect of your leftmost ptilopsis:Thread once without removing it. Gain 1 Focus. Destruct: Deal 30 base damage to ALL enemies and gain [E] [E]."
   },
   {
     "NAMES": ["encryption", "encryption+"],
@@ -33,7 +41,7 @@
   },
   {
     "NAMES": ["Thread", "threads"],
-    "DESCRIPTION": "Occupies 1 slot. Cards can be mounted in an empty Mutable Thread, but cannot be manually unmounted. Empty Mutable Threads count as Threads; unoccupied slots do not."
+    "DESCRIPTION": "Occupies 1 slot. Cards can be mounted in an empty Mutable Thread, but cannot be manually unmounted. Empty Mutable Threads count as Threads; unoccupied slots do not. Focus changes the base damage and base Block of fixed Threads, to a minimum of 0. Cards mounted in Mutable Threads are unaffected by Focus."
   },
   {
     "NAMES": ["Construct"],
@@ -41,7 +49,7 @@
   },
   {
     "NAMES": ["Function"],
-    "DESCRIPTION": "Execute at the stated time, or at turn end if no time is specified. Play temporary effect cards for free with random targets; these count as playing cards. A Mutable Thread mounted with an Exhaust card or a Power destructs after resolving at turn end."
+    "DESCRIPTION": "Execute at the stated time, or at turn end by default. Temporary effect cards play for free with random targets and count as cards played. If any mounted or packed card has Exhaust or is a Power, the Thread destructs after all copies resolve at turn end."
   },
   {
     "NAMES": ["Mount"],
@@ -53,11 +61,11 @@
   },
   {
     "NAMES": ["Master Theorem", "master_theorem"],
-    "DESCRIPTION": "Focus changes the number of stacks applied, to a minimum of 0. At the start of the affected enemy's turn, it loses HP equal to the stacks. At the end of its turn, halve the stacks, rounded up."
+    "DESCRIPTION": "Focus changes the number of stacks applied, to a minimum of 0. At the start of the affected enemy's turn, it loses HP equal to the stacks. At the end of its turn, halve the stacks, rounded up. The final stack does not expire on its own."
   },
   {
     "NAMES": ["Inversion", "inversions"],
-    "DESCRIPTION": "Reading the draw pile from top to bottom, any pair with a higher-cost card before a lower-cost card is one inversion. Equal costs do not count. Uses current turn costs; X-cost and unplayable cards sort last."
+    "DESCRIPTION": "In draw order (from the top of the draw pile to the bottom), 2 cards form 1 inversion if the earlier card costs more than the later card. Equal costs do not count. Use current turn costs. X-cost and unplayable cards are treated as the highest cost and sort last."
   },
   {
     "NAMES": ["Aftershock", "aftershocks"],

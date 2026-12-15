@@ -4,6 +4,7 @@ import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.orbs.AbstractOrb;
 import com.megacrit.cardcrawl.orbs.EmptyOrbSlot;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -38,6 +39,19 @@ public final class ThreadNetwork {
         return count;
     }
 
+    public static int fixedThreadCount(AbstractPlayer player) {
+        if (player == null) {
+            return 0;
+        }
+        int count = 0;
+        for (AbstractOrb orb : player.orbs) {
+            if (orb instanceof ThreadOrb && !((ThreadOrb) orb).isMutable()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     public void createEmptyMutableSlot() {
         getOwner().channelOrb(new ThreadOrb(true));
     }
@@ -46,7 +60,7 @@ public final class ThreadNetwork {
         AbstractPlayer player = getOwner();
         AbstractOrb removed = player.orbs.isEmpty() ? null : player.orbs.get(player.orbs.size() - 1);
         player.decreaseMaxOrbSlots(1);
-        // Native slot loss removes the rightmost orb without invoking its lifecycle.
+        // Native slot loss removes the last slot without invoking its lifecycle.
         if (removed instanceof ThreadOrb && !player.orbs.contains(removed)) {
             ((ThreadOrb) removed).destroy(player);
         }
@@ -115,12 +129,37 @@ public final class ThreadNetwork {
         }
     }
 
+    // AbstractOrb.setSlot lays out the native queue from right to left.
+    private ThreadOrb leftmostThread() {
+        for (int i = owner.orbs.size() - 1; i >= 0; i--) {
+            AbstractOrb orb = owner.orbs.get(i);
+            if (orb instanceof ThreadOrb) {
+                return (ThreadOrb) orb;
+            }
+        }
+        return null;
+    }
+
     public void triggerLeftmostDestructEffect() {
-        List<ThreadOrb> orbs = threadOrbs();
-        if (orbs.isEmpty()) {
+        ThreadOrb left = leftmostThread();
+        if (left != null) {
+            left.triggerDestructEffect(getOwner());
+        }
+    }
+
+    public void duplicateLeftmost() {
+        AbstractPlayer player = getOwner();
+        ThreadOrb left = leftmostThread();
+        if (left == null || player.maxOrbs <= 0) {
             return;
         }
-        orbs.get(0).triggerDestructEffect(getOwner());
+
+        ThreadOrb copy = left.duplicate();
+        // Native overflow evokes the oldest orb. This command specifically replaces the leftmost thread.
+        if (player.orbs.stream().noneMatch(orb -> orb instanceof EmptyOrbSlot)) {
+            destructAndRefresh(left);
+        }
+        player.channelOrb(copy);
     }
 
     public void rotateLeftToRight() {
@@ -129,12 +168,12 @@ public final class ThreadNetwork {
             return;
         }
 
+        Collections.rotate(threads, 1);
         List<AbstractOrb> slots = getOwner().orbs;
         int threadIndex = 0;
         for (int slot = 0; slot < slots.size(); slot++) {
             if (slots.get(slot) instanceof ThreadOrb) {
-                threadIndex++;
-                slots.set(slot, threads.get(threadIndex % threads.size()));
+                slots.set(slot, threads.get(threadIndex++));
             }
         }
         relayoutOrbs();
@@ -146,8 +185,8 @@ public final class ThreadNetwork {
             return;
         }
 
-        ThreadOrb left = orbs.get(0);
-        ThreadOrb right = orbs.get(orbs.size() - 1);
+        ThreadOrb left = orbs.get(orbs.size() - 1);
+        ThreadOrb right = orbs.get(0);
         left.triggerDestructEffect(getOwner());
         right.triggerDestructEffect(getOwner());
     }
@@ -170,8 +209,8 @@ public final class ThreadNetwork {
     }
 
     public boolean destructLeftmost() {
-        List<ThreadOrb> orbs = threadOrbs();
-        return !orbs.isEmpty() && destructAndRefresh(orbs.get(0));
+        ThreadOrb left = leftmostThread();
+        return left != null && destructAndRefresh(left);
     }
 
     private boolean destructAndRefresh(ThreadOrb orb) {

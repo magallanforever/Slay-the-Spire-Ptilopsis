@@ -13,7 +13,8 @@ import Ptilopsis.cards.Malloc;
 import Ptilopsis.cards.BootWisdom;
 import Ptilopsis.cards.GoldCardVariable;
 import Ptilopsis.cards.RandomForm;
-import Ptilopsis.cards.RandomFormCardMod;
+import Ptilopsis.cards.FreeExhaustCardMod;
+import Ptilopsis.cards.Muelsyse;
 import Ptilopsis.cards.Reprogram;
 import Ptilopsis.cards.BigConstant;
 import Ptilopsis.cards.BloodBrainBarrier;
@@ -30,6 +31,7 @@ import Ptilopsis.powers.HyperthreadingPower;
 import Ptilopsis.powers.RandomFormPower;
 import Ptilopsis.powers.BigConstantPower;
 import Ptilopsis.powers.MasterTheoremPower;
+import Ptilopsis.threads.ThreadCombatTest.MockHandScreen;
 import Ptilopsis.threads.effects.CardThreadFunction;
 import Ptilopsis.threads.effects.OfflineThreadEffect;
 import Ptilopsis.threads.effects.GuardThreadEffect;
@@ -44,7 +46,6 @@ import Ptilopsis.ui.ThreadUiText;
 import basemod.helpers.CardPowerTip;
 import basemod.ReflectionHacks;
 import basemod.abstracts.AbstractCardModifier;
-import basemod.cardmods.ExhaustMod;
 import basemod.helpers.CardModifierManager;
 import basemod.patches.com.megacrit.cardcrawl.cards.AbstractCard.CardModifierPatches;
 import com.badlogic.gdx.Gdx;
@@ -432,8 +433,8 @@ final class CardInteractionTest {
                         java.util.Arrays.asList(first, second), 4), false).makeTips(0).get(0);
                 assertPhases(offline, chinese, none, chinese ? "2 张牌" : "2 cards",
                         chinese ? "获得 4 点 格挡" : "Gain 4 Block");
-                if (!(offline instanceof CardPowerTip) || offline.body.contains(chinese ? "结算后移除线程" : "Remove this Thread")) {
-                    throw new AssertionError("Offline keeps its card view and does not expire after playback");
+                if (!(offline instanceof CardPowerTip) || !offline.body.contains(chinese ? "结算后移除线程" : "Remove this Thread")) {
+                    throw new AssertionError("Offline shows expiry for a group containing an Exhaust card");
                 }
                 assertPhases(new PowerTip("empty", ThreadUiText.emptyMutableBody(1)), chinese, none, none, none);
 
@@ -520,6 +521,7 @@ final class CardInteractionTest {
             ManualMountAction action = new ManualMountAction(player, orb);
             action.update();
             equal(1, screen.opens, "manual mount opens one selection");
+            if (!screen.canPickZero || !screen.upTo) { throw new AssertionError("manual mount must stay optional"); }
             action.update();
             equal(1, screen.opens, "open selection waits without reopening");
             screen.choose(player, card);
@@ -579,6 +581,7 @@ final class CardInteractionTest {
             player.hand.addToTop(card);
             OfflineAction offline = new OfflineAction(player, 2, "offline", 4);
             offline.update();
+            if (!screen.canPickZero || !screen.upTo) { throw new AssertionError("Offline must stay optional"); }
             screen.choose(player, null);
             screen.wereCardsRetrieved = true;
             offline.update();
@@ -598,24 +601,6 @@ final class CardInteractionTest {
         ThreadOrb orb = new ThreadOrb(true);
         player.orbs.add(orb);
         return orb;
-    }
-
-    private static class MockHandScreen extends HandCardSelectScreen {
-        int opens;
-        @Override public void open(String prompt, int count, boolean anyNumber, boolean canPickZero,
-                boolean forUpgrade, boolean forTransform, boolean upTo) {
-            opens++;
-            this.selectedCards.clear();
-            this.wereCardsRetrieved = false;
-            AbstractDungeon.isScreenUp = true;
-        }
-        void choose(AbstractPlayer player, AbstractCard card) {
-            if (card != null) {
-                player.hand.removeCard(card);
-                this.selectedCards.addToTop(card);
-            }
-            AbstractDungeon.isScreenUp = false;
-        }
     }
 
     private static void testStartingDeck() throws Exception {
@@ -701,8 +686,8 @@ final class CardInteractionTest {
         CountingFunction right = new CountingFunction();
         ThreadOrb first = new ThreadOrb(false, left);
         ThreadOrb last = new ThreadOrb(false, right);
-        player.orbs.add(first);
         player.orbs.add(last);
+        player.orbs.add(first);
         triggerPowers(player, true);
         equal(normal + upgraded, left.hits, "left edge triggers once per stack");
         equal(upgraded, right.hits, "only upgraded stacks trigger the right edge");
@@ -729,21 +714,25 @@ final class CardInteractionTest {
         }
     }
 
-    private static void testGeneratedCards(AbstractPlayer player) throws Exception {
+    static SpireField<ArrayList<AbstractCardModifier>> cardModifierField() {
         Map<String, UIStrings> ui = ReflectionHacks.getPrivateStatic(LocalizedStrings.class, "ui");
         ui.putAll(new Gson().fromJson(Gdx.files.classpath("localization/basemod/eng/cardMods.json").readString("UTF-8"),
                 new TypeToken<Map<String, UIStrings>>() { }.getType()));
-        SpireField<ArrayList<AbstractCardModifier>> originalField = CardModifierPatches.CardModifierFields.cardModifiers;
-        CardLibrary.LibraryType originalColor = PtilopsisCharacter.LibraryEnums.PTILOPSIS_COLOR;
-        Map<String, AbstractCard> originalCards = new HashMap<>(CardLibrary.cards);
         // ModTheSpire's field injection is absent in the headless test process.
-        CardModifierPatches.CardModifierFields.cardModifiers = new SpireField<ArrayList<AbstractCardModifier>>(ArrayList::new) {
+        return new SpireField<ArrayList<AbstractCardModifier>>(ArrayList::new) {
             private final Map<Object, ArrayList<AbstractCardModifier>> values = new IdentityHashMap<>();
             @Override public ArrayList<AbstractCardModifier> get(Object card) {
                 return values.computeIfAbsent(card, ignored -> new ArrayList<>());
             }
             @Override public void set(Object card, ArrayList<AbstractCardModifier> value) { values.put(card, value); }
         };
+    }
+
+    private static void testGeneratedCards(AbstractPlayer player) throws Exception {
+        SpireField<ArrayList<AbstractCardModifier>> originalField = CardModifierPatches.CardModifierFields.cardModifiers;
+        CardLibrary.LibraryType originalColor = PtilopsisCharacter.LibraryEnums.PTILOPSIS_COLOR;
+        Map<String, AbstractCard> originalCards = new HashMap<>(CardLibrary.cards);
+        CardModifierPatches.CardModifierFields.cardModifiers = cardModifierField();
         try {
             PtilopsisCharacter.LibraryEnums.PTILOPSIS_COLOR = CardLibrary.LibraryType.RED;
             for (boolean alreadyExhausts : new boolean[] {false, true}) {
@@ -757,28 +746,58 @@ final class CardInteractionTest {
                     if (!(action instanceof MakeTempCardInHandAction)) {
                         throw new AssertionError("generated cards must use native hand insertion");
                     }
-                    Method makeNewCard = MakeTempCardInHandAction.class.getDeclaredMethod("makeNewCard");
-                    makeNewCard.setAccessible(true);
-                    AbstractCard card = (AbstractCard) makeNewCard.invoke(action);
-                    assertDiscountedExhaust(card, alreadyExhausts);
-                    assertDiscountedExhaust(card.makeStatEquivalentCopy(), alreadyExhausts);
+                    AbstractCard card = makeHandCard(action);
+                    assertDiscountedExhaust(card);
+                    assertDiscountedExhaust(card.makeStatEquivalentCopy());
                     CardThreadFunction function = new CardThreadFunction(card);
                     if (!function.expiresAtEndOfTurn()) {
                         throw new AssertionError("generated Exhaust card must expire its mounted thread");
                     }
-                    assertDiscountedExhaust(function.makePreviewCards().get(0), alreadyExhausts);
+                    assertDiscountedExhaust(function.makePreviewCards().get(0));
                 }
                 equal(2, template.cost, "card library cost must remain unchanged");
                 if (template.exhaust != alreadyExhausts || !CardModifierManager.modifiers(template).isEmpty()) {
                     throw new AssertionError("generation modified the library template");
                 }
             }
+            testQuickIterationCosts(player);
             testRandomForm(player);
         } finally {
             CardModifierPatches.CardModifierFields.cardModifiers = originalField;
             PtilopsisCharacter.LibraryEnums.PTILOPSIS_COLOR = originalColor;
             CardLibrary.cards.clear();
             CardLibrary.cards.putAll(originalCards);
+        }
+    }
+
+    private static void testQuickIterationCosts(AbstractPlayer player) {
+        for (AbstractCard template : new AbstractCard[] {new Malloc(), new Muelsyse(), new BigConstant()}) {
+            AbstractDungeon.actionManager = new GameActionManager();
+            template.color = AbstractCard.CardColor.RED;
+            CardLibrary.cards.clear();
+            CardLibrary.cards.put(template.cardID, template);
+            GenerateDiscountedPtilopsisCardsAction generate = new GenerateDiscountedPtilopsisCardsAction(player, 1);
+            generate.update();
+            generate.update();
+            equal(1, AbstractDungeon.actionManager.actions.size(), "Quick Iteration generates once");
+            AbstractCard generated = ReflectionHacks.getPrivate(AbstractDungeon.actionManager.actions.remove(0),
+                    MakeTempCardInHandAction.class, "c");
+            AbstractCard card = generated.makeStatEquivalentCopy();
+            CardModifierPatches.CardModifierStatEquivalentCopyModifiers.Insert(generated, card);
+            card.resetAttributes();
+            card.triggerWhenDrawn();
+            card.onPlayCard(new Malloc(), null);
+            card.applyPowers();
+            assertDiscountedExhaust(card);
+            if (card instanceof Muelsyse) {
+                card.upgrade();
+                card.applyPowers();
+                equal(0, card.costForTurn, "Muelsyse stays free through upgrade and recalculation");
+                equal(15, new Muelsyse().cost, "ordinary Muelsyse still follows combat count");
+            }
+            if (card instanceof BigConstant && RandomFormPatches.dispositionType(card, true) == AbstractCard.CardType.POWER) {
+                throw new AssertionError("Quick Iteration Powers must also reach the native Exhaust branch");
+            }
         }
     }
 
@@ -837,7 +856,7 @@ final class CardInteractionTest {
                 copy.resetAttributes();
                 equal(0, copy.cost, "base cost survives the draw pile action's copy");
                 equal(0, copy.costForTurn, "turn cost survives reset");
-                if (!copy.exhaust || !RandomFormCardMod.isGenerated(copy)) {
+                if (!copy.exhaust || !FreeExhaustCardMod.isGenerated(copy)) {
                     throw new AssertionError("Exhaust and its marker survive the draw pile action's copy");
                 }
                 if (copy.type == AbstractCard.CardType.POWER
@@ -926,9 +945,7 @@ final class CardInteractionTest {
             if (!(queued instanceof MakeTempCardInHandAction)) {
                 throw new AssertionError("Source Private Key must use native hand insertion");
             }
-            Method makeNewCard = MakeTempCardInHandAction.class.getDeclaredMethod("makeNewCard");
-            makeNewCard.setAccessible(true);
-            AbstractCard reward = (AbstractCard) makeNewCard.invoke(queued);
+            AbstractCard reward = makeHandCard(queued);
             equal(0, reward.costForTurn, "selected card costs zero this turn");
         } finally {
             CardLibrary.cards.clear();
@@ -985,11 +1002,18 @@ final class CardInteractionTest {
         }
     }
 
-    private static void assertDiscountedExhaust(AbstractCard card, boolean inherent) {
+    static AbstractCard makeHandCard(AbstractGameAction insert) throws ReflectiveOperationException {
+        Method makeNewCard = MakeTempCardInHandAction.class.getDeclaredMethod("makeNewCard");
+        makeNewCard.setAccessible(true);
+        return (AbstractCard) makeNewCard.invoke(insert);
+    }
+
+    static void assertDiscountedExhaust(AbstractCard card) {
         equal(0, card.cost, "generated combat cost");
         equal(0, card.costForTurn, "generated turn cost");
         if (!card.exhaust) { throw new AssertionError("Exhaust was lost during copying"); }
-        equal(inherent ? 0 : 1, CardModifierManager.getModifiers(card, ExhaustMod.ID).size(), "no duplicate Exhaust modifier");
+        equal(1, CardModifierManager.modifiers(card).size(), "one shared cost and Exhaust modifier");
+        if (!FreeExhaustCardMod.isGenerated(card)) { throw new AssertionError("generated marker missing"); }
         String description = CardModifierManager.onCreateDescription(card, card.rawDescription);
         equal(1, description.split("Exhaust", -1).length - 1, "description displays Exhaust once");
     }

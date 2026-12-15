@@ -1,6 +1,6 @@
 package Ptilopsis.patches;
 
-import Ptilopsis.cards.RandomFormCardMod;
+import Ptilopsis.cards.FreeExhaustCardMod;
 import com.evacipated.cardcrawl.modthespire.lib.SpireInstrumentPatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
 import com.megacrit.cardcrawl.actions.GameActionManager;
@@ -50,7 +50,7 @@ public final class RandomFormPatches {
 
     public static AbstractCard.CardType dispositionType(AbstractCard card, boolean exhaust) {
         // Route marked Powers through the normal Exhaust branch without changing their actual type.
-        if (exhaust && card.type == AbstractCard.CardType.POWER && RandomFormCardMod.isGenerated(card)) {
+        if (exhaust && card.type == AbstractCard.CardType.POWER && FreeExhaustCardMod.isGenerated(card)) {
             return AbstractCard.CardType.SKILL;
         }
         return card.type;

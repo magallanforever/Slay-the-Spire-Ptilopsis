@@ -17,6 +17,17 @@ public final class OfflineThreadEffect extends CardThreadFunction {
         this.displayName = displayName;
     }
 
+    private OfflineThreadEffect(OfflineThreadEffect source) {
+        super(source);
+        this.displayName = source.displayName;
+        this.blockOnDestruct = source.blockOnDestruct;
+    }
+
+    @Override
+    public OfflineThreadEffect copy() {
+        return new OfflineThreadEffect(this);
+    }
+
     @Override
     public String getDisplayName() {
         return this.displayName;
@@ -27,11 +38,6 @@ public final class OfflineThreadEffect extends CardThreadFunction {
         if (!this.destroyed) {
             super.atEndOfTurn(player);
         }
-    }
-
-    @Override
-    public boolean expiresAtEndOfTurn() {
-        return false;
     }
 
     @Override

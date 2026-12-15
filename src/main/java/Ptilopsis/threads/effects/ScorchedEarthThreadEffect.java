@@ -18,6 +18,11 @@ public final class ScorchedEarthThreadEffect implements ThreadFunction {
     }
 
     @Override
+    public ScorchedEarthThreadEffect copy() {
+        return new ScorchedEarthThreadEffect(this.upgraded);
+    }
+
+    @Override
     public String getDisplayName() {
         return Effect.SCORCHED_EARTH.getDisplayName() + (this.upgraded ? "+" : "");
     }

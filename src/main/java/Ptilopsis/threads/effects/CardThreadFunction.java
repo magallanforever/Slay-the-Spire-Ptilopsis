@@ -22,6 +22,15 @@ public class CardThreadFunction implements ThreadFunction {
         }
     }
 
+    protected CardThreadFunction(CardThreadFunction source) {
+        this(source.storedCards);
+    }
+
+    @Override
+    public CardThreadFunction copy() {
+        return new CardThreadFunction(this.storedCards);
+    }
+
     @Override
     public String getDisplayName() {
         List<String> names = new ArrayList<>();

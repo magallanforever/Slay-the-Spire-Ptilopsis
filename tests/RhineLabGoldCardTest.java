@@ -35,10 +35,7 @@ import com.megacrit.cardcrawl.powers.WeakPower;
 import com.megacrit.cardcrawl.stances.NeutralStance;
 import com.megacrit.cardcrawl.vfx.TintEffect;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 final class RhineLabGoldCardTest {
@@ -52,13 +49,7 @@ final class RhineLabGoldCardTest {
         GameActionManager savedActions = AbstractDungeon.actionManager;
         MonsterGroup savedMonsters = AbstractDungeon.getCurrRoom().monsters;
         SpireField<Set<ThreadCardPlayback>> original = ThreadCardPlayback.Origin.ancestors;
-        // ModTheSpire does not inject per-card fields in the offline runner.
-        ThreadCardPlayback.Origin.ancestors = new SpireField<Set<ThreadCardPlayback>>(HashSet::new) {
-            private final Map<Object, Set<ThreadCardPlayback>> values = new IdentityHashMap<>();
-
-            @Override public Set<ThreadCardPlayback> get(Object card) { return this.values.get(card); }
-            @Override public void set(Object card, Set<ThreadCardPlayback> value) { this.values.put(card, value); }
-        };
+        ThreadCardPlayback.Origin.ancestors = ThreadCombatTest.playbackOriginField();
         ProbePlayer player = ThreadCombatTest.bare(ProbePlayer.class);
         player.isPlayer = true;
         player.currentHealth = player.maxHealth = 100;

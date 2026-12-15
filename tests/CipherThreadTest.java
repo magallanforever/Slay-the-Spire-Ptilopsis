@@ -31,27 +31,19 @@ import com.megacrit.cardcrawl.monsters.exordium.JawWorm;
 import com.megacrit.cardcrawl.orbs.EmptyOrbSlot;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.powers.DexterityPower;
+import com.megacrit.cardcrawl.powers.FocusPower;
 import com.megacrit.cardcrawl.powers.StrengthPower;
 import com.megacrit.cardcrawl.screens.CardRewardScreen;
 import com.megacrit.cardcrawl.random.Random;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 final class CipherThreadTest {
     static void run(AbstractPlayer player) throws Exception {
         List<AbstractMonster> enemies = new ArrayList<>(AbstractDungeon.getMonsters().monsters);
         SpireField<Set<ThreadCardPlayback>> original = ThreadCardPlayback.Origin.ancestors;
-        ThreadCardPlayback.Origin.ancestors = new SpireField<Set<ThreadCardPlayback>>(HashSet::new) {
-            private final Map<Object, Set<ThreadCardPlayback>> values = new IdentityHashMap<>();
-            @Override public Set<ThreadCardPlayback> get(Object card) {
-                return values.computeIfAbsent(card, ignored -> new HashSet<>());
-            }
-            @Override public void set(Object card, Set<ThreadCardPlayback> value) { values.put(card, value); }
-        };
+        ThreadCardPlayback.Origin.ancestors = ThreadCombatTest.playbackOriginField();
         try {
             player.powers.clear();
             player.orbs.clear();
@@ -122,6 +114,7 @@ final class CipherThreadTest {
             player.powers.clear(); // Native pre-battle setup clears player powers.
             check(CipherGrowthPower.baseValue(player, Kind.ENCRYPTION) == 1
                     && CipherGrowthPower.baseValue(player, Kind.DECRYPTION) == 1, "new combat starts both counters at 1");
+            testFocus(player, enemy);
             testHashSalt(player, enemy);
             testSSH(player, enemy);
             testUltimateExploit(player, enemy);
@@ -145,6 +138,33 @@ final class CipherThreadTest {
         System.out.println("cipher_threads_ok");
     }
 
+    private static void testFocus(AbstractPlayer player, AbstractMonster enemy) {
+        FocusPower focus = new FocusPower(player, 0);
+        player.powers.add(focus);
+        CipherThreadEffect encryption = new CipherThreadEffect(Kind.ENCRYPTION, true);
+        CipherThreadEffect decryption = new CipherThreadEffect(Kind.DECRYPTION, false);
+        ThreadPreview encryptionHover = new ThreadPreview(encryption, false);
+        ThreadPreview decryptionHover = new ThreadPreview(decryption, false);
+        int[][] cases = {{3, 7, 4}, {-1, 4, 1}, {-10, 0, 0}};
+        for (int i = 0; i < cases.length; i++) {
+            int[] expected = cases[i];
+            encryption.atEndOfTurn(player);
+            decryption.triggerDestructEffect(player);
+            // The queued copies and open hovers must both use the new Focus value.
+            focus.amount = expected[0];
+            check(encryptionHover.makeTips(0).get(0).body.contains("#y" + expected[1] + " damage"),
+                    "fixed Encryption hover updates with Focus " + focus.amount);
+            check(decryptionHover.makeTips(0).get(0).body.contains("#y" + expected[2] + " Block"),
+                    "fixed Decryption hover updates with Focus " + focus.amount);
+            resolve(player, enemy, expected[1], true);
+            resolve(player, enemy, expected[2], false);
+            check(CipherGrowthPower.baseValue(player, Kind.ENCRYPTION) == i + 2
+                    && CipherGrowthPower.baseValue(player, Kind.DECRYPTION) == i + 2,
+                    "both fixed ciphers grow by exactly 1 with Focus " + focus.amount);
+        }
+        player.powers.clear();
+    }
+
     private static void testHashCollision(AbstractPlayer player, AbstractMonster enemy) throws Exception {
         List<AbstractMonster> enemies = AbstractDungeon.getMonsters().monsters;
         AbstractMonster halfDead = ThreadCombatTest.bare(JawWorm.class);
@@ -164,6 +184,7 @@ final class CipherThreadTest {
             for (boolean upgraded : new boolean[] {false, true}) {
                 player.powers.clear();
                 player.powers.add(new AsymmetricEncryptionPower(player));
+                player.powers.add(new FocusPower(player, upgraded ? -9 : 3));
                 HashCollision card = new HashCollision();
                 if (upgraded) { card.upgrade(); }
                 card.calculateCardDamage(enemy);
@@ -357,6 +378,16 @@ final class CipherThreadTest {
         try {
             MockChoiceScreen screen = ThreadCombatTest.bare(MockChoiceScreen.class);
             AbstractDungeon.cardRewardScreen = screen;
+            player.powers.clear();
+            player.powers.add(new AsymmetricEncryptionPower(player));
+            for (CipherChoiceAction.Mode mode : CipherChoiceAction.Mode.values()) {
+                AbstractDungeon.isScreenUp = false;
+                CipherChoiceAction choice = new CipherChoiceAction(player, 1, mode);
+                choice.update();
+                int expected = mode == CipherChoiceAction.Mode.CONSTRUCT ? 4 : 1;
+                check(screen.rewardGroup.get(0).damage == expected && screen.rewardGroup.get(1).block == expected,
+                        "only construction previews include the thread upgrade");
+            }
             for (int scenario = 0; scenario < 4; scenario++) {
                 boolean upgraded = scenario == 1;
                 player.powers.clear();
@@ -449,6 +480,8 @@ final class CipherThreadTest {
             player.orbs.clear();
             for (int[] picks : new int[][] {{0, 0, 0}, {1, 1, 1}, {0, 1, 0, 1, 0}}) {
                 player.powers.clear();
+                FocusPower focus = new FocusPower(player, 3);
+                player.powers.add(focus);
                 screen.openCount = 0;
                 AbstractDungeon.isScreenUp = false;
                 AbstractDungeon.actionManager = new GameActionManager();
@@ -462,6 +495,7 @@ final class CipherThreadTest {
                 check(actions.size() == 1 && actions.get(0) instanceof CipherChoiceAction, "card starts one sequential choice action");
                 int[] expected = {1, 1};
                 for (int i = 0; i < picks.length; i++) {
+                    focus.amount = i % 2 == 0 ? 3 : -9;
                     AbstractGameAction choose = actions.remove(0);
                     choose.update();
                     choose.update();

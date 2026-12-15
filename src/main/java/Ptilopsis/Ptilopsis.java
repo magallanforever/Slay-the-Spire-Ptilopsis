@@ -19,12 +19,20 @@ import com.megacrit.cardcrawl.localization.Keyword;
 import com.megacrit.cardcrawl.localization.RelicStrings;
 import com.megacrit.cardcrawl.unlock.UnlockTracker;
 
+import Ptilopsis.cards.BinarySearch;
+import Ptilopsis.cards.BogoSort;
 import Ptilopsis.cards.BootThread;
 import Ptilopsis.cards.BranchPruning;
+import Ptilopsis.cards.BubbleSort;
+import Ptilopsis.cards.ChainInjection;
+import Ptilopsis.cards.Checksum;
+import Ptilopsis.cards.ColdBoot;
 import Ptilopsis.cards.ContextSwitch;
+import Ptilopsis.cards.Deadlock;
 import Ptilopsis.cards.GarbageCollection;
 import Ptilopsis.cards.HardwareInterrupt;
 import Ptilopsis.cards.HashCollision;
+import Ptilopsis.cards.InsertionSort;
 import Ptilopsis.cards.SqrtDecomposition;
 import Ptilopsis.cards.DelayCompensation;
 import Ptilopsis.cards.StaticPulse;
@@ -38,6 +46,12 @@ import Ptilopsis.cards.MemoryCheck;
 import Ptilopsis.cards.EmergencyOverload;
 import Ptilopsis.cards.Ifrit;
 import Ptilopsis.cards.Mayer;
+import Ptilopsis.cards.Dorothy;
+import Ptilopsis.cards.Astgenne;
+import Ptilopsis.cards.Hoolheyak;
+import Ptilopsis.cards.Nasti;
+import Ptilopsis.cards.RpPlusPlus;
+import Ptilopsis.cards.Kristen;
 import Ptilopsis.cards.BootWisdom;
 import Ptilopsis.cards.FFT;
 import Ptilopsis.cards.GoldCardVariable;
@@ -49,6 +63,7 @@ import Ptilopsis.cards.ClockSync;
 import Ptilopsis.cards.DistributedStrike;
 import Ptilopsis.cards.RecursiveSpread;
 import Ptilopsis.cards.StackOverflow;
+import Ptilopsis.cards.StackPush;
 import Ptilopsis.cards.Closure;
 import Ptilopsis.cards.CoroutineYield;
 import Ptilopsis.cards.CrystallineDream;
@@ -64,17 +79,26 @@ import Ptilopsis.cards.MemoryLeak;
 import Ptilopsis.cards.GradientDescent;
 import Ptilopsis.cards.BloodBrainBarrier;
 import Ptilopsis.cards.MedicalInstruction;
+import Ptilopsis.cards.MaxHeap;
+import Ptilopsis.cards.Memcpy;
 import Ptilopsis.cards.MergeSort;
+import Ptilopsis.cards.MonotonicStack;
 import Ptilopsis.cards.Muelsyse;
 import Ptilopsis.cards.NeuralStrike;
 import Ptilopsis.cards.Offline;
 import Ptilopsis.cards.OverflowCheck;
 import Ptilopsis.cards.ProtocolConcurrency;
 import Ptilopsis.cards.QuickIteration;
+import Ptilopsis.cards.QuickSelect;
+import Ptilopsis.cards.QuickSort;
+import Ptilopsis.cards.RadixSort;
 import Ptilopsis.cards.ReadOnlyThread;
+import Ptilopsis.cards.RegretGreedy;
 import Ptilopsis.cards.Rosmontis;
 import Ptilopsis.cards.Saria;
 import Ptilopsis.cards.Silence;
+import Ptilopsis.cards.SignalJam;
+import Ptilopsis.cards.SortedCache;
 import Ptilopsis.cards.WakeRoutine;
 import Ptilopsis.character.PtilopsisCharacter;
 import Ptilopsis.potions.SourcePrivateKey;
@@ -172,6 +196,13 @@ public class Ptilopsis implements EditCardsSubscriber, EditCharactersSubscriber,
                 new SqrtDecomposition(),
                 new HardwareInterrupt(),
                 new HashCollision(),
+                new StackPush(),
+                new RegretGreedy(),
+                new QuickSort(),
+                new BubbleSort(),
+                new MonotonicStack(),
+                new Checksum(),
+                new SignalJam(),
                 new BranchPruning(),
                 new ContextSwitch(),
                 new GarbageCollection(),
@@ -211,6 +242,17 @@ public class Ptilopsis implements EditCardsSubscriber, EditCharactersSubscriber,
                 new CrystallineDream(),
                 new Hyperthreading(),
                 new MergeSort(),
+                new RadixSort(),
+                new ChainInjection(),
+                new InsertionSort(),
+                new QuickSelect(),
+                new BogoSort(),
+                new SortedCache(),
+                new BinarySearch(),
+                new MaxHeap(),
+                new Memcpy(),
+                new Deadlock(),
+                new ColdBoot(),
                 new QuickIteration(),
                 new Offline(),
                 new Magallan(),
@@ -218,6 +260,12 @@ public class Ptilopsis implements EditCardsSubscriber, EditCharactersSubscriber,
                 new Saria(),
                 new Ifrit(),
                 new Mayer(),
+                new Dorothy(),
+                new Astgenne(),
+                new Hoolheyak(),
+                new Nasti(),
+                new RpPlusPlus(),
+                new Kristen(),
                 new Silence(),
                 new ExtremeDataConstruction(),
                 new Muelsyse(),

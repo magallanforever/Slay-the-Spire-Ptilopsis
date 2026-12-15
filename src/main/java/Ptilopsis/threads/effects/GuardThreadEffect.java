@@ -21,6 +21,11 @@ public class GuardThreadEffect implements ThreadFunction {
     }
 
     @Override
+    public GuardThreadEffect copy() {
+        return new GuardThreadEffect(this.displayName, this.block, this.drawOnDestruct);
+    }
+
+    @Override
     public String getDisplayName() {
         return this.displayName;
     }

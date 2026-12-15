@@ -19,6 +19,11 @@ public class GradientDescentThreadEffect implements ThreadFunction {
     }
 
     @Override
+    public GradientDescentThreadEffect copy() {
+        return new GradientDescentThreadEffect(this.displayName, this.amount);
+    }
+
+    @Override
     public String getDisplayName() {
         return this.displayName;
     }

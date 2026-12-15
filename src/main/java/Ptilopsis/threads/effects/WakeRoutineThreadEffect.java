@@ -19,6 +19,11 @@ public class WakeRoutineThreadEffect implements ThreadFunction {
     }
 
     @Override
+    public WakeRoutineThreadEffect copy() {
+        return new WakeRoutineThreadEffect(this.displayName, this.drawAmount);
+    }
+
+    @Override
     public String getDisplayName() {
         return this.displayName;
     }

@@ -1,6 +1,7 @@
 package Ptilopsis.cards;
 
 import Ptilopsis.Ptilopsis;
+import Ptilopsis.actions.ThreadCommandAction;
 import Ptilopsis.powers.CipherGrowthPower;
 import Ptilopsis.powers.AsymmetricEncryptionPower;
 import Ptilopsis.powers.CipherGrowthPower.Kind;
@@ -12,8 +13,11 @@ import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
+import com.megacrit.cardcrawl.powers.AbstractPower;
+import com.megacrit.cardcrawl.powers.FocusPower;
 import com.megacrit.cardcrawl.powers.VulnerablePower;
 import com.megacrit.cardcrawl.powers.WeakPower;
+import com.megacrit.cardcrawl.rooms.AbstractRoom;
 
 /** Temporary effect cards are not registered in the reward or generation pools. */
 public final class ThreadEffectCard extends AbstractPtilopsisCard {
@@ -23,7 +27,9 @@ public final class ThreadEffectCard extends AbstractPtilopsisCard {
         THEOREM("GradientStep"), THEOREM_ALL("GradientRelease"),
         ENEMY_GUARD("OverloadGuard"), OVERLOAD_DISCARD("OverloadDiscard"), OVERLOAD_DRAW("OverloadDraw"),
         ENCRYPTION("Encryption"), DECRYPTION("Decryption"),
-        SCORCHED_EARTH("ScorchedEarth"), SCORCHED_EARTH_RELEASE("ScorchedEarthRelease"), MEEBO_EXPLOSION("MeeboExplosion");
+        SCORCHED_EARTH("ScorchedEarth"), SCORCHED_EARTH_RELEASE("ScorchedEarthRelease"), MEEBO_EXPLOSION("MeeboExplosion"),
+        RESONANCE_PULSE("ResonancePulse"), RESONANCE_RELEASE("ResonanceRelease"),
+        LONE_TRAIL("LoneTrail"), LONE_TRAIL_RELEASE("LoneTrailRelease");
 
         private final String id;
 
@@ -36,11 +42,21 @@ public final class ThreadEffectCard extends AbstractPtilopsisCard {
         }
 
         private boolean dealsAreaDamage() {
-            return this == PULSE || this == SCORCHED_EARTH || this == SCORCHED_EARTH_RELEASE || this == MEEBO_EXPLOSION;
+            return this == PULSE || this == SCORCHED_EARTH || this == SCORCHED_EARTH_RELEASE
+                    || this == MEEBO_EXPLOSION || this == RESONANCE_RELEASE || this == LONE_TRAIL_RELEASE;
+        }
+
+        private boolean dealsDamage() {
+            return dealsAreaDamage() || this == ENCRYPTION || this == RESONANCE_PULSE;
+        }
+
+        private boolean grantsBlock() {
+            return this == GUARD || this == CALCIFICATION || this == ENEMY_GUARD || this == DECRYPTION;
         }
     }
 
     private final Effect effect;
+    private final int rawAmount;
     private final boolean cipherThread;
     private static final int CIPHER_UPGRADE_BONUS = 3;
 
@@ -50,14 +66,14 @@ public final class ThreadEffectCard extends AbstractPtilopsisCard {
 
     private ThreadEffectCard(Effect effect, int amount, boolean cipherThread) {
         super(Ptilopsis.makeID(effect.id), 0,
-                effect.dealsAreaDamage() || effect == Effect.ENCRYPTION ? CardType.ATTACK : CardType.SKILL, CardRarity.SPECIAL,
+                effect.dealsDamage() ? CardType.ATTACK : CardType.SKILL, CardRarity.SPECIAL,
                 targetFor(effect));
         this.effect = effect;
+        this.rawAmount = amount;
         this.cipherThread = cipherThread;
-        this.baseBlock = this.block = effect == Effect.GUARD || effect == Effect.CALCIFICATION
-                || effect == Effect.ENEMY_GUARD || effect == Effect.DECRYPTION ? amount : 0;
-        this.baseMagicNumber = this.magicNumber = amount;
-        this.baseDamage = this.damage = effect.dealsAreaDamage() || effect == Effect.ENCRYPTION ? amount : 0;
+        this.baseBlock = this.block = effect.grantsBlock() ? amount : 0;
+        this.baseMagicNumber = this.magicNumber = effect == Effect.RESONANCE_RELEASE ? 5 : amount;
+        this.baseDamage = this.damage = effect.dealsDamage() ? amount : 0;
         this.isMultiDamage = effect.dealsAreaDamage();
         this.purgeOnUse = true;
         if (effect == Effect.CALCIFICATION && amount == 5) {
@@ -69,12 +85,12 @@ public final class ThreadEffectCard extends AbstractPtilopsisCard {
         ThreadEffectCard card = new ThreadEffectCard(
                 kind == Kind.ENCRYPTION ? Effect.ENCRYPTION : Effect.DECRYPTION, 1, true);
         if (upgraded) { card.upgrade(); }
-        card.refreshCipherBase();
+        card.refreshBaseValues();
         return card;
     }
 
     private static CardTarget targetFor(Effect effect) {
-        if (effect == Effect.THEOREM || effect == Effect.ENCRYPTION) {
+        if (effect == Effect.THEOREM || effect == Effect.ENCRYPTION || effect == Effect.RESONANCE_PULSE) {
             return CardTarget.ENEMY;
         }
         if (effect.dealsAreaDamage() || effect == Effect.THEOREM_ALL) {
@@ -96,13 +112,24 @@ public final class ThreadEffectCard extends AbstractPtilopsisCard {
                 gainBlock(player);
             }
             addToBot(new ApplyPowerAction(player, player, new CipherGrowthPower(player, cipherKind(), 1), 1));
+        } else if (this.effect == Effect.RESONANCE_PULSE) {
+            if (monster != null && !monster.isDeadOrEscaped() && !monster.halfDead) {
+                dealDamage(player, monster, AbstractGameAction.AttackEffect.LIGHTNING);
+            }
         } else if (this.effect.dealsAreaDamage()) {
             dealDamageToAll(player, AbstractGameAction.AttackEffect.FIRE);
             if (this.effect == Effect.SCORCHED_EARTH_RELEASE) {
                 applyPowerToSurvivingEnemies(player, enemy -> new VulnerablePower(enemy, 2, false));
             } else if (this.effect == Effect.MEEBO_EXPLOSION) {
                 applyPowerToSurvivingEnemies(player, enemy -> new WeakPower(enemy, 1, false));
+            } else if (this.effect == Effect.RESONANCE_RELEASE) {
+                applyMasterTheoremToAll(player);
+            } else if (this.effect == Effect.LONE_TRAIL_RELEASE) {
+                gainEnergy(2);
             }
+        } else if (this.effect == Effect.LONE_TRAIL) {
+            addToBot(new ThreadCommandAction(player, ThreadCommandAction.Command.TRIGGER_LEFTMOST_DESTRUCT_EFFECT));
+            addToBot(new ApplyPowerAction(player, player, new FocusPower(player, this.magicNumber)));
         } else if (this.effect == Effect.THEOREM) {
             applyMasterTheorem(player, monster);
         } else if (this.effect == Effect.THEOREM_ALL) {
@@ -131,28 +158,58 @@ public final class ThreadEffectCard extends AbstractPtilopsisCard {
         return this.effect == Effect.ENCRYPTION ? Kind.ENCRYPTION : Kind.DECRYPTION;
     }
 
-    private void refreshCipherBase() {
-        if (this.cipherThread && AsymmetricEncryptionPower.isActive(AbstractDungeon.player)) {
-            upgrade();
+    private void refreshBaseValues() {
+        boolean dealsDamage = this.effect.dealsDamage();
+        if (!dealsDamage && !this.effect.grantsBlock()) {
+            return;
         }
-        int bonus = this.upgraded ? CIPHER_UPGRADE_BONUS : 0;
-        if (this.effect == Effect.ENCRYPTION) {
-            this.baseDamage = CipherGrowthPower.baseValue(AbstractDungeon.player, Kind.ENCRYPTION) + bonus;
-        } else if (this.effect == Effect.DECRYPTION) {
-            this.baseBlock = CipherGrowthPower.baseValue(AbstractDungeon.player, Kind.DECRYPTION) + bonus;
+
+        AbstractPlayer player = AbstractDungeon.player;
+        boolean cipher = this.effect == Effect.ENCRYPTION || this.effect == Effect.DECRYPTION;
+        int amount = this.rawAmount;
+        if (cipher) {
+            if (this.cipherThread && AsymmetricEncryptionPower.isActive(player)) {
+                upgrade();
+            }
+            amount = CipherGrowthPower.baseValue(player, cipherKind()) + (this.upgraded ? CIPHER_UPGRADE_BONUS : 0);
+        }
+        if (!cipher || this.cipherThread) {
+            AbstractPower focus = player != null && CombatCardCounter.isCombatActive()
+                    ? player.getPower(FocusPower.POWER_ID) : null;
+            amount = Math.max(0, amount + (focus == null ? 0 : focus.amount));
+        }
+        if (dealsDamage) {
+            this.baseDamage = amount;
+        } else {
+            this.baseBlock = amount;
         }
     }
 
     @Override
     public void applyPowers() {
-        refreshCipherBase();
-        super.applyPowers();
+        refreshBaseValues();
+        if (canCalculate(this.isMultiDamage)) {
+            super.applyPowers();
+        } else {
+            resetAttributes();
+        }
     }
 
     @Override
     public void calculateCardDamage(AbstractMonster monster) {
-        refreshCipherBase();
-        super.calculateCardDamage(monster);
+        refreshBaseValues();
+        if (canCalculate(this.isMultiDamage || monster == null)) {
+            super.calculateCardDamage(monster);
+        } else {
+            resetAttributes();
+        }
+    }
+
+    private static boolean canCalculate(boolean needsMonsters) {
+        if (AbstractDungeon.player == null) { return false; }
+        if (!needsMonsters) { return true; }
+        AbstractRoom room = AbstractDungeon.currMapNode == null ? null : AbstractDungeon.getCurrRoom();
+        return room != null && room.monsters != null;
     }
 
     @Override
@@ -164,7 +221,7 @@ public final class ThreadEffectCard extends AbstractPtilopsisCard {
 
     @Override
     public AbstractCard makeCopy() {
-        ThreadEffectCard copy = new ThreadEffectCard(this.effect, this.baseMagicNumber, this.cipherThread);
+        ThreadEffectCard copy = new ThreadEffectCard(this.effect, this.rawAmount, this.cipherThread);
         if (this.cipherThread && this.upgraded) { copy.upgrade(); }
         return copy;
     }

@@ -1,7 +1,6 @@
 package Ptilopsis.actions;
 
-import Ptilopsis.cards.RandomFormCardMod;
-import basemod.helpers.CardModifierManager;
+import Ptilopsis.cards.FreeExhaustCardMod;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.common.MakeTempCardInDrawPileAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -31,7 +30,7 @@ public final class GenerateRandomFormCardsAction extends AbstractGameAction {
             if (candidates.isEmpty()) { continue; }
             for (int i = 0; i < this.amount; i++) {
                 AbstractCard card = candidates.get(AbstractDungeon.cardRandomRng.random(candidates.size() - 1)).makeCopy();
-                CardModifierManager.addModifier(card, new RandomFormCardMod(!card.exhaust));
+                FreeExhaustCardMod.applyTo(card);
                 addToTop(new MakeTempCardInDrawPileAction(card, 1, true, true));
             }
         }

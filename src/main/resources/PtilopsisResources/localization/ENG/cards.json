@@ -9,13 +9,13 @@
   },
   "Ptilopsis:RecursiveSpread": {
     "NAME": "Recursive Spread",
-    "DESCRIPTION": "Apply half the target's ptilopsis:master_theorem stacks, rounded down, to each other living enemy. NL If only the target is alive, increase its stacks by 50%, rounded up. NL Exhaust",
-    "UPGRADE_DESCRIPTION": "Apply the target's ptilopsis:master_theorem stack count to each other living enemy. NL If only the target is alive, double its stacks. NL Exhaust"
+    "DESCRIPTION": "Apply ptilopsis:master_theorem to all other enemies with a base of 50% of the target's stacks, rounded down. NL If only the target is alive, apply to it instead and round the base up. NL Exhaust.",
+    "UPGRADE_DESCRIPTION": "Apply ptilopsis:master_theorem to all other enemies, using the target's full stack count as the base. NL If only the target is alive, apply to it instead. NL Exhaust."
   },
   "Ptilopsis:ClockSync": {
     "NAME": "Clock Sync",
-    "DESCRIPTION": "Gain !Ptilopsis:M! Focus immediately. NL Gain 3 Block whenever you ptilopsis:Construct a fixed ptilopsis:Thread.",
-    "UPGRADE_DESCRIPTION": "Gain !Ptilopsis:M! Focus immediately. NL Gain 4 Block whenever you ptilopsis:Construct a fixed ptilopsis:Thread."
+    "DESCRIPTION": "Gain !Ptilopsis:M! Focus immediately. NL Gain #y3 Block whenever you ptilopsis:Construct a fixed ptilopsis:Thread.",
+    "UPGRADE_DESCRIPTION": "Gain !Ptilopsis:M! Focus immediately. NL Gain #y4 Block whenever you ptilopsis:Construct a fixed ptilopsis:Thread."
   },
   "Ptilopsis:BigConstant": {
     "NAME": "Big Constant",
@@ -28,16 +28,16 @@
   },
   "Ptilopsis:AsymmetricEncryption": {
     "NAME": "Asymmetric Encryption",
-    "DESCRIPTION": "Upgrade all current and future ptilopsis:Encryption and ptilopsis:Decryption Threads this combat, increasing their initial values by 3."
+    "DESCRIPTION": "Upgrade all current ptilopsis:Encryption and ptilopsis:Decryption ptilopsis:Threads and any you ptilopsis:Construct later this combat, increasing their initial values by 3."
   },
   "Ptilopsis:UltimateExploit": {
     "NAME": "Ultimate Exploit",
-    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Apply !Ptilopsis:T! ptilopsis:Master_Theorem. NL Gain !Ptilopsis:B! Block. NL Construct 1 ptilopsis:Encryption and 1 ptilopsis:Decryption fixed Thread."
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Apply !Ptilopsis:T! ptilopsis:Master_Theorem. NL Gain !Ptilopsis:B! Block. NL ptilopsis:Construct 1 fixed ptilopsis:Encryption ptilopsis:Thread and 1 fixed ptilopsis:Decryption ptilopsis:Thread."
   },
   "Ptilopsis:SSHProtocol": {
     "NAME": "SSH Protocol",
-    "DESCRIPTION": "Construct !Ptilopsis:M! ptilopsis:Encryption or ptilopsis:Decryption fixed Threads, choosing each time. NL Exhaust.",
-    "UPGRADE_DESCRIPTION": "Construct !Ptilopsis:M! ptilopsis:Encryption or ptilopsis:Decryption fixed Threads, choosing each time.",
+    "DESCRIPTION": "ptilopsis:Construct !Ptilopsis:M! fixed ptilopsis:Encryption or ptilopsis:Decryption ptilopsis:Threads, choosing each time. NL Exhaust.",
+    "UPGRADE_DESCRIPTION": "ptilopsis:Construct !Ptilopsis:M! fixed ptilopsis:Encryption or ptilopsis:Decryption ptilopsis:Threads, choosing each time.",
     "EXTENDED_DESCRIPTION": ["Choose an Encryption or Decryption Thread to construct"]
   },
   "Ptilopsis:SqrtDecomposition": {
@@ -51,6 +51,34 @@
   "Ptilopsis:HashCollision": {
     "NAME": "Hash Collision",
     "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Activate ptilopsis:Encryption !Ptilopsis:M! times."
+  },
+  "Ptilopsis:StackPush": {
+    "NAME": "Stack Push",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Put 1 card from your hand on top of your draw pile."
+  },
+  "Ptilopsis:RegretGreedy": {
+    "NAME": "Regret Greedy",
+    "DESCRIPTION": "Gain !Ptilopsis:B! Block. NL Draw 1 card. NL Put 1 card from your discard pile on top of your draw pile."
+  },
+  "Ptilopsis:QuickSort": {
+    "NAME": "Quick Sort",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Move cards that cost less than the top card of your draw pile above it. Draw 1 card."
+  },
+  "Ptilopsis:BubbleSort": {
+    "NAME": "Bubble Sort",
+    "DESCRIPTION": "Sort the top !Ptilopsis:M! cards of your draw pile by cost, lowest first. NL Deal !Ptilopsis:D! damage. Each original ptilopsis:Inversion among those cards adds 2 base damage to this attack."
+  },
+  "Ptilopsis:MonotonicStack": {
+    "NAME": "Monotonic Stack",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Draw 1 card. Keep drawing while the top card costs at least as much as the last card drawn, up to !Ptilopsis:M! extra cards."
+  },
+  "Ptilopsis:Checksum": {
+    "NAME": "Checksum",
+    "DESCRIPTION": "Gain !Ptilopsis:B! Block . NL Activate ptilopsis:Decryption !Ptilopsis:M! times."
+  },
+  "Ptilopsis:SignalJam": {
+    "NAME": "Signal Jam",
+    "DESCRIPTION": "Gain !Ptilopsis:B! Block . NL Apply !Ptilopsis:M! Weak to ALL enemies."
   },
   "Ptilopsis:BranchPruning": {
     "NAME": "Branch Pruning",
@@ -91,7 +119,7 @@
     "DESCRIPTION": "Exhaust. NL Shuffle 3 random Powers of your character into your draw pile. They cost 1 less this combat. NL At the start of your next 3 turns, draw 1 additional Power from your draw pile."
   },
   "Ptilopsis:MemoryExpansion": {
-    "NAME": "Memory Expansion",
+    "NAME": "Memory Fragmentation",
     "DESCRIPTION": "Exhaust. NL Lose 1 ptilopsis:Thread slot. NL ptilopsis:Construct 1 empty mutable ptilopsis:Thread.",
     "UPGRADE_DESCRIPTION": "Lose 1 ptilopsis:Thread slot. NL ptilopsis:Construct 1 empty mutable ptilopsis:Thread."
   },
@@ -138,8 +166,8 @@
   },
   "Ptilopsis:Ifrit": {
     "NAME": "Ifrit",
-    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply 2 Vulnerable to ALL surviving enemies. NL ptilopsis:Construct 1 fixed ptilopsis:scorched_earth ptilopsis:Thread.",
-    "UPGRADE_DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply 2 Vulnerable to ALL surviving enemies. NL ptilopsis:Construct 1 fixed ptilopsis:scorched_earth+ ptilopsis:Thread."
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply 2 Vulnerable to ALL enemies. NL ptilopsis:Construct 1 ptilopsis:scorched_earth ptilopsis:Thread.",
+    "UPGRADE_DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply 2 Vulnerable to ALL enemies. NL ptilopsis:Construct 1 ptilopsis:scorched_earth+ ptilopsis:Thread."
   },
   "Ptilopsis:ScorchedEarth": {
     "NAME": "Scorched Earth",
@@ -147,15 +175,55 @@
   },
   "Ptilopsis:ScorchedEarthRelease": {
     "NAME": "Scorched Earth Eruption",
-    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply 2 Vulnerable to ALL surviving enemies."
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply 2 Vulnerable to ALL enemies."
   },
   "Ptilopsis:Mayer": {
     "NAME": "Mayer",
-    "DESCRIPTION": "ptilopsis:Construct 1 fixed ptilopsis:Meebo ptilopsis:Thread in each empty slot. NL At the start of each turn, ptilopsis:Construct 1 more ptilopsis:Meebo."
+    "DESCRIPTION": "ptilopsis:Construct 1 ptilopsis:Meebo ptilopsis:Thread in each empty slot. NL At the start of each turn, ptilopsis:Construct 1 more ptilopsis:Meebo."
   },
   "Ptilopsis:MeeboExplosion": {
     "NAME": "Meebo",
-    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply 1 Weak to ALL surviving enemies."
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply 1 Weak to ALL enemies."
+  },
+  "Ptilopsis:Dorothy": {
+    "NAME": "Dorothy",
+    "DESCRIPTION": "ptilopsis:Construct !Ptilopsis:M! fixed ptilopsis:resonance_device ptilopsis:Threads."
+  },
+  "Ptilopsis:ResonancePulse": {
+    "NAME": "Resonance Device",
+    "DESCRIPTION": "Whenever you play a card manually, deal !Ptilopsis:D! damage to a random living enemy."
+  },
+  "Ptilopsis:ResonanceRelease": {
+    "NAME": "Resonance Release",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Apply !Ptilopsis:T! ptilopsis:Master_Theorem to ALL enemies."
+  },
+  "Ptilopsis:Astgenne": {
+    "NAME": "Astgenne",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies 2 times. NL Each fixed ptilopsis:Thread adds !Ptilopsis:M! base damage per hit."
+  },
+  "Ptilopsis:Hoolheyak": {
+    "NAME": "Ho'olheyak",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Trigger the end-of-turn effects of all ptilopsis:Threads !Ptilopsis:M! time(s)."
+  },
+  "Ptilopsis:Nasti": {
+    "NAME": "Nasti",
+    "DESCRIPTION": "Copy the last !Ptilopsis:M! card(s) you played manually this turn, skipping Nasti. NL Add the copies to your hand. They cost 0 this combat and gain Exhaust. NL Exhaust."
+  },
+  "Ptilopsis:RpPlusPlus": {
+    "NAME": "RP++",
+    "DESCRIPTION": "Draw 1 card. NL Deal damage to the target equal to !Ptilopsis:M! times that card's current cost. NL X-cost and unplayable cards count as 0."
+  },
+  "Ptilopsis:Kristen": {
+    "NAME": "Kristen",
+    "DESCRIPTION": "Gain 3 ptilopsis:Thread slots. NL Gain !Ptilopsis:M! Focus. NL ptilopsis:Construct 1 fixed ptilopsis:lone_trail ptilopsis:Thread."
+  },
+  "Ptilopsis:LoneTrail": {
+    "NAME": "Lone Trail",
+    "DESCRIPTION": "Trigger the ptilopsis:Destruct effect of your leftmost ptilopsis:Thread once. NL Gain !Ptilopsis:M! Focus."
+  },
+  "Ptilopsis:LoneTrailRelease": {
+    "NAME": "Lone Trail Release",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Gain [E] [E]."
   },
   "Ptilopsis:CalcificationGuard": {
     "NAME": "Calcification",
@@ -282,6 +350,53 @@
     "DESCRIPTION": "Sort your draw pile by cost, drawing the cheapest cards first. NL Gain !Ptilopsis:B! Block for each ptilopsis:Inversion before sorting.",
     "UPGRADE_DESCRIPTION": "Sort your draw pile by cost, drawing the cheapest cards first. NL Gain !Ptilopsis:B! Block for each ptilopsis:Inversion before sorting. NL Draw 1 card."
   },
+  "Ptilopsis:RadixSort": {
+    "NAME": "Radix Sort",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Each distinct cost in your draw pile adds !Ptilopsis:M! base damage to this attack."
+  },
+  "Ptilopsis:ChainInjection": {
+    "NAME": "Chain Injection",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Apply !Ptilopsis:T! ptilopsis:Master_Theorem to the target, or to ALL enemies if the target had it before the hit."
+  },
+  "Ptilopsis:InsertionSort": {
+    "NAME": "Insertion Sort",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Gain !Ptilopsis:B! Block and insert 1 card from your hand above the first higher-cost card in your draw pile. If none costs more, put it on the bottom.",
+    "EXTENDED_DESCRIPTION": ["Choose a card to insert into your draw pile by cost."]
+  },
+  "Ptilopsis:QuickSelect": {
+    "NAME": "Quick Select",
+    "DESCRIPTION": "Gain !Ptilopsis:B! Block. NL Choose 1 card in your draw pile and move it to the top without changing its cost. NL Exhaust.",
+    "EXTENDED_DESCRIPTION": ["Choose 1 card to put on top of your draw pile."]
+  },
+  "Ptilopsis:BogoSort": {
+    "NAME": "Bogo Sort",
+    "DESCRIPTION": "Shuffle your draw pile. NL Gain Block and deal damage to ALL enemies equal to the number of ptilopsis:Inversions. NL Ignores Dexterity, Frail, and Strength. NL Exhaust."
+  },
+  "Ptilopsis:SortedCache": {
+    "NAME": "Sorted Cache",
+    "DESCRIPTION": "At the end of your turn, if your draw pile is nonempty and sorted by cost from lowest to highest, gain !Ptilopsis:M! Block and gain [E] at the start of your next turn."
+  },
+  "Ptilopsis:BinarySearch": {
+    "NAME": "Binary Search",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Put the cheapest card in your draw pile into your hand. NL If the draw pile was nonempty and already sorted from cheapest to most expensive, draw 1 card and gain [E]."
+  },
+  "Ptilopsis:MaxHeap": {
+    "NAME": "Max Heap",
+    "DESCRIPTION": "Sort your draw pile by cost, drawing the most expensive cards first. NL Draw 1 card. It costs !Ptilopsis:M! less this turn."
+  },
+  "Ptilopsis:Memcpy": {
+    "NAME": "Memcpy",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL ptilopsis:Construct a copy of the leftmost ptilopsis:Thread."
+  },
+  "Ptilopsis:Deadlock": {
+    "NAME": "Deadlock",
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Apply !Ptilopsis:M! Weak and !Ptilopsis:M! Vulnerable. NL If the enemy intends to attack, it loses #y4 Strength this turn.",
+    "UPGRADE_DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Apply !Ptilopsis:M! Weak and !Ptilopsis:M! Vulnerable. NL If the enemy intends to attack, it loses #y6 Strength this turn."
+  },
+  "Ptilopsis:ColdBoot": {
+    "NAME": "Cold Boot",
+    "DESCRIPTION": "Innate. NL Gain !Ptilopsis:M! Focus. NL ptilopsis:Construct 1 empty mutable ptilopsis:Thread. NL Exhaust."
+  },
   "Ptilopsis:QuickIteration": {
     "NAME": "Quick Iteration",
     "DESCRIPTION": "Exhaust. NL Add !Ptilopsis:M! random Ptilopsis cards to your hand. NL They cost 0 this combat and gain Exhaust."
@@ -289,7 +404,7 @@
   "Ptilopsis:Offline": {
     "NAME": "Offline",
     "DESCRIPTION": "Exhaust up to !Ptilopsis:M! cards from your hand and pack them into 1 Fixed ptilopsis:Thread. NL ptilopsis:Function: Play copies in selection order. NL ptilopsis:Destruct: Gain !Ptilopsis:B! Block.",
-    "EXTENDED_DESCRIPTION": ["Choose cards in replay order (you may choose none)"]
+    "EXTENDED_DESCRIPTION": ["Choose cards in replay order. A Power or an Exhaust card ends the Thread after replay at turn end."]
   },
   "Ptilopsis:Magallan": {
     "NAME": "Magallan",

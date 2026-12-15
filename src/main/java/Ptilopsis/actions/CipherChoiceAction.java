@@ -55,8 +55,13 @@ public final class CipherChoiceAction extends AbstractGameAction {
         }
         if (AbstractDungeon.isScreenUp) { return; }
         if (this.selection == null) {
-            this.choices.add(new ThreadEffectCard(ThreadEffectCard.Effect.ENCRYPTION, 1));
-            this.choices.add(new ThreadEffectCard(ThreadEffectCard.Effect.DECRYPTION, 1));
+            if (this.mode == Mode.CONSTRUCT) {
+                this.choices.add(ThreadEffectCard.cipherThread(Kind.ENCRYPTION, false));
+                this.choices.add(ThreadEffectCard.cipherThread(Kind.DECRYPTION, false));
+            } else {
+                this.choices.add(new ThreadEffectCard(ThreadEffectCard.Effect.ENCRYPTION, 1));
+                this.choices.add(new ThreadEffectCard(ThreadEffectCard.Effect.DECRYPTION, 1));
+            }
             for (AbstractCard card : this.choices) { card.applyPowers(); }
             this.selection = AbstractDungeon.cardRewardScreen;
             String prompt = CardCrawlGame.languagePack.getCardStrings(

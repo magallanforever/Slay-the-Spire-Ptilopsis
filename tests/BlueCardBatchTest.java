@@ -129,15 +129,15 @@ final class BlueCardBatchTest {
         equal(90, second.currentHealth, "no Thread gives one hit on the second enemy");
 
         ThreadNetwork network = ThreadNetwork.forPlayer(player);
+        network.createEmptyMutableSlot();
+        AbstractOrb survivor = player.orbs.get(0);
         network.installReadOnly(new ProbeFunction() {
             @Override public void onDestruct(AbstractPlayer owner) {
                 equal(76, first.currentHealth, "first upgraded hit resolves before destruction");
                 equal(76, second.currentHealth, "first upgraded hit targets all enemies");
             }
         });
-        ThreadOrb leftmost = (ThreadOrb) player.orbs.get(0);
-        network.createEmptyMutableSlot();
-        AbstractOrb survivor = player.orbs.get(1);
+        ThreadOrb leftmost = (ThreadOrb) player.orbs.get(1);
         card.upgrade();
         card.calculateCardDamage(null);
         card.use(player, null);
@@ -178,7 +178,7 @@ final class BlueCardBatchTest {
         target.powers.add(new MasterTheoremPower(target, player, 5));
         drainActions();
         equal(5, stacks(target, MasterTheoremPower.POWER_ID), "multi-target spread preserves the source stacks");
-        equal(2, stacks(other, MasterTheoremPower.POWER_ID), "spread reads current stacks and rounds down");
+        equal(14, stacks(other, MasterTheoremPower.POWER_ID), "round down before Focus and Big Constant");
         equal(0, stacks(artifact, MasterTheoremPower.POWER_ID), "Artifact blocks the native debuff action");
         equal(0, stacks(artifact, ArtifactPower.POWER_ID), "the blocked spread consumes Artifact");
         equal(0, stacks(escaped, MasterTheoremPower.POWER_ID), "escaped enemies are excluded");
@@ -187,17 +187,23 @@ final class BlueCardBatchTest {
         upgraded.upgrade();
         upgraded.use(player, target);
         drainActions();
-        equal(7, stacks(other, MasterTheoremPower.POWER_ID), "upgraded spread adds all five stacks to existing stacks");
-        equal(5, stacks(artifact, MasterTheoremPower.POWER_ID), "upgraded spread reaches all other living enemies");
+        equal(34, stacks(other, MasterTheoremPower.POWER_ID), "only the new application is amplified");
+        equal(20, stacks(artifact, MasterTheoremPower.POWER_ID), "upgraded spread reaches all other living enemies");
 
         setEnemies(target, escaped);
         card.use(player, target);
         drainActions();
-        equal(8, stacks(target, MasterTheoremPower.POWER_ID), "single target adds half rounded up");
+        equal(21, stacks(target, MasterTheoremPower.POWER_ID), "single target adds (ceil(5/2) + 5) * 2");
         upgraded.use(player, target);
         drainActions();
-        equal(16, stacks(target, MasterTheoremPower.POWER_ID), "upgraded single target doubles current stacks");
+        equal(73, stacks(target, MasterTheoremPower.POWER_ID), "upgraded single target adds (21 + 5) * 2");
         player.powers.clear();
+        card.use(player, target);
+        drainActions();
+        equal(110, stacks(target, MasterTheoremPower.POWER_ID), "unmodified single target rounds up");
+        upgraded.use(player, target);
+        drainActions();
+        equal(220, stacks(target, MasterTheoremPower.POWER_ID), "unmodified upgraded spread doubles stacks");
     }
 
     private static void testClockSync(AbstractPlayer player) throws Exception {

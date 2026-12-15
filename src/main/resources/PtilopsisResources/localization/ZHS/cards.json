@@ -9,13 +9,13 @@
   },
   "Ptilopsis:RecursiveSpread": {
     "NAME": "递归扩散",
-    "DESCRIPTION": "向其他存活敌人各施加目标 ptilopsis:主定理 层数的 50%（向下取整）。 NL 若仅目标存活，使其层数变为 1.5 倍（向上取整）。 NL 消耗 。",
-    "UPGRADE_DESCRIPTION": "向其他存活敌人各施加等同于目标的 ptilopsis:主定理 层数。 NL 若仅目标存活，使其层数翻倍。 NL 消耗 。"
+    "DESCRIPTION": "以目标 ptilopsis:主定理 层数的 50%（向下取整）为基础，向所有其他敌人施加 ptilopsis:主定理 。 NL 若仅目标存活，改为向其施加，基础层数向上取整。 NL 消耗 。",
+    "UPGRADE_DESCRIPTION": "以目标 ptilopsis:主定理 的全部层数为基础，向所有其他敌人施加 ptilopsis:主定理 。 NL 若仅目标存活，改为向其施加。 NL 消耗 。"
   },
   "Ptilopsis:ClockSync": {
     "NAME": "时钟同步",
-    "DESCRIPTION": "获得 !Ptilopsis:M! 点 集中 。 NL 每当你 ptilopsis:构造 1 个固定 ptilopsis:线程 ，获得 3 点 格挡 。",
-    "UPGRADE_DESCRIPTION": "获得 !Ptilopsis:M! 点 集中 。 NL 每当你 ptilopsis:构造 1 个固定 ptilopsis:线程 ，获得 4 点 格挡 。"
+    "DESCRIPTION": "获得 !Ptilopsis:M! 点 集中 。 NL 每当你 ptilopsis:构造 1 个固定 ptilopsis:线程 ，获得 #y3 点 格挡 。",
+    "UPGRADE_DESCRIPTION": "获得 !Ptilopsis:M! 点 集中 。 NL 每当你 ptilopsis:构造 1 个固定 ptilopsis:线程 ，获得 #y4 点 格挡 。"
   },
   "Ptilopsis:BigConstant": {
     "NAME": "大常数",
@@ -51,6 +51,34 @@
   "Ptilopsis:HashCollision": {
     "NAME": "哈希碰撞",
     "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 发动 !Ptilopsis:M! 次 ptilopsis:加密 。"
+  },
+  "Ptilopsis:StackPush": {
+    "NAME": "压栈",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 将 1 张手牌放到抽牌堆顶。"
+  },
+  "Ptilopsis:RegretGreedy": {
+    "NAME": "反悔贪心",
+    "DESCRIPTION": "获得 !Ptilopsis:B! 点 格挡 。 NL 抽 1 张牌。 NL 将弃牌堆中的 1 张牌放到抽牌堆顶。"
+  },
+  "Ptilopsis:QuickSort": {
+    "NAME": "快速排序",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 将抽牌堆中费用低于堆顶牌的牌移到该牌上方。抽 1 张牌。"
+  },
+  "Ptilopsis:BubbleSort": {
+    "NAME": "冒泡排序",
+    "DESCRIPTION": "将抽牌堆顶 !Ptilopsis:M! 张牌按费用升序排列（低费优先抽取）。 NL 造成 !Ptilopsis:D! 点伤害。该区间每个原有 ptilopsis:逆序对 使本次基础伤害增加 2。"
+  },
+  "Ptilopsis:MonotonicStack": {
+    "NAME": "单调栈",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 抽 1 张牌。只要堆顶牌费用不低于刚抽到的牌，就继续抽牌，最多额外抽 !Ptilopsis:M! 张。"
+  },
+  "Ptilopsis:Checksum": {
+    "NAME": "校验和",
+    "DESCRIPTION": "获得 !Ptilopsis:B! 点 格挡 。 NL 发动 !Ptilopsis:M! 次 ptilopsis:解密 。"
+  },
+  "Ptilopsis:SignalJam": {
+    "NAME": "信号屏蔽",
+    "DESCRIPTION": "获得 !Ptilopsis:B! 点 格挡 。 NL 给予所有敌人 !Ptilopsis:M! 层 虚弱 。"
   },
   "Ptilopsis:BranchPruning": {
     "NAME": "剪枝",
@@ -91,7 +119,7 @@
     "DESCRIPTION": "消耗 。 NL 将 3 张随机本职业能力牌随机置入抽牌堆。它们本场战斗费用降低 1。 NL 接下来 3 个回合开始时，从抽牌堆额外抽取 1 张能力牌。"
   },
   "Ptilopsis:MemoryExpansion": {
-    "NAME": "内存扩容",
+    "NAME": "内存碎片",
     "DESCRIPTION": "消耗 。 NL 失去 1 个 ptilopsis:线程 栏位。 NL ptilopsis:构造 1 个空可变 ptilopsis:线程 。",
     "UPGRADE_DESCRIPTION": "失去 1 个 ptilopsis:线程 栏位。 NL ptilopsis:构造 1 个空可变 ptilopsis:线程 。"
   },
@@ -140,8 +168,8 @@
   },
   "Ptilopsis:Ifrit": {
     "NAME": "伊芙利特",
-    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有存活敌人 2 层 易伤 。 NL ptilopsis:构造 1 个固定 ptilopsis:灼地 ptilopsis:线程 。",
-    "UPGRADE_DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有存活敌人 2 层 易伤 。 NL ptilopsis:构造 1 个固定 ptilopsis:灼地+ ptilopsis:线程 。"
+    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有敌人 2 层 易伤 。 NL ptilopsis:构造 1 个 ptilopsis:灼地 ptilopsis:线程 。",
+    "UPGRADE_DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有敌人 2 层 易伤 。 NL ptilopsis:构造 1 个 ptilopsis:灼地+ ptilopsis:线程 。"
   },
   "Ptilopsis:ScorchedEarth": {
     "NAME": "灼地",
@@ -149,15 +177,55 @@
   },
   "Ptilopsis:ScorchedEarthRelease": {
     "NAME": "灼地爆发",
-    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有存活敌人 2 层 易伤 。"
+    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有敌人 2 层 易伤 。"
   },
   "Ptilopsis:Mayer": {
     "NAME": "梅尔",
-    "DESCRIPTION": "在每个空栏位 ptilopsis:构造 1 个固定 ptilopsis:咪波 ptilopsis:线程 。 NL 每回合开始时，再 ptilopsis:构造 1 个 ptilopsis:咪波 。"
+    "DESCRIPTION": "在每个空栏位 ptilopsis:构造 1 个 ptilopsis:咪波 ptilopsis:线程 。 NL 每回合开始时，再 ptilopsis:构造 1 个 ptilopsis:咪波 。"
   },
   "Ptilopsis:MeeboExplosion": {
     "NAME": "咪波",
-    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有存活敌人 1 层 虚弱 。"
+    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有敌人 1 层 虚弱 。"
+  },
+  "Ptilopsis:Dorothy": {
+    "NAME": "多萝西",
+    "DESCRIPTION": "ptilopsis:构造 !Ptilopsis:M! 个固定 ptilopsis:线程 ptilopsis:共振装置 。"
+  },
+  "Ptilopsis:ResonancePulse": {
+    "NAME": "共振装置",
+    "DESCRIPTION": "每主动打出 1 张牌，对随机存活敌人造成 !Ptilopsis:D! 点伤害。"
+  },
+  "Ptilopsis:ResonanceRelease": {
+    "NAME": "共振释放",
+    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 给予所有敌人 !Ptilopsis:T! 层 ptilopsis:主定理 。"
+  },
+  "Ptilopsis:Astgenne": {
+    "NAME": "星源",
+    "DESCRIPTION": "对所有敌人造成 2 次 !Ptilopsis:D! 点伤害。 NL 每个固定 ptilopsis:线程 使每段基础伤害增加 !Ptilopsis:M! 。"
+  },
+  "Ptilopsis:Hoolheyak": {
+    "NAME": "霍尔海雅",
+    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 触发所有 ptilopsis:线程 的回合结束效果 !Ptilopsis:M! 次。"
+  },
+  "Ptilopsis:Nasti": {
+    "NAME": "娜斯提",
+    "DESCRIPTION": "将本回合最近主动打出的 !Ptilopsis:M! 张牌的复制品加入手牌（跳过娜斯提）。 NL 复制品本场战斗费用为 0，并获得 消耗 。 NL 消耗 。"
+  },
+  "Ptilopsis:RpPlusPlus": {
+    "NAME": "RP++",
+    "DESCRIPTION": "抽 1 张牌。 NL 对目标造成等同于所抽牌当前费用 !Ptilopsis:M! 倍的伤害。 NL X 费和无法打出的牌计为 0 费。"
+  },
+  "Ptilopsis:Kristen": {
+    "NAME": "克里斯滕",
+    "DESCRIPTION": "增加 3 个 ptilopsis:线程 栏位。 NL 获得 !Ptilopsis:M! 点 集中 。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 ptilopsis:孤星 。"
+  },
+  "Ptilopsis:LoneTrail": {
+    "NAME": "孤星",
+    "DESCRIPTION": "触发最左侧 ptilopsis:线程 的 ptilopsis:析构 效果 1 次。 NL 获得 !Ptilopsis:M! 点 集中 。"
+  },
+  "Ptilopsis:LoneTrailRelease": {
+    "NAME": "孤星释放",
+    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 获得 [E] [E] 。"
   },
   "Ptilopsis:CalcificationGuard": {
     "NAME": "钙质化",
@@ -283,8 +351,55 @@
   },
   "Ptilopsis:MergeSort": {
     "NAME": "归并排序",
-    "DESCRIPTION": "将抽牌堆按费用从低到高排序。 NL 每个原有 ptilopsis:逆序对 获得 !Ptilopsis:B! 点 格挡 。",
-    "UPGRADE_DESCRIPTION": "将抽牌堆按费用从低到高排序。 NL 每个原有 ptilopsis:逆序对 获得 !Ptilopsis:B! 点 格挡 。 NL 抽 1 张牌。"
+    "DESCRIPTION": "将抽牌堆按费用升序排列（低费优先抽取）。 NL 每个原有 ptilopsis:逆序对 获得 !Ptilopsis:B! 点 格挡 。",
+    "UPGRADE_DESCRIPTION": "将抽牌堆按费用升序排列（低费优先抽取）。 NL 每个原有 ptilopsis:逆序对 获得 !Ptilopsis:B! 点 格挡 。 NL 抽 1 张牌。"
+  },
+  "Ptilopsis:RadixSort": {
+    "NAME": "基数排序",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 抽牌堆中每有 1 种不同的费用，本次攻击的基础伤害增加 !Ptilopsis:M! 点。"
+  },
+  "Ptilopsis:ChainInjection": {
+    "NAME": "链式渗透",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 施加 !Ptilopsis:T! 层 ptilopsis:主定理 。若目标在攻击前已有 ptilopsis:主定理 ，改为对所有敌人施加。"
+  },
+  "Ptilopsis:InsertionSort": {
+    "NAME": "插入排序",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 获得 !Ptilopsis:B! 点 格挡 。 NL 将 1 张手牌插到抽牌堆中首张费用更高的牌上方，若无则放到堆底。",
+    "EXTENDED_DESCRIPTION": ["选择要按费用插入抽牌堆的牌。"]
+  },
+  "Ptilopsis:QuickSelect": {
+    "NAME": "快速选择",
+    "DESCRIPTION": "获得 !Ptilopsis:B! 点 格挡 。 NL 选择抽牌堆中的 1 张牌放到抽牌堆顶，费用不变。 NL 消耗 。",
+    "EXTENDED_DESCRIPTION": ["选择 1 张牌放到抽牌堆顶。"]
+  },
+  "Ptilopsis:BogoSort": {
+    "NAME": "猴子排序",
+    "DESCRIPTION": "打乱抽牌堆。 NL 获得等同于 ptilopsis:逆序对 数量的 格挡 ，对所有敌人造成等量伤害。 NL 不受 敏捷 、 脆弱 或 力量 影响。 NL 消耗 。"
+  },
+  "Ptilopsis:SortedCache": {
+    "NAME": "有序缓存",
+    "DESCRIPTION": "回合结束时，若抽牌堆非空且已按费用升序排列，获得 !Ptilopsis:M! 点 格挡 ，并在下回合开始时获得 [E] 。"
+  },
+  "Ptilopsis:BinarySearch": {
+    "NAME": "二分查找",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 将抽牌堆中费用最低的牌移入手牌。 NL 若抽牌堆原本按费用升序排列且非空，抽 1 张牌并获得 [E] 。"
+  },
+  "Ptilopsis:MaxHeap": {
+    "NAME": "大根堆",
+    "DESCRIPTION": "将抽牌堆按费用降序排列（高费优先抽取）。 NL 抽 1 张牌，使其本回合费用减少 !Ptilopsis:M! 点。"
+  },
+  "Ptilopsis:Memcpy": {
+    "NAME": "内存拷贝",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 复制最左侧的 ptilopsis:线程 并 ptilopsis:构造 其副本。"
+  },
+  "Ptilopsis:Deadlock": {
+    "NAME": "死锁",
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 给予 !Ptilopsis:M! 层 虚弱 和 !Ptilopsis:M! 层 易伤 。 NL 若目标意图攻击，使其本回合失去 #y4 点 力量 。",
+    "UPGRADE_DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 给予 !Ptilopsis:M! 层 虚弱 和 !Ptilopsis:M! 层 易伤 。 NL 若目标意图攻击，使其本回合失去 #y6 点 力量 。"
+  },
+  "Ptilopsis:ColdBoot": {
+    "NAME": "冷启动",
+    "DESCRIPTION": "固有 。 NL 获得 !Ptilopsis:M! 点 集中 。 NL ptilopsis:构造 1 个空可变 ptilopsis:线程 。 NL 消耗 。"
   },
   "Ptilopsis:QuickIteration": {
     "NAME": "快速迭代",
@@ -294,7 +409,7 @@
     "NAME": "离线",
     "DESCRIPTION": "消耗 至多 !Ptilopsis:M! 张手牌，将其封装进 1 个固定 ptilopsis:线程 。 NL ptilopsis:函数 ：按选择顺序打出这些牌的复制品。 NL ptilopsis:析构 ：获得 !Ptilopsis:B! 点 格挡 。",
     "EXTENDED_DESCRIPTION": [
-      "选择封装的牌"
+      "选择要封装的牌。若含能力牌或消耗牌，回合末重放后析构。"
     ]
   },
   "Ptilopsis:Magallan": {

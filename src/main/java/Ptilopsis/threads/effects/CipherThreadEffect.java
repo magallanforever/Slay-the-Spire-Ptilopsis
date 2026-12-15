@@ -26,6 +26,11 @@ public final class CipherThreadEffect implements ThreadFunction {
     }
 
     @Override
+    public CipherThreadEffect copy() {
+        return new CipherThreadEffect(this.kind, this.upgraded);
+    }
+
+    @Override
     public String getDisplayName() {
         return token().name;
     }

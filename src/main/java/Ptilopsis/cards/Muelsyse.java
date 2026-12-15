@@ -71,7 +71,8 @@ public class Muelsyse extends AbstractPtilopsisCard {
     }
 
     private void setCostForOperationCount(int operationCount) {
-        updateCost(costForOperationCount(operationCount, this.upgraded) - this.cost);
+        int cost = FreeExhaustCardMod.isGenerated(this) ? 0 : costForOperationCount(operationCount, this.upgraded);
+        updateCost(cost - this.cost);
     }
 
     public static int costForOperationCount(int operationCount) {

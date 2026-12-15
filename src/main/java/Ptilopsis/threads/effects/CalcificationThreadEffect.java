@@ -19,6 +19,11 @@ public class CalcificationThreadEffect implements ThreadFunction {
     }
 
     @Override
+    public CalcificationThreadEffect copy() {
+        return new CalcificationThreadEffect(this.upgraded);
+    }
+
+    @Override
     public String getDisplayName() {
         return CardCrawlGame.languagePack.getCardStrings(Ptilopsis.makeID("CalcificationGuard")).NAME
                 + (this.upgraded ? "+" : "");

@@ -9,13 +9,13 @@ import com.megacrit.cardcrawl.screens.select.HandCardSelectScreen;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Owns a cancellable hand selection until its result is collected or the combat ends. */
-abstract class SelectHandCardsAction extends AbstractGameAction {
+/** Owns a hand selection until its result is collected or the combat ends. */
+public abstract class SelectHandCardsAction extends AbstractGameAction {
     protected final AbstractPlayer player;
     private final AbstractRoom room;
     private HandCardSelectScreen selection;
 
-    SelectHandCardsAction(AbstractPlayer player) {
+    protected SelectHandCardsAction(AbstractPlayer player) {
         this.player = player;
         this.room = AbstractDungeon.currMapNode == null ? null : AbstractDungeon.getCurrRoom();
         this.target = this.source = player;
@@ -40,7 +40,8 @@ abstract class SelectHandCardsAction extends AbstractGameAction {
                 return;
             }
             this.selection = AbstractDungeon.handCardSelectScreen;
-            this.selection.open(selectionPrompt(), count, false, true, false, false, true);
+            boolean optional = isSelectionOptional();
+            this.selection.open(selectionPrompt(), count, false, optional, false, false, optional);
             onSelectionOpened();
             return;
         }
@@ -55,6 +56,7 @@ abstract class SelectHandCardsAction extends AbstractGameAction {
     }
 
     protected abstract int selectionLimit();
+    protected boolean isSelectionOptional() { return true; }
     protected abstract String selectionPrompt();
     protected abstract void onCardsSelected(List<AbstractCard> selected);
     protected void onSelectionOpened() { }

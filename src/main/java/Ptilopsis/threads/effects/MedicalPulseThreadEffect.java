@@ -21,6 +21,11 @@ public class MedicalPulseThreadEffect implements ThreadFunction {
     }
 
     @Override
+    public MedicalPulseThreadEffect copy() {
+        return new MedicalPulseThreadEffect(this.displayName, this.damage, this.destructionDamage);
+    }
+
+    @Override
     public String getDisplayName() {
         return this.displayName;
     }

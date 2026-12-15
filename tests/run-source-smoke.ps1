@@ -50,6 +50,11 @@ try {
         'target/classes/Ptilopsis/cards/Rosmontis.class',
         'target/classes/Ptilopsis/cards/Saria.class',
         'target/classes/Ptilopsis/cards/Silence.class',
+        'target/classes/Ptilopsis/cards/Hoolheyak.class',
+        'target/classes/Ptilopsis/cards/Nasti.class',
+        'target/classes/Ptilopsis/cards/RpPlusPlus.class',
+        'target/classes/Ptilopsis/cards/Kristen.class',
+        'target/classes/Ptilopsis/threads/effects/LoneTrailThreadEffect.class',
         'target/classes/Ptilopsis/powers/SilencePower.class',
         'target/classes/Ptilopsis/actions/SilenceDraftAction.class',
         'target/classes/Ptilopsis/powers/StunPower.class',
@@ -95,7 +100,8 @@ try {
     foreach ($language in @('ZHS', 'ENG')) {
         $cardsPath = Join-Path $root "target/classes/PtilopsisResources/localization/$language/cards.json"
         $cards = Get-Content -LiteralPath $cardsPath -Raw -Encoding UTF8 | ConvertFrom-Json
-        foreach ($id in @('Ptilopsis:CacheBarrier', 'Ptilopsis:WakeSignal', 'Ptilopsis:EnergyRecovery', 'Ptilopsis:MedicalInstruction', 'Ptilopsis:MedicalPulse', 'Ptilopsis:CalcificationGuard', 'Ptilopsis:CalcificationRelease', 'Ptilopsis:Saria', 'Ptilopsis:GradientDescent', 'Ptilopsis:GradientStep', 'Ptilopsis:GradientRelease')) {
+        foreach ($id in @('Ptilopsis:CacheBarrier', 'Ptilopsis:WakeSignal', 'Ptilopsis:EnergyRecovery', 'Ptilopsis:MedicalInstruction', 'Ptilopsis:MedicalPulse', 'Ptilopsis:CalcificationGuard', 'Ptilopsis:CalcificationRelease', 'Ptilopsis:Saria', 'Ptilopsis:GradientDescent', 'Ptilopsis:GradientStep', 'Ptilopsis:GradientRelease',
+                'Ptilopsis:LoneTrail', 'Ptilopsis:LoneTrailRelease')) {
             if (-not $cards.$id.NAME -or -not $cards.$id.DESCRIPTION) {
                 throw "Missing thread effect card localization: $language $id"
             }

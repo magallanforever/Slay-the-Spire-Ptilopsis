@@ -28,7 +28,7 @@ public final class ThreadPreview {
     public ArrayList<PowerTip> makeTips(int scroll) {
         boolean showCard = this.function.showsCardPreview() && !this.functionCards.isEmpty();
         String effect = showCard ? ThreadUiText.replayCards(this.functionCards.size()) : describe(this.functionCards);
-        if (this.mutable && this.function.expiresAtEndOfTurn()) {
+        if (this.function.expiresAtEndOfTurn()) {
             effect += ThreadUiText.expiresAfterPlayback();
         }
         String body = ThreadUiText.effectsBody(describe(this.constructCards), effect,

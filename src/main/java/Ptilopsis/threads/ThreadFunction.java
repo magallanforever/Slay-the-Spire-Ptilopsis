@@ -8,6 +8,11 @@ import java.util.Collections;
 public interface ThreadFunction {
     String getDisplayName();
 
+    /** Copy the effect configuration without its playback or lifecycle state. */
+    default ThreadFunction copy() {
+        throw new UnsupportedOperationException("Thread function does not support copying.");
+    }
+
     // Return fresh templates for display/playback; these factories must not execute effects.
     List<AbstractCard> makePreviewCards();
 

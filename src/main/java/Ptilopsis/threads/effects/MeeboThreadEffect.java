@@ -13,6 +13,11 @@ public final class MeeboThreadEffect implements ThreadFunction {
     private final ThreadCardPlayback playback = new ThreadCardPlayback();
 
     @Override
+    public MeeboThreadEffect copy() {
+        return new MeeboThreadEffect();
+    }
+
+    @Override
     public String getDisplayName() {
         return Effect.MEEBO_EXPLOSION.getDisplayName();
     }

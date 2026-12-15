@@ -35,6 +35,9 @@ public class ThreadCommandAction extends AbstractGameAction {
             case TRIGGER_LEFTMOST_DESTRUCT_EFFECT:
                 network.triggerLeftmostDestructEffect();
                 break;
+            case DUPLICATE_LEFTMOST:
+                network.duplicateLeftmost();
+                break;
             case ROTATE_LEFT_TO_RIGHT:
                 network.rotateLeftToRight();
                 break;
@@ -63,6 +66,7 @@ public class ThreadCommandAction extends AbstractGameAction {
         MOUNT_MUTABLE,
         TRIGGER_ALL_DESTRUCT_EFFECTS,
         TRIGGER_LEFTMOST_DESTRUCT_EFFECT,
+        DUPLICATE_LEFTMOST,
         ROTATE_LEFT_TO_RIGHT,
         TRIGGER_ALL_END_OF_TURN_EFFECTS
     }

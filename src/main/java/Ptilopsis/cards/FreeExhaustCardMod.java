@@ -7,12 +7,16 @@ import basemod.helpers.CardModifierManager;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 
 /** Persists the generated card's cost and Exhaust through BaseMod's combat copies. */
-public final class RandomFormCardMod extends ExhaustMod {
-    private static final String ID = Ptilopsis.makeID("RandomFormCard");
+public final class FreeExhaustCardMod extends ExhaustMod {
+    private static final String ID = Ptilopsis.makeID("FreeExhaustCard");
     private final boolean addExhaustText;
 
-    public RandomFormCardMod(boolean addExhaustText) {
+    private FreeExhaustCardMod(boolean addExhaustText) {
         this.addExhaustText = addExhaustText;
+    }
+
+    public static void applyTo(AbstractCard card) {
+        CardModifierManager.addModifier(card, new FreeExhaustCardMod(!card.exhaust));
     }
 
     public static boolean isGenerated(AbstractCard card) {
@@ -46,5 +50,5 @@ public final class RandomFormCardMod extends ExhaustMod {
     }
 
     @Override
-    public AbstractCardModifier makeCopy() { return new RandomFormCardMod(this.addExhaustText); }
+    public AbstractCardModifier makeCopy() { return new FreeExhaustCardMod(this.addExhaustText); }
 }

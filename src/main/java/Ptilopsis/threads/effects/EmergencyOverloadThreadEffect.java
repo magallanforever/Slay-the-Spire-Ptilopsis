@@ -18,6 +18,11 @@ public final class EmergencyOverloadThreadEffect implements ThreadFunction {
         this.blockPerEnemy = blockPerEnemy;
     }
 
+    @Override
+    public EmergencyOverloadThreadEffect copy() {
+        return new EmergencyOverloadThreadEffect(this.name, this.blockPerEnemy);
+    }
+
     @Override public String getDisplayName() { return this.name; }
     @Override public boolean runsOnCardPlay() { return true; }
 

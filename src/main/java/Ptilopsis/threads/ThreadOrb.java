@@ -83,6 +83,10 @@ public class ThreadOrb extends AbstractOrb {
         return this.function == null;
     }
 
+    public ThreadOrb duplicate() {
+        return new ThreadOrb(this.mutable, this.function == null ? null : this.function.copy());
+    }
+
     public void mount(ThreadFunction function, AbstractPlayer player) {
         if (!this.mutable && !isEmpty()) {
             throw new IllegalStateException("Fixed thread orbs cannot be modified.");
@@ -139,7 +143,7 @@ public class ThreadOrb extends AbstractOrb {
         ThreadFunction current = this.function;
         if (current != null) {
             current.atEndOfTurn(AbstractDungeon.player);
-            if (this.function == current && this.mutable && current.expiresAtEndOfTurn()) {
+            if (this.function == current && current.expiresAtEndOfTurn()) {
                 this.expiringFunction = current;
             }
         }

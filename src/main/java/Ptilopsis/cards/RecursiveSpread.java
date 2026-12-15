@@ -1,9 +1,9 @@
 package Ptilopsis.cards;
 
 import Ptilopsis.Ptilopsis;
+import Ptilopsis.actions.ApplyMasterTheoremAction;
 import Ptilopsis.powers.MasterTheoremPower;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
-import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
@@ -39,19 +39,13 @@ public class RecursiveSpread extends AbstractPtilopsisCard {
                 int stacks = theorem.amount;
                 if (others.isEmpty()) {
                     // Subtract the rounded-down half to round up without overflowing the stack count.
-                    applyStacks(monster, copyAllStacks ? stacks : stacks - stacks / 2);
+                    addToTop(new ApplyMasterTheoremAction(player, monster, copyAllStacks ? stacks : stacks - stacks / 2));
                     return;
                 }
                 int spread = copyAllStacks ? stacks : stacks / 2;
-                if (spread > 0) {
-                    for (int i = others.size() - 1; i >= 0; i--) {
-                        applyStacks(others.get(i), spread);
-                    }
+                for (int i = others.size() - 1; i >= 0; i--) {
+                    addToTop(new ApplyMasterTheoremAction(player, others.get(i), spread));
                 }
-            }
-
-            private void applyStacks(AbstractMonster target, int stacks) {
-                addToTop(new ApplyPowerAction(target, player, new MasterTheoremPower(target, player, stacks), stacks));
             }
         });
     }

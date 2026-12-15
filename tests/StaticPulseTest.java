@@ -11,7 +11,6 @@ import Ptilopsis.powers.StaticPulsePower;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.GameActionManager;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
-import com.megacrit.cardcrawl.actions.common.MakeTempCardInHandAction;
 import com.megacrit.cardcrawl.actions.common.RemoveSpecificPowerAction;
 import com.megacrit.cardcrawl.actions.utility.UseCardAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -20,7 +19,6 @@ import com.megacrit.cardcrawl.cards.SoulGroup;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.random.Random;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -101,9 +99,7 @@ final class StaticPulseTest {
             MemoryLeak leaking = new MemoryLeak();
             power.discountSkill(leaking);
             leaking.use(player, null);
-            Method makeNewCard = MakeTempCardInHandAction.class.getDeclaredMethod("makeNewCard");
-            makeNewCard.setAccessible(true);
-            AbstractCard copy = (AbstractCard) makeNewCard.invoke(actions.get(1));
+            AbstractCard copy = CardInteractionTest.makeHandCard(actions.get(1));
             power.onAfterUseCard(leaking, null);
             check(leaking.selfRetain && copy.selfRetain && leaking.costForTurn == 1 && copy.costForTurn == 0,
                     "Memory Leak copies retain the inherited discount after the played original resets");

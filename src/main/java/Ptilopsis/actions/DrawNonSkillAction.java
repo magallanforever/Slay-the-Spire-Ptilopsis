@@ -28,12 +28,7 @@ public class DrawNonSkillAction extends AbstractGameAction {
         }
         for (int i = 0; i < this.amount && !candidates.isEmpty(); i++) {
             AbstractCard card = candidates.remove(AbstractDungeon.shuffleRng.random(candidates.size() - 1));
-            if (this.player.hand.size() >= 10) {
-                this.player.drawPile.moveToDiscardPile(card);
-                this.player.createHandIsFullDialog();
-            } else {
-                this.player.drawPile.moveToHand(card, this.player.drawPile);
-            }
+            DrawPileTransfer.takeCard(this.player, card);
         }
     }
 }
