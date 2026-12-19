@@ -12,6 +12,7 @@ public class MaxHeap extends AbstractPtilopsisCard {
 
     public MaxHeap() {
         super(ID, 1, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.SELF);
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
         this.magicNumber = this.baseMagicNumber = 1;
     }
 

@@ -14,6 +14,7 @@ import Ptilopsis.cards.RpPlusPlus;
 import Ptilopsis.cards.ThreadEffectCard;
 import Ptilopsis.cards.ThreadEffectCard.Effect;
 import Ptilopsis.patches.RandomFormPatches;
+import Ptilopsis.powers.HoolheyakPower;
 import Ptilopsis.threads.effects.CardThreadFunction;
 import Ptilopsis.threads.effects.LoneTrailThreadEffect;
 import Ptilopsis.threads.effects.MedicalPulseThreadEffect;
@@ -23,6 +24,7 @@ import basemod.abstracts.AbstractCardModifier;
 import basemod.patches.com.megacrit.cardcrawl.cards.AbstractCard.CardModifierPatches;
 import com.evacipated.cardcrawl.modthespire.lib.SpireField;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
+import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.actions.common.DamageAllEnemiesAction;
 import com.megacrit.cardcrawl.actions.common.DrawCardAction;
 import com.megacrit.cardcrawl.actions.common.MakeTempCardInHandAction;
@@ -32,6 +34,7 @@ import com.megacrit.cardcrawl.cards.AbstractCard.CardTarget;
 import com.megacrit.cardcrawl.cards.AbstractCard.CardType;
 import com.megacrit.cardcrawl.cards.CardQueueItem;
 import com.megacrit.cardcrawl.helpers.PowerTip;
+import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.powers.FocusPower;
 import com.megacrit.cardcrawl.powers.IntangiblePower;
 import com.megacrit.cardcrawl.powers.StrengthPower;
@@ -67,27 +70,43 @@ final class ThirdRhineLabGoldCardTest extends RhineLabCombat {
 
     private void checkHoolheyak() throws Exception {
         Hoolheyak card = new Hoolheyak();
-        for (int triggers = 1; triggers <= 2; triggers++) {
+        for (int extra = 1; extra <= 2; extra++) {
             ProbeEnemy first = enemy(true);
             ProbeEnemy second = enemy(true);
             reset(2, first, second);
             network.installReadOnly(new MedicalPulseThreadEffect("Pulse", 3, 6));
             network.installReadOnly(new MedicalPulseThreadEffect("Pulse+", 4, 8));
-            int damage = triggers == 1 ? 12 : 16;
+            int damage = extra == 1 ? 6 : 8;
             checkRare(card, 2, CardType.ATTACK, CardTarget.ALL_ENEMY, false);
-            check(card.baseDamage == damage && card.baseMagicNumber == triggers, "Ho'olheyak upgrade values");
+            check(card.baseDamage == damage && card.baseMagicNumber == extra, "Ho'olheyak upgrade values");
             play(card, null);
-            check(actions().actions.size() == 1 + triggers && actions().actions.get(0) instanceof DamageAllEnemiesAction,
-                    "one area hit precedes all thread commands");
+            check(actions().actions.size() == 3 && actions().actions.get(0) instanceof DamageAllEnemiesAction
+                    && actions().actions.get(1) instanceof ApplyPowerAction,
+                    "Ho'olheyak queues area damage, end-of-turn buff, and end turn");
             drainActions();
             check(first.currentHealth == HEALTH - damage && second.currentHealth == HEALTH - damage,
                     "Ho'olheyak deals the listed damage to both enemies");
-            check(actions().cardQueue.size() == 2 * triggers, "each command queues both functions");
+            check(player.endTurnQueued && actions().cardQueue.isEmpty(),
+                    "Ho'olheyak ends turn without immediately firing threads");
+            AbstractPower power = player.getPower(HoolheyakPower.POWER_ID);
+            check(power instanceof HoolheyakPower && power.amount == extra,
+                    "Ho'olheyak grants its end-of-turn extra trigger power");
+
+            // Simulate native callEndOfTurnActions: PreEndTurnCards powers followed by normal orb turn end.
+            power.atEndOfTurnPreEndTurnCards(true);
+            for (com.megacrit.cardcrawl.orbs.AbstractOrb orb : player.orbs) {
+                orb.onEndOfTurn();
+            }
+            check(actions().cardQueue.size() == 2 * (extra + 1),
+                    "threads queue extra triggers plus their normal turn-end trigger");
             drain();
-            int remaining = HEALTH - damage - 7 * triggers;
+            int totalTriggers = extra + 1;
+            int remaining = HEALTH - damage - 7 * totalTriggers;
             check(first.currentHealth == remaining && second.currentHealth == remaining
-                    && first.hits == 1 + 2 * triggers && second.hits == first.hits
-                    && ThreadNetwork.fixedThreadCount(player) == 2, "both functions play once per trigger");
+                    && first.hits == 1 + 2 * totalTriggers && second.hits == first.hits
+                    && ThreadNetwork.fixedThreadCount(player) == 2
+                    && player.getPower(HoolheyakPower.POWER_ID) == null,
+                    "threads trigger 1 + extra times and Ho'olheyak power expires after turn end");
             card.upgrade();
             card.upgrade();
         }
@@ -95,10 +114,17 @@ final class ThirdRhineLabGoldCardTest extends RhineLabCombat {
         ProbeEnemy enemy = enemy(true);
         reset(1, enemy);
         network.installNewMutable(new CardThreadFunction(card));
-        play(new ProtocolConcurrency(), null);
+        player.endTurnQueued = true;
+        player.orbs.get(0).onEndOfTurn();
         drain();
-        check(enemy.hits == 1 && enemy.currentHealth == HEALTH - 16,
-                "a mounted Ho'olheyak cannot recursively replay itself");
+        check(enemy.hits == 1 && enemy.currentHealth == HEALTH - 8,
+                "a mounted Ho'olheyak replays safely during turn end without looping");
+        AbstractPower latePower = player.getPower(HoolheyakPower.POWER_ID);
+        check(latePower instanceof HoolheyakPower, "mounted replay applies the power");
+        latePower.atEndOfTurn(true);
+        drain();
+        check(player.getPower(HoolheyakPower.POWER_ID) == null,
+                "a Ho'olheyak power applied during turn end clears cleanly instead of leaking into next turn");
     }
 
     private void checkNasti() throws Exception {
@@ -295,70 +321,102 @@ final class ThirdRhineLabGoldCardTest extends RhineLabCombat {
     }
 
     private void checkWrath() throws Exception {
-        ProbeEnemy target = enemy(true);
-        reset(0, target, enemy(true));
+        ProbeEnemy first = enemy(true);
+        ProbeEnemy second = enemy(true);
+        reset(0, first, second);
         player.powers.add(new StrengthPower(player, 9));
+        Magallan magallanCostCheck = new Magallan();
+        check(magallanCostCheck.cost == 25, "Magallan base cost is 25");
+        magallanCostCheck.upgrade();
+        check(magallanCostCheck.cost == 18, "Magallan upgraded cost is 18");
         RpPlusPlus card = new RpPlusPlus();
         for (int multiplier : new int[] {12, 16}) {
-            checkRare(card, 2, CardType.SKILL, CardTarget.ENEMY, false);
+            checkRare(card, 2, CardType.SKILL, CardTarget.ALL_ENEMY, false);
             check(card.name.equals(multiplier == 12 ? "RP++" : "RP++++") && card.baseMagicNumber == multiplier,
                     "RP++ adds exactly two plus signs on upgrade");
-            wrath(card, target, new ColdBoot(), 0);
-            wrath(card, target, new Malloc(), 0);
+            wrath(card, first, second, new ColdBoot(), 0, 0);
+            wrath(card, first, second, new Malloc(), 0, 0);
             AbstractCard unplayable = new MemoryGuard();
             unplayable.cost = unplayable.costForTurn = -2;
-            wrath(card, target, unplayable, 0);
-            wrath(card, target, new Kristen(), 3 * multiplier);
-            wrath(card, target, new Magallan(), 18 * multiplier);
-            wrath(card, target, new Muelsyse(), 15 * multiplier);
+            wrath(card, first, second, unplayable, 0, 0);
+            wrath(card, first, second, new Kristen(), 3 * multiplier, 3 * multiplier);
+            Kristen discountedKristen = new Kristen();
+            discountedKristen.cost = discountedKristen.costForTurn = 0;
+            wrath(card, first, second, discountedKristen, 3 * multiplier, 3 * multiplier);
+            Kristen upgradedKristen = new Kristen();
+            upgradedKristen.upgrade();
+            upgradedKristen.cost = upgradedKristen.costForTurn = 0;
+            wrath(card, first, second, upgradedKristen, 2 * multiplier, 2 * multiplier);
+            wrath(card, first, second, new Magallan(), 25 * multiplier, 25 * multiplier);
+            wrath(card, first, second, new Muelsyse(), 15 * multiplier, 15 * multiplier);
             Magallan discounted = new Magallan();
+            discounted.updateCost(-10);
             discounted.setCostForTurn(2);
-            wrath(card, target, discounted, 2 * multiplier);
+            wrath(card, first, second, discounted, 25 * multiplier, 25 * multiplier);
+            Magallan upgradedMagallan = new Magallan();
+            upgradedMagallan.upgrade();
+            upgradedMagallan.updateCost(-18);
+            upgradedMagallan.setCostForTurn(0);
+            wrath(card, first, second, upgradedMagallan, 18 * multiplier, 18 * multiplier);
             Muelsyse changing = new Muelsyse();
             actions().cardsPlayedThisCombat.addAll(Arrays.asList(new MemoryGuard(), card, card));
-            wrath(card, target, changing, 12 * multiplier);
+            wrath(card, first, second, changing, 15 * multiplier, 15 * multiplier);
+            Muelsyse upgradedMuelsyse = new Muelsyse();
+            upgradedMuelsyse.upgrade();
+            wrath(card, first, second, upgradedMuelsyse, 7 * multiplier, 7 * multiplier);
             actions().cardsPlayedThisCombat.clear();
-            wrath(card, target, null, 0);
-            target.powers.add(new VulnerablePower(target, 1, false));
-            wrath(card, target, new Magallan(), 18 * multiplier * 3 / 2);
-            wrath(card, target, new Muelsyse(), 15 * multiplier * 3 / 2);
-            target.powers.add(new IntangiblePower(target, 1));
-            wrath(card, target, new Kristen(), 1);
-            target.powers.clear();
+            wrath(card, first, second, null, 0, 0);
+            first.powers.add(new VulnerablePower(first, 1, false));
+            wrath(card, first, second, new Magallan(), 25 * multiplier * 3 / 2, 25 * multiplier);
+            wrath(card, first, second, new Muelsyse(), 15 * multiplier * 3 / 2, 15 * multiplier);
+            first.powers.add(new IntangiblePower(first, 1));
+            second.powers.add(new VulnerablePower(second, 1, false));
+            wrath(card, first, second, new Kristen(), 1, 3 * multiplier * 3 / 2);
+            first.powers.clear();
+            second.powers.clear();
             card.upgrade();
             card.upgrade();
         }
 
-        target.isEscaping = true;
-        wrath(card, target, new Kristen(), 0);
-        target.isEscaping = false;
-        target.isDead = true;
-        wrath(card, target, new Kristen(), 0);
-        target.isDead = false;
+        first.isEscaping = true;
+        wrath(card, first, second, new Kristen(), 0, 48);
+        first.isEscaping = false;
+        first.isDead = true;
+        wrath(card, first, second, new Kristen(), 0, 48);
+        first.isDead = false;
+        first.halfDead = true;
+        wrath(card, first, second, new Kristen(), 0, 48);
+        first.halfDead = false;
         player.isDead = true;
-        wrath(card, target, new Kristen(), 0);
+        wrath(card, first, second, new Kristen(), 0, 0);
         player.isDead = false;
-        player.hand.clear();
-        player.drawPile.addToTop(new Kristen());
-        play(card, null);
-        drain();
-        check(player.hand.size() == 1 && target.hits == 0, "a missing target still allows the draw");
+        first.isDead = true;
+        second.isDead = true;
+        wrath(card, first, second, new Kristen(), 0, 0);
+        first.isDead = false;
+        second.isDead = false;
     }
 
-    private void wrath(RpPlusPlus card, ProbeEnemy target, AbstractCard drawn, int expected) {
+    private void wrath(RpPlusPlus card, ProbeEnemy first, ProbeEnemy second, AbstractCard drawn,
+                       int expectedFirst, int expectedSecond) {
         player.hand.clear();
-        target.hits = 0;
-        target.currentHealth = target.maxHealth = 1000;
+        first.hits = 0;
+        second.hits = 0;
+        first.currentHealth = first.maxHealth = 1000;
+        second.currentHealth = second.maxHealth = 1000;
         if (drawn != null) { player.drawPile.addToTop(drawn); }
-        play(card, target);
+        play(card, null);
         check(actions().actions.size() == 1 && actions().actions.get(0) instanceof DrawCardAction
                 && actions().actions.get(0).amount == 1, "damage waits for the native draw");
         drain();
         check(player.drawPile.isEmpty() && (drawn == null ? player.hand.isEmpty() : player.hand.contains(drawn)),
                 "draw the actual top card, if present");
-        int damage = 1000 - target.currentHealth;
-        check(target.hits == (expected == 0 ? 0 : 1) && damage == expected,
+        int firstDamage = 1000 - first.currentHealth;
+        int secondDamage = 1000 - second.currentHealth;
+        check(first.hits == (expectedFirst == 0 ? 0 : 1) && firstDamage == expectedFirst
+                && second.hits == (expectedSecond == 0 ? 0 : 1) && secondDamage == expectedSecond,
                 card.name + " drawing " + (drawn == null ? "nothing" : drawn.name)
-                        + " expected " + expected + " damage, got " + damage);
+                        + " expected (" + expectedFirst + ", " + expectedSecond
+                        + ") damage, got (" + firstDamage + ", " + secondDamage + ")");
     }
 }

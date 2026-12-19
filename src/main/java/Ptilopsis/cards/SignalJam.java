@@ -10,7 +10,7 @@ public class SignalJam extends AbstractPtilopsisCard {
 
     public SignalJam() {
         super(ID, 1, CardType.SKILL, CardRarity.COMMON, CardTarget.ALL_ENEMY);
-        this.block = this.baseBlock = 7;
+        this.block = this.baseBlock = 3;
         this.magicNumber = this.baseMagicNumber = 1;
     }
 
@@ -25,7 +25,7 @@ public class SignalJam extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeBlock(3);
+            upgradeBlock(2);
             upgradeMagicNumber(1);
         }
     }

@@ -9,7 +9,7 @@ public class MemoryGuard extends AbstractPtilopsisCard {
 
     public MemoryGuard() {
         super(ID, 1, CardType.SKILL, CardRarity.BASIC, CardTarget.SELF);
-        this.block = this.baseBlock = 5;
+        this.block = this.baseBlock = 2;
         this.tags.add(CardTags.STARTER_DEFEND);
     }
 
@@ -22,7 +22,7 @@ public class MemoryGuard extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeBlock(3);
+            upgradeBlock(2);
         }
     }
 }

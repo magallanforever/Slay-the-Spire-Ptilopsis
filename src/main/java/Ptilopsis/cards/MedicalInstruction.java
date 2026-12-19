@@ -17,7 +17,7 @@ public class MedicalInstruction extends AbstractPtilopsisCard {
 
     public MedicalInstruction() {
         super(ID, 1, CardType.ATTACK, CardRarity.BASIC, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 4;
+        this.damage = this.baseDamage = 2;
         this.magicNumber = this.baseMagicNumber = 1;
     }
 
@@ -47,7 +47,6 @@ public class MedicalInstruction extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(1);
             upgradeMagicNumber(1);
             this.rawDescription = CardCrawlGame.languagePack.getCardStrings(ID).UPGRADE_DESCRIPTION;
             initializeDescription();

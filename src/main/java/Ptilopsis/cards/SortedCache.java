@@ -11,7 +11,7 @@ public class SortedCache extends AbstractPtilopsisCard {
 
     public SortedCache() {
         super(ID, 1, CardType.POWER, CardRarity.UNCOMMON, CardTarget.SELF);
-        this.magicNumber = this.baseMagicNumber = 8;
+        this.magicNumber = this.baseMagicNumber = 4;
     }
 
     @Override
@@ -23,7 +23,7 @@ public class SortedCache extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeMagicNumber(4);
+            upgradeMagicNumber(2);
         }
     }
 }

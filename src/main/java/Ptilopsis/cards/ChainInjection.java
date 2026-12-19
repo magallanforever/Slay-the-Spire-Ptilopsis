@@ -12,8 +12,8 @@ public class ChainInjection extends AbstractPtilopsisCard {
 
     public ChainInjection() {
         super(ID, 1, CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 8;
-        this.magicNumber = this.baseMagicNumber = 4;
+        this.damage = this.baseDamage = 4;
+        this.magicNumber = this.baseMagicNumber = 2;
     }
 
     @Override
@@ -32,8 +32,8 @@ public class ChainInjection extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(3);
-            upgradeMagicNumber(2);
+            upgradeDamage(1);
+            upgradeMagicNumber(1);
         }
     }
 }

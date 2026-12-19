@@ -90,7 +90,7 @@ final class BlueCardBatchTest {
         card.use(player, enemy);
         drainActions();
         equal(1, enemy.hits, "no Powers gives one hit");
-        equal(94, enemy.currentHealth, "base hit deals six damage");
+        equal(97, enemy.currentHealth, "base hit deals three damage");
 
         ClockSync power = new ClockSync();
         history.add(power);
@@ -107,7 +107,7 @@ final class BlueCardBatchTest {
         card.use(player, enemy);
         drainActions();
         equal(5, enemy.hits, "use reads the current Power count again");
-        equal(62, enemy.currentHealth, "four upgraded hits deal eight each");
+        equal(81, enemy.currentHealth, "four upgraded hits deal four each");
 
         AbstractDungeon.getCurrRoom().phase = AbstractRoom.RoomPhase.COMPLETE;
         card.applyPowers();
@@ -125,16 +125,16 @@ final class BlueCardBatchTest {
         card.calculateCardDamage(null);
         card.use(player, null);
         drainActions();
-        equal(90, first.currentHealth, "no Thread gives one hit on the first enemy");
-        equal(90, second.currentHealth, "no Thread gives one hit on the second enemy");
+        equal(95, first.currentHealth, "no Thread gives one hit on the first enemy");
+        equal(95, second.currentHealth, "no Thread gives one hit on the second enemy");
 
         ThreadNetwork network = ThreadNetwork.forPlayer(player);
         network.createEmptyMutableSlot();
         AbstractOrb survivor = player.orbs.get(0);
         network.installReadOnly(new ProbeFunction() {
             @Override public void onDestruct(AbstractPlayer owner) {
-                equal(76, first.currentHealth, "first upgraded hit resolves before destruction");
-                equal(76, second.currentHealth, "first upgraded hit targets all enemies");
+                equal(88, first.currentHealth, "first upgraded hit resolves before destruction");
+                equal(88, second.currentHealth, "first upgraded hit targets all enemies");
             }
         });
         ThreadOrb leftmost = (ThreadOrb) player.orbs.get(1);
@@ -143,8 +143,8 @@ final class BlueCardBatchTest {
         card.use(player, null);
         card.multiDamage[0] = 99;
         drainActions();
-        equal(62, first.currentHealth, "repeat uses the captured damage on the first enemy");
-        equal(62, second.currentHealth, "repeat hits the second enemy for the same amount");
+        equal(81, first.currentHealth, "repeat uses the captured damage on the first enemy");
+        equal(81, second.currentHealth, "repeat hits the second enemy for the same amount");
         equal(3, first.hits, "only one extra hit is queued");
         check(leftmost.isEmpty() && player.orbs.get(0) == survivor, "only the leftmost Thread is removed");
 
@@ -214,7 +214,7 @@ final class BlueCardBatchTest {
         card.use(player, null);
         drainActions();
         equal(2, stacks(player, FocusPower.POWER_ID), "base Clock Sync grants two Focus");
-        equal(3, stacks(player, ClockSyncPower.POWER_ID), "base Clock Sync grants three stacks");
+        equal(1, stacks(player, ClockSyncPower.POWER_ID), "base Clock Sync grants one stack");
         AbstractDungeon.actionManager.addToBottom(new ApplyMasterTheoremAction(player, target, 3));
         drainActions();
         equal(5, stacks(target, MasterTheoremPower.POWER_ID), "Clock Sync Focus increases normal theorem application");
@@ -227,19 +227,19 @@ final class BlueCardBatchTest {
         check(actions().isEmpty(), "occupied Mutable Threads give no Block on insertion");
         network.installReadOnly(new ProbeFunction());
         drainActions();
-        equal(3, player.currentBlock, "fixed Thread construction grants Block");
+        equal(1, player.currentBlock, "fixed Thread construction grants Block");
 
         card.upgrade();
         card.use(player, null);
         drainActions();
         equal(5, stacks(player, FocusPower.POWER_ID), "upgraded Clock Sync adds three Focus");
-        equal(7, stacks(player, ClockSyncPower.POWER_ID), "upgraded Clock Sync adds four stacks");
+        equal(3, stacks(player, ClockSyncPower.POWER_ID), "upgraded Clock Sync adds two stacks");
         String tooltip = player.getPower(ClockSyncPower.POWER_ID).description;
-        check(tooltip.contains("#y7 Block whenever you Construct a fixed Thread."), "tooltip reflects current stacks");
+        check(tooltip.contains("#y3 Block whenever you Construct a fixed Thread."), "tooltip reflects current stacks");
         network.installReadOnly(new CalcificationThreadEffect(false));
-        equal(3, player.currentBlock, "full slots defer fixed Thread construction");
+        equal(1, player.currentBlock, "full slots defer fixed Thread construction");
         drainActions();
-        equal(11, player.currentBlock, "replacement grants seven Block plus Calcification exactly once");
+        equal(5, player.currentBlock, "replacement grants three Block plus Calcification exactly once");
         ThreadOrb replacement = (ThreadOrb) player.orbs.get(1);
         ThreadOrbPatches.ChannelOrb.Postfix(player, replacement);
         check(actions().isEmpty(), "repeated notification cannot grant Block again");
@@ -249,14 +249,14 @@ final class BlueCardBatchTest {
         Collections.sort(player.powers);
         network.installReadOnly(new ProbeFunction());
         drainActions();
-        equal(21, player.currentBlock, "Dexterity and Frail modify Block before Calcification");
+        equal(12, player.currentBlock, "Dexterity and Frail modify Block before Calcification");
 
         setSlots(player, 1);
         network.installReadOnly(new ProbeFunction() {
             @Override public void onConstruct(AbstractPlayer owner) { network.destructLeftmost(); }
         });
         drainActions();
-        equal(30, player.currentBlock, "a fixed Thread that removes itself still grants Block once");
+        equal(18, player.currentBlock, "a fixed Thread that removes itself still grants Block once");
         equal(0, ThreadNetwork.threadCount(player), "self-removing construction leaves the slot empty");
     }
 

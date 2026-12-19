@@ -5,6 +5,7 @@ import Ptilopsis.cards.CrystallineDream;
 import Ptilopsis.cards.Ifrit;
 import Ptilopsis.cards.Mayer;
 import Ptilopsis.cards.ProtocolConcurrency;
+import Ptilopsis.cards.Saria;
 import Ptilopsis.powers.ClockSyncPower;
 import Ptilopsis.powers.HyperthreadingPower;
 import Ptilopsis.powers.MayerPower;
@@ -68,6 +69,10 @@ final class RhineLabGoldCardTest {
             testMountedIfrit(player);
             testMayer(player);
             testMayerWithoutSlots(player);
+            Saria saria = new Saria();
+            check(saria.exhaust && saria.baseDamage == 3, "Saria exhausts and deals 3 base damage");
+            saria.upgrade();
+            check(saria.exhaust && saria.baseDamage == 4, "upgraded Saria stays Exhaust with 4 base damage");
         } finally {
             ThreadCardPlayback.Origin.ancestors = original;
             AbstractDungeon.getCurrRoom().monsters = savedMonsters;
@@ -89,7 +94,7 @@ final class RhineLabGoldCardTest {
             card.upgrade();
             card.upgrade();
         }
-        int hit = upgraded ? 16 : 12;
+        int hit = upgraded ? 8 : 6;
         int functionDamage = upgraded ? 9 : 6;
         int destructDamage = upgraded ? 18 : 12;
         check(card.type == AbstractCard.CardType.ATTACK && card.rarity == AbstractCard.CardRarity.RARE
@@ -157,12 +162,12 @@ final class RhineLabGoldCardTest {
         ThreadOrb mounted = (ThreadOrb) player.orbs.get(0);
         mounted.onEndOfTurn();
         drain(player);
-        assertEnemies(first, second, 84, VulnerablePower.POWER_ID, 2);
+        assertEnemies(first, second, 92, VulnerablePower.POWER_ID, 2);
         check(player.orbs.get(0) == mounted && !mounted.isEmpty() && !((ThreadOrb) player.orbs.get(1)).isMutable(),
                 "mounted Ifrit replays and constructs a fixed thread without expiring");
         mounted.onEndOfTurn();
         drain(player);
-        assertEnemies(first, second, 60, VulnerablePower.POWER_ID, 4);
+        assertEnemies(first, second, 80, VulnerablePower.POWER_ID, 4);
     }
 
     private static void testMayer(AbstractPlayer player) throws Exception {
@@ -225,12 +230,12 @@ final class RhineLabGoldCardTest {
         check(player.orbs.equals(meebos), "Pulse Secretion triggers every Meebo without removing any");
         play(player, new CrystallineDream());
         assertEnemies(first, second, 260, WeakPower.POWER_ID, 10);
-        check(ThreadNetwork.threadCount(player) == 0 && player.currentBlock == 58,
-                "Crystalline Dream removes all four Meebos and gains 6 Block per thread");
+        check(ThreadNetwork.threadCount(player) == 0 && player.currentBlock == 46,
+                "Crystalline Dream removes all four Meebos and gains 3 Block per thread");
 
         power.atStartOfTurn();
         drain(player);
-        check(ThreadNetwork.threadCount(player) == 2 && player.currentBlock == 64,
+        check(ThreadNetwork.threadCount(player) == 2 && player.currentBlock == 52,
                 "Mayer refills empty slots at the next turn start, one per stack");
         assertEnemies(first, second, 260, WeakPower.POWER_ID, 10);
     }

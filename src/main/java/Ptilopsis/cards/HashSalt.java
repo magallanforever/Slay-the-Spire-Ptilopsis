@@ -10,6 +10,7 @@ public class HashSalt extends AbstractPtilopsisCard {
 
     public HashSalt() {
         super(ID, 1, CardType.SKILL, CardRarity.COMMON, CardTarget.SELF);
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
         this.magicNumber = this.baseMagicNumber = 3;
     }
 

@@ -24,12 +24,12 @@
     "DESCRIPTIONS": ["Current and future Encryption/Decryption Threads are upgraded this combat, increasing their initial values by 3. Existing growth is preserved. Threads cannot be upgraded twice."]
   },
   "Ptilopsis:EncryptionGrowth": {
-    "NAME": "Encryption Growth",
-    "DESCRIPTIONS": ["All Encryption effects gain #y", " base damage this combat, including newly constructed Threads."]
+    "NAME": "Encryption",
+    "DESCRIPTIONS": ["Current Encryption value: #y", ""]
   },
   "Ptilopsis:DecryptionGrowth": {
-    "NAME": "Decryption Growth",
-    "DESCRIPTIONS": ["All Decryption effects gain #y", " base Block this combat, including newly constructed Threads."]
+    "NAME": "Decryption",
+    "DESCRIPTIONS": ["Current Decryption value: #y", ""]
   },
   "Ptilopsis:StaticPulsePower": {
     "NAME": "Static Pulse",
@@ -76,7 +76,7 @@
   "Ptilopsis:ExtremeDataConstructionPower": {
     "NAME": "Hack it!",
     "DESCRIPTIONS": [
-      "Master Theorem you apply no longer halves after causing HP loss."
+      "Master Theorem you apply no longer decays."
     ]
   },
   "Ptilopsis:HyperthreadingPower": {
@@ -86,6 +86,13 @@
       " time(s) without removing it.",
       "At turn end, trigger your leftmost and rightmost Threads' destruction effects #b",
       " time(s) each without removing them. With only 1 Thread, both sides trigger it."
+    ]
+  },
+  "Ptilopsis:HoolheyakPower": {
+    "NAME": "Ho'olheyak",
+    "DESCRIPTIONS": [
+      "At the end of this turn, trigger the end-of-turn effects of all Threads #b",
+      " additional time(s)."
     ]
   }
 }

@@ -14,8 +14,8 @@
   },
   "Ptilopsis:ClockSync": {
     "NAME": "Clock Sync",
-    "DESCRIPTION": "Gain !Ptilopsis:M! Focus immediately. NL Gain #y3 Block whenever you ptilopsis:Construct a fixed ptilopsis:Thread.",
-    "UPGRADE_DESCRIPTION": "Gain !Ptilopsis:M! Focus immediately. NL Gain #y4 Block whenever you ptilopsis:Construct a fixed ptilopsis:Thread."
+    "DESCRIPTION": "Gain !Ptilopsis:M! Focus immediately. NL Gain 1 Block whenever you ptilopsis:Construct a fixed ptilopsis:Thread.",
+    "UPGRADE_DESCRIPTION": "Gain !Ptilopsis:M! Focus immediately. NL Gain 2 Block whenever you ptilopsis:Construct a fixed ptilopsis:Thread."
   },
   "Ptilopsis:BigConstant": {
     "NAME": "Big Constant",
@@ -46,7 +46,7 @@
   },
   "Ptilopsis:HardwareInterrupt": {
     "NAME": "Hardware Interrupt",
-    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Trigger your leftmost ptilopsis:Thread's ptilopsis:Destruct effect 1 time."
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Trigger the ptilopsis:Destruct effect of your leftmost ptilopsis:Thread 1 time."
   },
   "Ptilopsis:HashCollision": {
     "NAME": "Hash Collision",
@@ -66,7 +66,7 @@
   },
   "Ptilopsis:BubbleSort": {
     "NAME": "Bubble Sort",
-    "DESCRIPTION": "Sort the top !Ptilopsis:M! cards of your draw pile by cost, lowest first. NL Deal !Ptilopsis:D! damage. Each original ptilopsis:Inversion among those cards adds 2 base damage to this attack."
+    "DESCRIPTION": "Sort the top !Ptilopsis:M! cards of your draw pile by cost, lowest first. NL Deal !Ptilopsis:D! damage. Each original ptilopsis:Inversion among those cards adds 1 base damage to this attack."
   },
   "Ptilopsis:MonotonicStack": {
     "NAME": "Monotonic Stack",
@@ -74,11 +74,11 @@
   },
   "Ptilopsis:Checksum": {
     "NAME": "Checksum",
-    "DESCRIPTION": "Gain !Ptilopsis:B! Block . NL Activate ptilopsis:Decryption !Ptilopsis:M! times."
+    "DESCRIPTION": "Gain !Ptilopsis:B! Block. NL Activate ptilopsis:Decryption !Ptilopsis:M! times."
   },
   "Ptilopsis:SignalJam": {
     "NAME": "Signal Jam",
-    "DESCRIPTION": "Gain !Ptilopsis:B! Block . NL Apply !Ptilopsis:M! Weak to ALL enemies."
+    "DESCRIPTION": "Gain !Ptilopsis:B! Block. NL Apply !Ptilopsis:M! Weak to ALL enemies."
   },
   "Ptilopsis:BranchPruning": {
     "NAME": "Branch Pruning",
@@ -161,8 +161,8 @@
   },
   "Ptilopsis:Saria": {
     "NAME": "Saria",
-    "DESCRIPTION": "Deal !Ptilopsis:D! damage 3 times. NL ptilopsis:Stun the target. NL ptilopsis:Construct 1 ptilopsis:Calcification ptilopsis:Thread.",
-    "UPGRADE_DESCRIPTION": "Deal !Ptilopsis:D! damage 3 times. NL ptilopsis:Stun the target. NL ptilopsis:Construct 1 ptilopsis:Calcification+ ptilopsis:Thread."
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage 3 times. NL ptilopsis:Stun the target. NL ptilopsis:Construct 1 ptilopsis:Calcification ptilopsis:Thread. NL Exhaust.",
+    "UPGRADE_DESCRIPTION": "Deal !Ptilopsis:D! damage 3 times. NL ptilopsis:Stun the target. NL ptilopsis:Construct 1 ptilopsis:Calcification+ ptilopsis:Thread. NL Exhaust."
   },
   "Ptilopsis:Ifrit": {
     "NAME": "Ifrit",
@@ -199,11 +199,11 @@
   },
   "Ptilopsis:Astgenne": {
     "NAME": "Astgenne",
-    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies 2 times. NL Each fixed ptilopsis:Thread adds !Ptilopsis:M! base damage per hit."
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies 2 times. NL Apply !Ptilopsis:M! ptilopsis:Slow to ALL enemies."
   },
   "Ptilopsis:Hoolheyak": {
     "NAME": "Ho'olheyak",
-    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL Trigger the end-of-turn effects of all ptilopsis:Threads !Ptilopsis:M! time(s)."
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage to ALL enemies. NL At the end of this turn, trigger the end-of-turn effects of all ptilopsis:Threads !Ptilopsis:M! additional time(s). NL End your turn."
   },
   "Ptilopsis:Nasti": {
     "NAME": "Nasti",
@@ -211,7 +211,7 @@
   },
   "Ptilopsis:RpPlusPlus": {
     "NAME": "RP++",
-    "DESCRIPTION": "Draw 1 card. NL Deal damage to the target equal to !Ptilopsis:M! times that card's current cost. NL X-cost and unplayable cards count as 0."
+    "DESCRIPTION": "Draw 1 card. NL Deal damage to ALL enemies equal to !Ptilopsis:M! times that card's original cost. NL X-cost and unplayable cards count as 0."
   },
   "Ptilopsis:Kristen": {
     "NAME": "Kristen",
@@ -240,8 +240,8 @@
   },
   "Ptilopsis:MedicalInstruction": {
     "NAME": "Medic: Instruction",
-    "DESCRIPTION": "Apply !Ptilopsis:M! Vulnerable and deal !Ptilopsis:D! damage. NL ptilopsis:Construct 1 Fixed ptilopsis:Thread. NL ptilopsis:Function: Deal #y3 damage to ALL enemies. NL ptilopsis:Destruct: Deal #y6 damage to ALL enemies.",
-    "UPGRADE_DESCRIPTION": "Apply !Ptilopsis:M! Vulnerable and deal !Ptilopsis:D! damage. NL ptilopsis:Construct 1 Fixed ptilopsis:Thread. NL ptilopsis:Function: Deal #y4 damage to ALL enemies. NL ptilopsis:Destruct: Deal #y8 damage to ALL enemies."
+    "DESCRIPTION": "Apply !Ptilopsis:M! Vulnerable and deal !Ptilopsis:D! damage. NL ptilopsis:Construct 1 Fixed ptilopsis:Thread. NL ptilopsis:Function: Deal 3 base damage to ALL enemies. NL ptilopsis:Destruct: Deal 6 base damage to ALL enemies.",
+    "UPGRADE_DESCRIPTION": "Apply !Ptilopsis:M! Vulnerable and deal !Ptilopsis:D! damage. NL ptilopsis:Construct 1 Fixed ptilopsis:Thread. NL ptilopsis:Function: Deal 4 base damage to ALL enemies. NL ptilopsis:Destruct: Deal 8 base damage to ALL enemies."
   },
   "Ptilopsis:MedicalPulse": {
     "NAME": "Medical Pulse",
@@ -260,7 +260,7 @@
     "DESCRIPTION": "Gain [E]. NL Draw 1 card."
   },
   "Ptilopsis:NeuralStrike": {
-    "NAME": "Neural Strike",
+    "NAME": "Strike",
     "DESCRIPTION": "Deal !Ptilopsis:D! damage."
   },
   "Ptilopsis:BloodBrainBarrier": {
@@ -285,7 +285,7 @@
     "DESCRIPTION": "Retain. NL Draw !Ptilopsis:M! cards. NL Add 1 copy of this card to your hand."
   },
   "Ptilopsis:MemoryGuard": {
-    "NAME": "Memory Guard",
+    "NAME": "Defend",
     "DESCRIPTION": "Gain !Ptilopsis:B! Block."
   },
   "Ptilopsis:BootThread": {
@@ -298,8 +298,8 @@
   },
   "Ptilopsis:WakeRoutine": {
     "NAME": "Circadian Rhythm",
-    "DESCRIPTION": "Draw 1 card. NL ptilopsis:Construct 1 Fixed ptilopsis:Thread. NL At turn start, draw 1 card. NL ptilopsis:Destruct: Gain [E] and draw 1 card.",
-    "UPGRADE_DESCRIPTION": "Innate. NL Draw 1 card. NL ptilopsis:Construct 1 Fixed ptilopsis:Thread. NL At turn start, draw 1 card. NL ptilopsis:Destruct: Gain [E] and draw 1 card."
+    "DESCRIPTION": "Draw 1 card. NL ptilopsis:Construct 1 Fixed ptilopsis:Thread. NL ptilopsis:Function: At turn start, draw 1 card. NL ptilopsis:Destruct: Gain [E] and draw 1 card.",
+    "UPGRADE_DESCRIPTION": "Innate. NL Draw 1 card. NL ptilopsis:Construct 1 Fixed ptilopsis:Thread. NL ptilopsis:Function: At turn start, draw 1 card. NL ptilopsis:Destruct: Gain [E] and draw 1 card."
   },
   "Ptilopsis:CacheRefresh": {
     "NAME": "Cache Refresh",
@@ -329,11 +329,11 @@
   },
   "Ptilopsis:ProtocolConcurrency": {
     "NAME": "Protocol Concurrency",
-    "DESCRIPTION": "Trigger all ptilopsis:Threads' end-of-turn effects 1 time."
+    "DESCRIPTION": "Trigger the end-of-turn effects of all ptilopsis:Threads 1 time."
   },
   "Ptilopsis:CoroutineYield": {
-    "NAME": "Pulsatile Secretion",
-    "DESCRIPTION": "Exhaust. NL Trigger all ptilopsis:Threads' ptilopsis:Destruct effects 1 time."
+    "NAME": "Destruct Broadcast",
+    "DESCRIPTION": "Exhaust. NL Trigger the ptilopsis:Destruct effects of all ptilopsis:Threads 1 time."
   },
   "Ptilopsis:CrystallineDream": {
     "NAME": "Crystalline Dream",
@@ -342,8 +342,8 @@
   },
   "Ptilopsis:Hyperthreading": {
     "NAME": "Hyperthreading",
-    "DESCRIPTION": "At turn end, trigger your leftmost ptilopsis:Thread's ptilopsis:Destruct effect.",
-    "UPGRADE_DESCRIPTION": "At turn end, trigger your leftmost and rightmost ptilopsis:Threads' ptilopsis:Destruct effects 1 time each."
+    "DESCRIPTION": "At turn end, trigger the ptilopsis:Destruct effect of your leftmost ptilopsis:Thread.",
+    "UPGRADE_DESCRIPTION": "At turn end, trigger the ptilopsis:Destruct effects of your leftmost and rightmost ptilopsis:Threads 1 time each."
   },
   "Ptilopsis:MergeSort": {
     "NAME": "Merge Sort",
@@ -390,8 +390,8 @@
   },
   "Ptilopsis:Deadlock": {
     "NAME": "Deadlock",
-    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Apply !Ptilopsis:M! Weak and !Ptilopsis:M! Vulnerable. NL If the enemy intends to attack, it loses #y4 Strength this turn.",
-    "UPGRADE_DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Apply !Ptilopsis:M! Weak and !Ptilopsis:M! Vulnerable. NL If the enemy intends to attack, it loses #y6 Strength this turn."
+    "DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Apply !Ptilopsis:M! Weak and !Ptilopsis:M! Vulnerable. NL If the enemy intends to attack, it loses 4 Strength this turn.",
+    "UPGRADE_DESCRIPTION": "Deal !Ptilopsis:D! damage. NL Apply !Ptilopsis:M! Weak and !Ptilopsis:M! Vulnerable. NL If the enemy intends to attack, it loses 6 Strength this turn."
   },
   "Ptilopsis:ColdBoot": {
     "NAME": "Cold Boot",
@@ -416,8 +416,8 @@
   },
   "Ptilopsis:ExtremeDataConstruction": {
     "NAME": "Hack it!",
-    "DESCRIPTION": "ptilopsis:Master_Theorem you apply no longer halves after causing HP loss.",
-    "UPGRADE_DESCRIPTION": "ptilopsis:Master_Theorem you apply no longer halves after causing HP loss. NL Draw 1 card."
+    "DESCRIPTION": "ptilopsis:Master_Theorem you apply no longer decays.",
+    "UPGRADE_DESCRIPTION": "ptilopsis:Master_Theorem you apply no longer decays. NL Draw 1 card."
   },
   "Ptilopsis:Muelsyse": {
     "NAME": "Muelsyse",

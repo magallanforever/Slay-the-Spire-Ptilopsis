@@ -10,7 +10,8 @@ public class RegretGreedy extends AbstractPtilopsisCard {
 
     public RegretGreedy() {
         super(ID, 1, CardType.SKILL, CardRarity.COMMON, CardTarget.SELF);
-        this.block = this.baseBlock = 6;
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
+        this.block = this.baseBlock = 3;
     }
 
     @Override
@@ -24,7 +25,7 @@ public class RegretGreedy extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeBlock(3);
+            upgradeBlock(1);
         }
     }
 }

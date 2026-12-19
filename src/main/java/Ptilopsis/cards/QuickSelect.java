@@ -13,7 +13,8 @@ public class QuickSelect extends AbstractPtilopsisCard {
 
     public QuickSelect() {
         super(ID, 1, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.SELF);
-        this.block = this.baseBlock = 6;
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
+        this.block = this.baseBlock = 3;
         this.exhaust = true;
     }
 
@@ -28,7 +29,7 @@ public class QuickSelect extends AbstractPtilopsisCard {
         if (!this.upgraded) {
             upgradeName();
             upgradeBaseCost(0);
-            upgradeBlock(3);
+            upgradeBlock(1);
         }
     }
 

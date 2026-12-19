@@ -14,7 +14,7 @@ public class Ifrit extends AbstractPtilopsisCard {
     public Ifrit() {
         super(ID, 2, CardType.ATTACK, CardRarity.RARE, CardTarget.ALL_ENEMY);
         this.isMultiDamage = true;
-        this.damage = this.baseDamage = 12;
+        this.damage = this.baseDamage = 6;
     }
 
     @Override
@@ -28,7 +28,7 @@ public class Ifrit extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(4);
+            upgradeDamage(2);
             this.rawDescription = CardCrawlGame.languagePack.getCardStrings(ID).UPGRADE_DESCRIPTION;
             initializeDescription();
         }

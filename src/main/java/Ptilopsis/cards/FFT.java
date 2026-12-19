@@ -15,7 +15,8 @@ public class FFT extends AbstractPtilopsisCard {
 
     public FFT() {
         super(ID, 1, CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ALL_ENEMY);
-        this.magicNumber = this.baseMagicNumber = 5;
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
+        this.magicNumber = this.baseMagicNumber = 2;
         this.baseDamage = this.damage = this.magicNumber;
         this.isMultiDamage = true;
     }
@@ -69,7 +70,7 @@ public class FFT extends AbstractPtilopsisCard {
     @Override public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeMagicNumber(3);
+            upgradeMagicNumber(2);
             this.baseDamage = this.damage = this.magicNumber;
         }
     }

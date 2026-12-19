@@ -10,8 +10,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
 public class Rosmontis extends AbstractPtilopsisCard {
     public static final String ID = Ptilopsis.makeID(Rosmontis.class.getSimpleName());
-    private static final int BASE_DAMAGE = 12;
-    private static final int UPGRADED_DAMAGE = 18;
+    private static final int BASE_DAMAGE = 6;
+    private static final int UPGRADED_DAMAGE = 9;
 
     public Rosmontis() {
         super(ID, 1, CardType.ATTACK, CardRarity.RARE, CardTarget.ALL_ENEMY);

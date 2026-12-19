@@ -11,7 +11,7 @@ public class Memcpy extends AbstractPtilopsisCard {
 
     public Memcpy() {
         super(ID, 1, CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 7;
+        this.damage = this.baseDamage = 3;
     }
 
     @Override
@@ -24,7 +24,7 @@ public class Memcpy extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(3);
+            upgradeDamage(2);
         }
     }
 }

@@ -19,7 +19,7 @@ public class ClockSync extends AbstractPtilopsisCard {
     @Override
     public void use(AbstractPlayer player, AbstractMonster monster) {
         addToBot(new ApplyPowerAction(player, player, new FocusPower(player, this.magicNumber), this.magicNumber));
-        int stacks = this.upgraded ? 4 : 3;
+        int stacks = this.upgraded ? 2 : 1;
         addToBot(new ApplyPowerAction(player, player, new ClockSyncPower(player, stacks), stacks));
     }
 

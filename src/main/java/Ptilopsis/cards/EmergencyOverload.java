@@ -9,7 +9,7 @@ public class EmergencyOverload extends AbstractThreadEffectCard {
 
     public EmergencyOverload() {
         super(ID, 1, CardRarity.UNCOMMON);
-        this.baseBlock = this.block = 15;
+        this.baseBlock = this.block = 7;
     }
 
     @Override
@@ -21,7 +21,7 @@ public class EmergencyOverload extends AbstractThreadEffectCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeBlock(5);
+            upgradeBlock(3);
         }
     }
 }

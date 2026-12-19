@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $testClasses = Join-Path $root 'target/card-review-tests'
 New-Item -ItemType Directory -Path $testClasses -Force | Out-Null
@@ -18,8 +18,8 @@ foreach ($language in @('ZHS', 'ENG')) {
     foreach ($card in $cards.PSObject.Properties) {
         foreach ($description in @($card.Value.DESCRIPTION, $card.Value.UPGRADE_DESCRIPTION) + @($card.Value.EXTENDED_DESCRIPTION)) {
             if (-not $description) { continue }
-            if ($description -match '#[bgr]\d|![DBM]!') {
-                throw "Card numbers must use gold variables or plain fixed numbers: $language $($card.Name)"
+            if ($description -match '#[ybgrpw]\d|![DBM]!') {
+                throw "Card numbers must use gold variables or plain fixed numbers (no #color tags in cards.json): $language $($card.Name)"
             }
             if ($language -eq 'ZHS' -and $description -match '[零一二三四五六七八九十百千万两]') {
                 throw "Card descriptions must use Arabic numerals: $($card.Name)"
@@ -60,7 +60,23 @@ foreach ($language in @('ZHS', 'ENG')) {
         if (-not $keyword.NAMES -or -not $keyword.DESCRIPTION) {
             throw "Invalid keyword: $language"
         }
+        if ($keyword.DESCRIPTION -match 'ptilopsis:') {
+            throw "Keyword tooltip must not contain raw ptilopsis: namespace: $language $($keyword.NAMES[0])"
+        }
         $names += $keyword.NAMES
+    }
+    $powers = Get-Content -LiteralPath (Join-Path $localization 'powers.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($power in $powers.PSObject.Properties) {
+        $joined = ($power.Value.DESCRIPTIONS -join '0')
+        if ($joined -match '#[ybgrpw]\d*[^\s0-9]') {
+            throw "Power tooltip #color tag must be followed by a space after the number: $language $($power.Name)"
+        }
+    }
+    $characters = Get-Content -LiteralPath (Join-Path $localization 'characters.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    $charEntry = $characters.PSObject.Properties['Ptilopsis:PtilopsisCharacter']
+    if (-not $charEntry -or @($charEntry.Value.NAMES).Count -lt 2 -or @($charEntry.Value.TEXT).Count -lt 2 -or
+            [string]::IsNullOrWhiteSpace($charEntry.Value.TEXT[1])) {
+        throw "Character localization missing Spire Heart text (TEXT[1]): $language"
     }
     foreach ($file in Get-ChildItem -LiteralPath $localization -Filter '*.json') {
         $json = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8
@@ -79,7 +95,7 @@ foreach ($language in @('ZHS', 'ENG')) {
 $zhsCardsPath = Join-Path $root 'src/main/resources/PtilopsisResources/localization/ZHS/cards.json'
 $zhsCards = Get-Content -LiteralPath $zhsCardsPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $nativeKeywords = @('保留', '消耗', '固有', '格挡', '升级', '易伤')
-$customKeywords = @('线程', '构造', '函数', '挂载', '析构', '主定理', '逆序对', '余震', '钙质化', '击晕')
+$customKeywords = @('线程', '构造', '函数', '挂载', '析构', '主定理', '逆序对', '余震', '钙质化', '击晕', '缓慢')
 foreach ($card in $zhsCards.PSObject.Properties) {
     foreach ($field in @('DESCRIPTION', 'UPGRADE_DESCRIPTION')) {
         $description = $card.Value.$field
@@ -116,5 +132,18 @@ if ($startingDeckSource -match 'deck\.add\(Capacitor\.ID\)') {
 $registrationSource = Get-Content -LiteralPath (Join-Path $root 'src/main/java/Ptilopsis/Ptilopsis.java') -Raw -Encoding UTF8
 if ($registrationSource -notmatch 'new Capacitor\(\)') {
     throw 'Ptilopsis Capacitor must be registered in the card pool.'
+}
+$algorithmCards = @(
+    'MergeSort', 'QuickSort', 'BubbleSort', 'InsertionSort', 'RadixSort', 'BogoSort',
+    'BinarySearch', 'QuickSelect', 'MonotonicStack', 'MaxHeap', 'RegretGreedy', 'StackPush',
+    'LIS', 'DivideAndConquer', 'SqrtDecomposition', 'FFT', 'BranchPruning', 'GradientDescent',
+    'BigConstant', 'ExtremeDataConstruction', 'HashCollision', 'HashSalt', 'RecursiveSpread',
+    'Checksum', 'OverflowCheck'
+)
+foreach ($algoCard in $algorithmCards) {
+    $algoSource = Get-Content -LiteralPath (Join-Path $root "src/main/java/Ptilopsis/cards/$algoCard.java") -Raw -Encoding UTF8
+    if ($algoSource -notmatch 'PtilopsisCardTags\.ALGORITHM') {
+        throw "Algorithm card is missing ALGORITHM tag: $algoCard"
+    }
 }
 'card_localization_ok'

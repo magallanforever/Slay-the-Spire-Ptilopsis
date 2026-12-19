@@ -11,8 +11,9 @@ public class RadixSort extends AbstractPtilopsisCard {
 
     public RadixSort() {
         super(ID, 1, CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 6;
-        this.magicNumber = this.baseMagicNumber = 3;
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
+        this.damage = this.baseDamage = 3;
+        this.magicNumber = this.baseMagicNumber = 1;
     }
 
     @Override
@@ -57,7 +58,7 @@ public class RadixSort extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(2);
+            upgradeDamage(1);
             upgradeMagicNumber(1);
         }
     }

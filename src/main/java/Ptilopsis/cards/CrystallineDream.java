@@ -8,7 +8,7 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
 public class CrystallineDream extends AbstractPtilopsisCard {
     public static final String ID = Ptilopsis.makeID(CrystallineDream.class.getSimpleName());
-    private static final int BLOCK_PER_THREAD = 6;
+    private static final int BLOCK_PER_THREAD = 3;
 
     public CrystallineDream() {
         super(ID, 2, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.SELF);

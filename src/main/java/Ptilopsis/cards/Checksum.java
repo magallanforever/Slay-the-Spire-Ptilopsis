@@ -10,7 +10,8 @@ public class Checksum extends AbstractPtilopsisCard {
 
     public Checksum() {
         super(ID, 1, CardType.SKILL, CardRarity.COMMON, CardTarget.SELF);
-        this.block = this.baseBlock = 7;
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
+        this.block = this.baseBlock = 3;
         this.magicNumber = this.baseMagicNumber = 1;
     }
 
@@ -24,7 +25,7 @@ public class Checksum extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeBlock(3);
+            upgradeBlock(2);
             upgradeMagicNumber(1);
         }
     }

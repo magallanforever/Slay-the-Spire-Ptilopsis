@@ -17,7 +17,7 @@ public class Deadlock extends AbstractPtilopsisCard {
 
     public Deadlock() {
         super(ID, 2, CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 12;
+        this.damage = this.baseDamage = 6;
         this.magicNumber = this.baseMagicNumber = 2;
     }
 
@@ -48,7 +48,7 @@ public class Deadlock extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(4);
+            upgradeDamage(2);
             upgradeMagicNumber(1);
             this.rawDescription = CardCrawlGame.languagePack.getCardStrings(ID).UPGRADE_DESCRIPTION;
             initializeDescription();

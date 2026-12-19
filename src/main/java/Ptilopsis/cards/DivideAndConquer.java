@@ -10,6 +10,7 @@ public class DivideAndConquer extends AbstractPtilopsisCard {
 
     public DivideAndConquer() {
         super(ID, 2, CardType.SKILL, CardRarity.COMMON, CardTarget.ALL_ENEMY);
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
         this.magicNumber = this.baseMagicNumber = 12;
     }
 

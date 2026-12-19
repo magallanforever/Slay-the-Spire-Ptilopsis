@@ -9,15 +9,15 @@
   },
   {
     "NAMES": ["Meebo"],
-    "DESCRIPTION": "Fixed Thread. Function: Gain 4 Block. Destruct: Deal 14 base damage and apply 1 Weak to ALL enemies."
+    "DESCRIPTION": "Fixed Thread. Function: Gain 4 base Block. Destruct: Deal 14 base damage and apply 1 Weak to ALL enemies."
   },
   {
     "NAMES": ["Resonance Device", "resonance_device"],
-    "DESCRIPTION": "Fixed Thread. Function: Whenever you play a card manually, deal 3 base damage to a random living enemy. Destruct: Deal 12 base damage and apply 5 ptilopsis:Master_Theorem to ALL enemies."
+    "DESCRIPTION": "Fixed Thread. Function: Whenever you play a card manually, deal 3 base damage to a random living enemy. Destruct: Deal 12 base damage and apply 5 Master Theorem to ALL enemies."
   },
   {
     "NAMES": ["Lone Trail", "lone_trail"],
-    "DESCRIPTION": "Fixed Thread. Function: At turn end, trigger the ptilopsis:Destruct effect of your leftmost ptilopsis:Thread once without removing it. Gain 1 Focus. Destruct: Deal 30 base damage to ALL enemies and gain [E] [E]."
+    "DESCRIPTION": "Fixed Thread. Function: At turn end, trigger the Destruct effect of your leftmost Thread once without removing it. Gain 1 Focus. Destruct: Deal 30 base damage to ALL enemies and gain 2 Energy."
   },
   {
     "NAMES": ["encryption", "encryption+"],
@@ -33,11 +33,11 @@
   },
   {
     "NAMES": ["Calcification"],
-    "DESCRIPTION": "A fixed Thread. Gain 1 extra Block whenever you gain Block. At turn end, gain 3 Block. Destruct: Double your current Block."
+    "DESCRIPTION": "A fixed Thread. Passive: Gain 1 extra Block whenever you gain Block. Function: At turn end, gain 3 base Block. Destruct: Double your current Block."
   },
   {
     "NAMES": ["Calcification+"],
-    "DESCRIPTION": "A fixed Thread. Gain 1 extra Block whenever you gain Block. At turn end, gain 5 Block. Destruct: Double your current Block."
+    "DESCRIPTION": "A fixed Thread. Passive: Gain 1 extra Block whenever you gain Block. Function: At turn end, gain 5 base Block. Destruct: Double your current Block."
   },
   {
     "NAMES": ["Thread", "threads"],
@@ -74,5 +74,9 @@
   {
     "NAMES": ["Right Moment", "right_moment"],
     "DESCRIPTION": "op is the number of cards played this combat. This card costs (op ^ 15) & 15, or (op ^ 7) & 7 when upgraded. ^ is bitwise XOR; & is bitwise AND."
+  },
+  {
+    "NAMES": ["Slow"],
+    "DESCRIPTION": "Whenever you play a card this turn, the enemy takes 10% more damage from Attacks. Counter resets to 0 at the end of the round and persists for combat."
   }
 ]

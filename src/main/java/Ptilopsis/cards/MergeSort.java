@@ -11,6 +11,7 @@ public class MergeSort extends AbstractPtilopsisCard {
 
     public MergeSort() {
         super(ID, 1, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.SELF);
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
         this.block = this.baseBlock = 1;
         this.magicNumber = this.baseMagicNumber = 1;
     }

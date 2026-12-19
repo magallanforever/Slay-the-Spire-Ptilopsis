@@ -9,7 +9,7 @@ public class ReadOnlyThread extends AbstractThreadEffectCard {
 
     public ReadOnlyThread() {
         super(ID, 1, CardRarity.BASIC);
-        this.block = this.baseBlock = 3;
+        this.block = this.baseBlock = 1;
         this.magicNumber = this.baseMagicNumber = 1;
         this.selfRetain = true;
     }
@@ -23,7 +23,7 @@ public class ReadOnlyThread extends AbstractThreadEffectCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeBlock(2);
+            upgradeBlock(1);
         }
     }
 }

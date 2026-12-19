@@ -9,27 +9,30 @@ import Ptilopsis.cards.ThreadEffectCard.Effect;
 import Ptilopsis.patches.ThreadOrbPatches;
 import Ptilopsis.powers.BigConstantPower;
 import Ptilopsis.powers.MasterTheoremPower;
-import Ptilopsis.threads.effects.CardThreadFunction;
 import Ptilopsis.threads.effects.ResonanceDeviceThreadEffect;
-import Ptilopsis.threads.effects.ScorchedEarthThreadEffect;
 import Ptilopsis.ui.ThreadPreview;
 import basemod.ReflectionHacks;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.CardQueueItem;
-import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
+import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.helpers.PowerTip;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
+import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.powers.FocusPower;
+import com.megacrit.cardcrawl.powers.SlowPower;
 import com.megacrit.cardcrawl.powers.StrengthPower;
 import com.megacrit.cardcrawl.powers.VulnerablePower;
 import com.megacrit.cardcrawl.powers.WeakPower;
 import com.megacrit.cardcrawl.random.Random;
-import com.megacrit.cardcrawl.rooms.AbstractRoom;
 
 final class SecondRhineLabGoldCardTest extends RhineLabCombat {
     private SecondRhineLabGoldCardTest() throws Exception { }
 
     static void run() throws Exception {
+        TextureRegion region = new TextureRegion(ImageMaster.WHITE_SQUARE_IMG);
+        AbstractPower.atlas.addRegion("48/slow", region);
+        AbstractPower.atlas.addRegion("128/slow", region);
         try (SecondRhineLabGoldCardTest test = new SecondRhineLabGoldCardTest()) {
             check(!test.player.getStartingDeck().contains(Dorothy.ID)
                     && !test.player.getStartingDeck().contains(Astgenne.ID), "rares stay out of the starting deck");
@@ -139,77 +142,62 @@ final class SecondRhineLabGoldCardTest extends RhineLabCombat {
         drain();
         play(new Memcpy(), enemy);
         drain();
-        check(ThreadNetwork.fixedThreadCount(this.player) == 2 && enemy.currentHealth == HEALTH - 10,
-                "Memcpy hits for 7, triggers the existing device once and copies it into the open slot");
+        check(ThreadNetwork.fixedThreadCount(this.player) == 2 && enemy.currentHealth == HEALTH - 6,
+                "Memcpy hits for 3, triggers the existing device once and copies it into the open slot");
         ThreadFunction original = ReflectionHacks.getPrivate(this.player.orbs.get(0), ThreadOrb.class, "function");
         ThreadFunction copy = ReflectionHacks.getPrivate(this.player.orbs.get(1), ThreadOrb.class, "function");
         check(copy instanceof ResonanceDeviceThreadEffect && copy != original, "Memcpy installs a fresh device function");
         play(new ProtocolConcurrency(), null);
         drain();
-        check(enemy.currentHealth == HEALTH - 16, "the copied and original devices both respond to subsequent plays");
+        check(enemy.currentHealth == HEALTH - 12, "the copied and original devices both respond to subsequent plays");
     }
 
     private void checkAstgenne(boolean upgraded) throws Exception {
         ProbeEnemy first = enemy(true);
+        ProbeEnemy halfDead = enemy(false);
         ProbeEnemy second = enemy(true);
-        reset(4, first, second);
+        reset(4, first, halfDead, second);
         Astgenne card = new Astgenne();
         if (upgraded) {
             card.upgrade();
             card.upgrade();
         }
-        int base = upgraded ? 14 : 10;
-        int bonus = upgraded ? 4 : 3;
+        int base = upgraded ? 5 : 3;
+        int slow = upgraded ? 3 : 2;
         check(card.cost == 2 && !card.exhaust && card.target == AbstractCard.CardTarget.ALL_ENEMY
                 && card.type == AbstractCard.CardType.ATTACK && card.rarity == AbstractCard.CardRarity.RARE
-                && card.baseDamage == base && card.baseMagicNumber == bonus,
+                && card.baseDamage == base && card.baseMagicNumber == slow,
                 "Astgenne card settings");
-        check(ThreadNetwork.fixedThreadCount(null) == 0, "a missing player has no fixed threads");
-        this.network.createEmptyMutableSlot();
-        this.network.installNewMutable(new CardThreadFunction(new ProtocolConcurrency()));
-        check(ThreadNetwork.fixedThreadCount(this.player) == 0, "empty and mounted mutable threads do not count");
         card.applyPowers();
-        check(card.damage == base && !card.isDamageModified, "zero-thread preview uses base damage");
+        check(card.damage == base && !card.isDamageModified, "base preview uses unmodified damage");
         play(card, null);
         drain();
-        check(first.hits == 2 && second.hits == 2 && first.currentHealth == HEALTH - 2 * base
-                && second.currentHealth == HEALTH - 2 * base, "zero fixed threads deal two hits at base damage");
+        check(first.hits == 2 && second.hits == 2 && halfDead.hits == 0
+                && first.currentHealth == HEALTH - 2 * base && second.currentHealth == HEALTH - 2 * base,
+                "Astgenne hits all living enemies twice at base damage");
+        AbstractPower firstSlow = first.getPower(SlowPower.POWER_ID);
+        AbstractPower secondSlow = second.getPower(SlowPower.POWER_ID);
+        check(firstSlow instanceof SlowPower && firstSlow.amount == slow
+                && secondSlow instanceof SlowPower && secondSlow.amount == slow
+                && halfDead.getPower(SlowPower.POWER_ID) == null,
+                "Astgenne applies Slow to surviving enemies only");
 
-        this.player.hand.addToHand(card);
-        this.network.installReadOnly(new ScorchedEarthThreadEffect(false));
-        check(card.damage == base + bonus, "channeling a fixed thread updates the hand preview");
-        this.network.installReadOnly(new ScorchedEarthThreadEffect(true));
-        check(ThreadNetwork.fixedThreadCount(this.player) == 2, "only the two fixed threads count");
-        check(card.damage == base + 2 * bonus && card.baseDamage == base && card.isDamageModified,
-                "each fixed thread adds a bonus per hit without changing base damage");
-
-        this.player.powers.add(new StrengthPower(this.player, 3));
-        this.player.powers.add(new WeakPower(this.player, 1, false));
-        first.powers.add(new VulnerablePower(first, 1, false));
-        int raw = base + 2 * bonus + 3;
-        int normal = (int) (raw * 0.75F);
-        int vulnerable = (int) (raw * 0.75F * 1.5F);
-        card.applyPowers();
-        check(card.damage == normal && card.baseDamage == base, "hand preview uses native Strength and Weak");
+        int scaled = (int) (base * (1.0F + 0.1F * slow));
         play(card, null);
-        check(card.multiDamage[0] == vulnerable && card.multiDamage[1] == normal && card.baseDamage == base,
-                "target calculation applies Vulnerable per enemy and restores base damage");
         drain();
-        check(first.hits == 4 && second.hits == 4 && first.currentHealth == HEALTH - 2 * (base + vulnerable)
-                && second.currentHealth == HEALTH - 2 * (base + normal), "both hits use the modified damage matrix");
+        check(first.hits == 4 && second.hits == 4
+                && first.currentHealth == HEALTH - 2 * base - 2 * scaled
+                && second.currentHealth == HEALTH - 2 * base - 2 * scaled,
+                "existing Slow amplifies subsequent attack hits");
+        check(firstSlow.amount == 2 * slow && secondSlow.amount == 2 * slow,
+                "reapplying Astgenne stacks additional Slow this turn");
 
-        AbstractRoom room = AbstractDungeon.getCurrRoom();
-        room.phase = AbstractRoom.RoomPhase.COMPLETE;
-        try {
-            card.applyPowers();
-            check(card.damage == base && !card.isDamageModified, "outside combat the hand preview ignores old threads");
-            AbstractDungeon.player = null;
-            card.calculateCardDamage(null);
-            check(card.damage == base && card.baseDamage == base, "damage calculation tolerates a missing player");
-        } finally {
-            AbstractDungeon.player = this.player;
-            room.phase = AbstractRoom.RoomPhase.COMBAT;
-        }
+        firstSlow.atEndOfRound();
+        check(first.getPower(SlowPower.POWER_ID) == firstSlow && firstSlow.amount == 0,
+                "Slow resets its counter at end of round while persisting for combat");
+        firstSlow.onAfterUseCard(card, null);
+        drainActions();
+        check(firstSlow.amount == 1, "playing a card increments Slow by 1");
     }
 
     private static void assertPreview(ThreadPreview preview, int pulse, int release, int theorem) {

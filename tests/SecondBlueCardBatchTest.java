@@ -130,7 +130,7 @@ final class SecondBlueCardBatchTest {
         AbstractCard highest = pileCard(2, 2);
         setPile(highest, cheapest, middle);
         play(search);
-        equal(8, this.enemy.lastDamage, "base Binary Search damage");
+        equal(4, this.enemy.lastDamage, "base Binary Search damage");
         check(this.player.hand.group.equals(Collections.singletonList(cheapest)), "retrieve the exact lowest-cost card");
         check(this.player.drawPile.group.equals(Arrays.asList(highest, middle)), "unordered pile loses only the lowest-cost card");
         equal(0, this.player.energyGained, "removing the cheapest card may sort the pile but gives no reward");
@@ -138,7 +138,7 @@ final class SecondBlueCardBatchTest {
         search.upgrade();
         setPile(highest, middle, cheapest);
         play(search);
-        equal(11, this.enemy.lastDamage, "upgraded Binary Search damage");
+        equal(5, this.enemy.lastDamage, "upgraded Binary Search damage");
         check(this.player.hand.group.equals(Arrays.asList(cheapest, middle)), "ordered pile retrieves and draws one more");
         check(this.player.drawPile.group.equals(Collections.singletonList(highest)), "ordered bonus leaves the most expensive card");
         equal(1, this.player.energyGained, "ordered bonus gives one energy");
@@ -223,7 +223,7 @@ final class SecondBlueCardBatchTest {
         AbstractDungeon.actionManager.cardQueue.clear();
 
         play(memcpy);
-        equal(7, this.enemy.lastDamage, "base Memcpy damage");
+        equal(3, this.enemy.lastDamage, "base Memcpy damage");
         ThreadOrb fixedCopy = (ThreadOrb) this.player.orbs.get(1);
         check(original != fixedCopy && !fixedCopy.isMutable() && !fixedCopy.isEmpty(), "fixed copy enters a free slot");
         equal(6, this.player.currentBlock, "original and fixed copy each trigger Clock Sync");
@@ -238,7 +238,7 @@ final class SecondBlueCardBatchTest {
         ThreadOrb left = (ThreadOrb) this.player.orbs.get(1);
         AbstractDungeon.actionManager.cardQueue.clear();
         play(memcpy);
-        equal(10, this.enemy.lastDamage, "upgraded Memcpy damage");
+        equal(5, this.enemy.lastDamage, "upgraded Memcpy damage");
         check(this.player.orbs.get(0) == right && this.player.orbs.get(1) != left && left.isEmpty(),
                 "full slots destruct and replace the original leftmost thread");
         checkQueuedCards("Ptilopsis:WakeSignal", "Ptilopsis:CacheBarrier");
@@ -288,7 +288,7 @@ final class SecondBlueCardBatchTest {
         this.enemy.intent = AbstractMonster.Intent.ATTACK_DEBUFF;
         this.enemy.powers.add(new StrengthPower(this.enemy, 1));
         play(deadlock);
-        equal(12, this.enemy.lastDamage, "base Deadlock damage");
+        equal(6, this.enemy.lastDamage, "base Deadlock damage");
         equal(2, stacks(this.enemy, WeakPower.POWER_ID), "base Weak");
         equal(2, stacks(this.enemy, VulnerablePower.POWER_ID), "base Vulnerable");
         equal(-3, stacks(this.enemy, StrengthPower.POWER_ID), "attacking enemy loses four Strength");
@@ -302,7 +302,7 @@ final class SecondBlueCardBatchTest {
         deadlock.upgrade();
         this.enemy.powers.clear();
         play(deadlock);
-        equal(16, this.enemy.lastDamage, "upgraded Deadlock damage");
+        equal(8, this.enemy.lastDamage, "upgraded Deadlock damage");
         equal(3, stacks(this.enemy, WeakPower.POWER_ID), "upgraded Weak");
         equal(3, stacks(this.enemy, VulnerablePower.POWER_ID), "upgraded Vulnerable");
         equal(-6, stacks(this.enemy, StrengthPower.POWER_ID), "upgrade lowers Strength by six");

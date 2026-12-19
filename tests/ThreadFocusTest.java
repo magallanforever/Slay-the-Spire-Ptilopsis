@@ -231,8 +231,8 @@ final class ThreadFocusTest {
             this.focus.amount = amount;
             AbstractCard attackPreview = ((CardPowerTip) hover.makeTips(0).get(0)).card;
             AbstractCard blockPreview = ((CardPowerTip) hover.makeTips(1).get(0)).card;
-            equal(8, attackPreview.damage, "mounted Neural Strike hover uses Strength");
-            equal(7, blockPreview.block, "mounted Memory Guard hover uses Dexterity");
+            equal(5, attackPreview.damage, "mounted Neural Strike hover uses Strength");
+            equal(4, blockPreview.block, "mounted Memory Guard hover uses Dexterity");
             hover.makeTips(-1);
 
             cards.get(0).calculateCardDamage(this.enemy);
@@ -240,11 +240,11 @@ final class ThreadFocusTest {
             AbstractGameAction hit = this.actions.remove(0);
             check(hit instanceof DamageAction, "mounted Neural Strike queues native damage");
             DamageInfo info = ReflectionHacks.getPrivate(hit, DamageAction.class, "info");
-            equal(8, info.output, "mounted Neural Strike resolves without Focus");
+            equal(5, info.output, "mounted Neural Strike resolves without Focus");
             cards.get(1).calculateCardDamage(null);
             cards.get(1).use(this.player, null);
             AbstractGameAction gain = this.actions.remove(0);
-            check(gain instanceof GainBlockAction && gain.amount == 7, "mounted Memory Guard resolves without Focus");
+            check(gain instanceof GainBlockAction && gain.amount == 4, "mounted Memory Guard resolves without Focus");
         }
     }
 

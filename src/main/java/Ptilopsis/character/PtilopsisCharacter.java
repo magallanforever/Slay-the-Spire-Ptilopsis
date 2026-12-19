@@ -186,7 +186,8 @@ public class PtilopsisCharacter extends CustomPlayer {
 
     @Override
     public String getSpireHeartText() {
-        return getCharacterStrings().TEXT[1];
+        String[] text = getCharacterStrings().TEXT;
+        return text.length > 1 ? text[1] : text[0];
     }
 
     @Override

@@ -11,8 +11,9 @@ public class LIS extends AbstractPtilopsisCard {
 
     public LIS() {
         super(ID, 1, CardType.ATTACK, CardRarity.COMMON, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 5;
-        this.magicNumber = this.baseMagicNumber = 3;
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
+        this.damage = this.baseDamage = 2;
+        this.magicNumber = this.baseMagicNumber = 1;
     }
 
     @Override
@@ -25,7 +26,7 @@ public class LIS extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeMagicNumber(3);
+            upgradeMagicNumber(2);
         }
     }
 }

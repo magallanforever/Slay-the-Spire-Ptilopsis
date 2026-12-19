@@ -10,7 +10,7 @@ public class NeuralStrike extends AbstractPtilopsisCard {
 
     public NeuralStrike() {
         super(ID, 1, CardType.ATTACK, CardRarity.BASIC, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 6;
+        this.damage = this.baseDamage = 3;
         this.tags.add(CardTags.STARTER_STRIKE);
         this.tags.add(CardTags.STRIKE);
     }
@@ -24,7 +24,7 @@ public class NeuralStrike extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(3);
+            upgradeDamage(1);
         }
     }
 }

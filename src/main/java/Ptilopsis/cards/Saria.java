@@ -14,7 +14,8 @@ public class Saria extends AbstractPtilopsisCard {
 
     public Saria() {
         super(ID, 2, CardType.ATTACK, CardRarity.RARE, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 7;
+        this.damage = this.baseDamage = 3;
+        this.exhaust = true;
     }
 
     @Override
@@ -30,7 +31,7 @@ public class Saria extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(2);
+            upgradeDamage(1);
             this.rawDescription = CardCrawlGame.languagePack.getCardStrings(ID).UPGRADE_DESCRIPTION;
             initializeDescription();
         }

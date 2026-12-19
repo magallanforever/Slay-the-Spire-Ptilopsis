@@ -13,8 +13,9 @@ public class SqrtDecomposition extends AbstractPtilopsisCard {
 
     public SqrtDecomposition() {
         super(ID, 1, CardType.ATTACK, CardRarity.COMMON, CardTarget.ALL_ENEMY);
-        this.damage = this.baseDamage = 12;
-        this.magicNumber = this.baseMagicNumber = 7;
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
+        this.damage = this.baseDamage = 6;
+        this.magicNumber = this.baseMagicNumber = 3;
     }
 
     @Override
@@ -76,8 +77,8 @@ public class SqrtDecomposition extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(4);
-            upgradeMagicNumber(3);
+            upgradeDamage(2);
+            upgradeMagicNumber(2);
         }
     }
 }

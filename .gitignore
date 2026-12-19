@@ -58,3 +58,6 @@ desktop.ini
 
 # Steam workshop file folder
 workshop/
+
+# Raw uncropped card art staging folder
+art_raw/

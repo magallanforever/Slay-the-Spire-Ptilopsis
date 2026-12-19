@@ -79,6 +79,8 @@ abstract class RhineLabCombat implements AutoCloseable {
         AbstractDungeon.cardRandomRng = new Random(RANDOM_SEED);
         this.player.powers.clear();
         this.player.energyGained = 0;
+        this.player.endTurnQueued = false;
+        this.player.isEndingTurn = false;
         this.player.hand.clear();
         this.player.drawPile.clear();
         this.player.discardPile.clear();
@@ -139,6 +141,7 @@ abstract class RhineLabCombat implements AutoCloseable {
 
     static ProbeEnemy enemy(boolean alive) throws Exception {
         ProbeEnemy enemy = ThreadCombatTest.bare(ProbeEnemy.class);
+        enemy.name = "Probe";
         enemy.maxHealth = HEALTH;
         enemy.currentHealth = alive ? HEALTH : 0;
         enemy.halfDead = !alive;

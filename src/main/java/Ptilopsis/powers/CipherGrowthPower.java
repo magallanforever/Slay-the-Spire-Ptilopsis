@@ -25,9 +25,22 @@ public class CipherGrowthPower extends AbstractPower {
         updateDescription();
     }
 
+    @Override
+    public void onInitialApplication() {
+        // Base cipher value starts at 1 before this power exists, so first +1 growth lands on 2.
+        this.amount += 1;
+        updateDescription();
+    }
+
+    @Override
+    public void stackPower(int stackAmount) {
+        super.stackPower(stackAmount);
+        updateDescription();
+    }
+
     public static int baseValue(AbstractPlayer player, Kind kind) {
         AbstractPower power = player == null ? null : player.getPower(kind.powerId());
-        return 1 + (power == null ? 0 : power.amount);
+        return power == null ? 1 : power.amount;
     }
 
     @Override

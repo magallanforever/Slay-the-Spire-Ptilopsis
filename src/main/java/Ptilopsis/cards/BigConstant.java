@@ -12,6 +12,7 @@ public class BigConstant extends AbstractPtilopsisCard {
 
     public BigConstant() {
         super(ID, 2, CardType.POWER, CardRarity.UNCOMMON, CardTarget.SELF);
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
     }
 
     @Override

@@ -123,14 +123,14 @@ public final class DrawPileCardBatchTest {
                 && actions.get(1) instanceof PutOnDeckAction && actions.get(1).amount == 1,
                 "Stack Push queues native selection after the hit");
         drain();
-        equal(8, target.lastDamageTaken, "Stack Push hits with an empty hand");
+        equal(4, target.lastDamageTaken, "Stack Push hits with an empty hand");
         queue(regret);
         check(actions.size() == 3 && actions.get(0) instanceof GainBlockAction
                 && actions.get(1) instanceof DrawCardAction && actions.get(1).amount == 1
                 && actions.get(2) instanceof DiscardPileToTopOfDeckAction,
                 "Regret Greedy queues Block, draw 1, then native retrieval");
         drain();
-        equal(6, player.currentBlock, "Regret Greedy blocks with empty piles");
+        equal(3, player.currentBlock, "Regret Greedy blocks with empty piles");
         check(player.drawPile.isEmpty() && screen.opens == 0, "empty sources move nothing");
 
         push.upgrade();
@@ -139,7 +139,7 @@ public final class DrawPileCardBatchTest {
         player.hand.group.addAll(Arrays.asList(keep, chosen));
         queue(push);
         openSelection(PutOnDeckAction.class);
-        equal(11, target.lastDamageTaken, "upgraded Stack Push damage");
+        equal(5, target.lastDamageTaken, "upgraded Stack Push damage");
         screen.choose(player, chosen);
         drain();
         check(player.hand.group.equals(Arrays.asList(keep)) && player.drawPile.getTopCard() == chosen,
@@ -151,7 +151,7 @@ public final class DrawPileCardBatchTest {
         player.discardPile.addToTop(discarded);
         queue(regret);
         drain();
-        equal(9, player.currentBlock, "upgraded Regret Greedy Block");
+        equal(4, player.currentBlock, "upgraded Regret Greedy Block");
         check(player.hand.group.equals(Arrays.asList(keep, chosen)) && player.discardPile.isEmpty()
                 && player.drawPile.group.equals(Arrays.asList(discarded)),
                 "draw the previous top before returning the discarded card to the draw pile");
@@ -163,7 +163,7 @@ public final class DrawPileCardBatchTest {
         RadixSort card = new RadixSort();
         checkCard(card, AbstractCard.CardRarity.UNCOMMON);
         card.applyPowers();
-        check(card.damage == 6 && !card.isDamageModified, "empty pile has no preview bonus");
+        check(card.damage == 3 && !card.isDamageModified, "empty pile has no preview bonus");
 
         AbstractCard discounted = pileCard(2);
         discounted.costForTurn = 1;
@@ -171,42 +171,42 @@ public final class DrawPileCardBatchTest {
         player.drawPile.group.addAll(original);
         card.applyPowers();
         card.applyPowers();
-        check(card.damage == 15 && card.baseDamage == 6 && card.isDamageModified,
+        check(card.damage == 6 && card.baseDamage == 3 && card.isDamageModified,
                 "only 0, 1 and the shared X/unplayable cost count, even on repeated previews");
         queue(card);
         drain();
-        equal(15, target.lastDamageTaken, "base hit matches the preview");
+        equal(6, target.lastDamageTaken, "base hit matches the preview");
 
         discounted.costForTurn = 2;
         card.calculateCardDamage(target);
-        equal(18, card.damage, "target preview immediately sees a new turn cost");
+        equal(7, card.damage, "target preview immediately sees a new turn cost");
         player.powers.add(new StrengthPower(player, 2));
         player.powers.add(new WeakPower(player, 1, false));
         target.powers.add(new VulnerablePower(target, 1, false));
         card.applyPowers();
-        equal(15, card.damage, "Strength and Weak apply after the cost bonus");
+        equal(6, card.damage, "Strength and Weak apply after the cost bonus");
         queue(card);
-        check(card.damage == 22 && card.baseDamage == 6 && card.isDamageModified,
+        check(card.damage == 10 && card.baseDamage == 3 && card.isDamageModified,
                 "Vulnerable uses the native damage calculation without changing base damage");
         drain();
-        equal(22, target.lastDamageTaken, "targeted hit matches the preview");
+        equal(10, target.lastDamageTaken, "targeted hit matches the preview");
         player.powers.clear();
         target.powers.clear();
 
         card.upgrade();
         queue(card);
         drain();
-        equal(24, target.lastDamageTaken, "upgraded hit uses 8 plus 4 per cost");
-        check(card.baseDamage == 8 && card.magicNumber == 4 && player.drawPile.group.equals(original),
+        equal(12, target.lastDamageTaken, "upgraded hit uses 4 plus 2 per cost");
+        check(card.baseDamage == 4 && card.magicNumber == 2 && player.drawPile.group.equals(original),
                 "upgraded previews and hits preserve the base and draw order");
         AbstractDungeon.getCurrRoom().phase = AbstractRoom.RoomPhase.COMPLETE;
         card.calculateCardDamage(target);
-        check(card.damage == 8 && !card.isDamageModified, "leaving combat clears the bonus");
+        check(card.damage == 4 && !card.isDamageModified, "leaving combat clears the bonus");
         AbstractDungeon.getCurrRoom().phase = AbstractRoom.RoomPhase.COMBAT;
         card.applyPowers();
         AbstractDungeon.player = null;
         card.applyPowers();
-        check(card.damage == 8 && !card.isDamageModified, "no player means base damage only");
+        check(card.damage == 4 && !card.isDamageModified, "no player means base damage only");
         AbstractDungeon.player = player;
         player.drawPile.clear();
     }
@@ -221,8 +221,8 @@ public final class DrawPileCardBatchTest {
                 && actions.get(1) instanceof GainBlockAction && actions.get(2) instanceof SelectHandCardsAction,
                 "damage, Block, then shared hand selection");
         drain();
-        equal(8, target.lastDamageTaken, "base Insertion Sort damage");
-        equal(4, player.currentBlock, "base Insertion Sort Block");
+        equal(4, target.lastDamageTaken, "base Insertion Sort damage");
+        equal(2, player.currentBlock, "base Insertion Sort Block");
         check(screen.opens == opens && player.drawPile.isEmpty(), "empty hand skips selection");
 
         card.upgrade();
@@ -238,8 +238,8 @@ public final class DrawPileCardBatchTest {
         player.hand.group.addAll(Arrays.asList(chosen, keep));
         queue(card);
         AbstractGameAction selection = openSelection(SelectHandCardsAction.class);
-        equal(11, target.lastDamageTaken, "upgraded Insertion Sort damage");
-        equal(6, player.currentBlock, "upgraded Insertion Sort Block");
+        equal(5, target.lastDamageTaken, "upgraded Insertion Sort damage");
+        equal(3, player.currentBlock, "upgraded Insertion Sort Block");
         selection.update();
         check(AbstractDungeon.isScreenUp && screen.opens == opens + 1
                 && !screen.canPickZero && !screen.upTo && !screen.selectionReason.isEmpty(),
@@ -257,8 +257,8 @@ public final class DrawPileCardBatchTest {
                 "insert by turn cost and preserve ascending draw order");
         equal(refreshes + 1, handRefreshes, "refresh the hand layout once on collection");
         check(chosen.targetDrawScale < hoveredScale, "the inserted card no longer uses its hovered scale");
-        equal(21, low.damage, "refresh powers in the draw pile after insertion");
-        equal(21, keep.damage, "refresh the remaining hand against the updated pile");
+        equal(8, low.damage, "refresh powers in the draw pile after insertion");
+        equal(8, keep.damage, "refresh the remaining hand against the updated pile");
 
         queue(card);
         openSelection(SelectHandCardsAction.class);
@@ -275,32 +275,32 @@ public final class DrawPileCardBatchTest {
         queue(card);
         check(actions.get(0) instanceof DamageAction, "Chain Injection hits before applying stacks");
         drain();
-        equal(8, target.lastDamageTaken, "base Chain Injection damage");
-        equal(4, stacks(target), "unmarked target receives the base stacks");
+        equal(4, target.lastDamageTaken, "base Chain Injection damage");
+        equal(2, stacks(target), "unmarked target receives the base stacks");
         equal(0, stacks(other), "no spread on the first application");
         target.getPower(MasterTheoremPower.POWER_ID).amount = 0;
         queue(card);
         drain();
-        equal(4, stacks(target), "zero stacks count as unmarked");
+        equal(2, stacks(target), "zero stacks count as unmarked");
         equal(0, stacks(other), "zero stacks do not spread");
 
         card.upgrade();
         FocusPower focus = new FocusPower(player, 2);
         player.powers.add(focus);
         player.powers.add(new BigConstantPower(player));
-        equal(16, GoldCardVariable.theoremAmount(card), "preview includes Focus before Big Constant");
+        equal(10, GoldCardVariable.theoremAmount(card), "preview includes Focus before Big Constant");
         queue(card);
         drain();
-        equal(11, target.lastDamageTaken, "upgraded Chain Injection damage");
-        equal(20, stacks(target), "only newly applied stacks are amplified");
-        equal(16, stacks(other), "spread applies the same amplified amount");
+        equal(5, target.lastDamageTaken, "upgraded Chain Injection damage");
+        equal(12, stacks(target), "only newly applied stacks are amplified");
+        equal(10, stacks(other), "spread applies the same amplified amount");
 
         target.currentHealth = 1;
         queue(card);
         focus.amount = 3;
         drain();
         check(target.isDying && stacks(target) == 0, "a lethal hit clears the original mark");
-        equal(34, stacks(other), "spread survives a lethal hit and uses Focus at resolution");
+        equal(22, stacks(other), "spread survives a lethal hit and uses Focus at resolution");
     }
 
     private static int stacks(AbstractMonster monster) {

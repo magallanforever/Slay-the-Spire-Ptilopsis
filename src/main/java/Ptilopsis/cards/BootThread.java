@@ -9,7 +9,7 @@ public class BootThread extends AbstractPtilopsisCard {
 
     public BootThread() {
         super(ID, 1, CardType.SKILL, CardRarity.BASIC, CardTarget.SELF);
-        this.block = this.baseBlock = 3;
+        this.block = this.baseBlock = 1;
         this.magicNumber = this.baseMagicNumber = 1;
     }
 
@@ -24,7 +24,7 @@ public class BootThread extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeBlock(2);
+            upgradeBlock(1);
         }
     }
 }

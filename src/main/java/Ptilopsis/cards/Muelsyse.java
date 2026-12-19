@@ -75,6 +75,10 @@ public class Muelsyse extends AbstractPtilopsisCard {
         updateCost(cost - this.cost);
     }
 
+    public static int originalCost(boolean upgraded) {
+        return upgraded ? UPGRADE_COST_MASK : BASE_COST_MASK;
+    }
+
     public static int costForOperationCount(int operationCount) {
         return costForOperationCount(operationCount, false);
     }

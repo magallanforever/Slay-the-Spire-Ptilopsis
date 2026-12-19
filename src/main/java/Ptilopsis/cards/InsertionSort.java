@@ -14,8 +14,9 @@ public class InsertionSort extends AbstractPtilopsisCard {
 
     public InsertionSort() {
         super(ID, 1, CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 8;
-        this.block = this.baseBlock = 4;
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
+        this.damage = this.baseDamage = 4;
+        this.block = this.baseBlock = 2;
     }
 
     @Override
@@ -29,8 +30,8 @@ public class InsertionSort extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(3);
-            upgradeBlock(2);
+            upgradeDamage(1);
+            upgradeBlock(1);
         }
     }
 

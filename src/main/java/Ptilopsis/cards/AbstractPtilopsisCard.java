@@ -33,7 +33,7 @@ public abstract class AbstractPtilopsisCard extends CustomCard {
         super(
                 id,
                 getCardStrings(id).NAME,
-                DEFAULT_CARD_IMAGE,
+                resolveCardImage(id),
                 cost,
                 getCardStrings(id).DESCRIPTION,
                 type,
@@ -41,6 +41,13 @@ public abstract class AbstractPtilopsisCard extends CustomCard {
                 rarity,
                 target
         );
+    }
+
+    private static String resolveCardImage(String id) {
+        String prefix = Ptilopsis.MOD_ID + ":";
+        String shortId = id.startsWith(prefix) ? id.substring(prefix.length()) : id;
+        String candidate = Ptilopsis.resourcePath("img/cards/" + shortId + ".png");
+        return AbstractPtilopsisCard.class.getResource("/" + candidate) != null ? candidate : DEFAULT_CARD_IMAGE;
     }
 
     protected void dealDamage(AbstractPlayer player, AbstractMonster monster, AbstractGameAction.AttackEffect effect) {
@@ -92,7 +99,7 @@ public abstract class AbstractPtilopsisCard extends CustomCard {
         }
         List<AbstractMonster> living = new ArrayList<>();
         for (AbstractMonster enemy : AbstractDungeon.getMonsters().monsters) {
-            if (!enemy.isDeadOrEscaped() && !enemy.halfDead && enemy.currentHealth > 0) {
+            if (!enemy.isDead && !enemy.isDeadOrEscaped() && !enemy.halfDead && enemy.currentHealth > 0) {
                 living.add(enemy);
             }
         }

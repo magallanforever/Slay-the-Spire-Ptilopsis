@@ -14,7 +14,7 @@ public class StackOverflow extends AbstractPtilopsisCard {
 
     public StackOverflow() {
         super(ID, 2, CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ALL_ENEMY);
-        this.damage = this.baseDamage = 10;
+        this.damage = this.baseDamage = 5;
         this.isMultiDamage = true;
     }
 
@@ -46,7 +46,7 @@ public class StackOverflow extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(4);
+            upgradeDamage(2);
         }
     }
 }

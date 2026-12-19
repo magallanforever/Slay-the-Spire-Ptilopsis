@@ -8,8 +8,8 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
 public class Magallan extends AbstractPtilopsisCard {
     public static final String ID = Ptilopsis.makeID(Magallan.class.getSimpleName());
-    private static final int COST = 18;
-    private static final int UPGRADE_COST = 12;
+    private static final int COST = 25;
+    private static final int UPGRADE_COST = 18;
 
     public Magallan() {
         super(ID, COST, CardType.SKILL, CardRarity.RARE, CardTarget.SELF);
@@ -37,6 +37,10 @@ public class Magallan extends AbstractPtilopsisCard {
             upgradeBaseCost(UPGRADE_COST);
             configureCostsOnNewCard();
         }
+    }
+
+    public static int originalCost(boolean upgraded) {
+        return upgraded ? UPGRADE_COST : COST;
     }
 
     private void configureCostsOnNewCard() {

@@ -11,7 +11,7 @@ public class ContextSwitch extends AbstractPtilopsisCard {
 
     public ContextSwitch() {
         super(ID, 0, CardType.ATTACK, CardRarity.COMMON, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 4;
+        this.damage = this.baseDamage = 2;
     }
 
     @Override
@@ -25,7 +25,7 @@ public class ContextSwitch extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(3);
+            upgradeDamage(1);
         }
     }
 }

@@ -9,7 +9,7 @@
   },
   "Ptilopsis:SortedCachePower": {
     "NAME": "有序缓存",
-    "DESCRIPTIONS": ["回合结束时，若抽牌堆非空且已按费用升序排列，获得 #y", " 点 格挡 ，并在下回合开始时获得 #y", " 点 能量 。"]
+    "DESCRIPTIONS": ["回合结束时，若抽牌堆非空且已按费用升序排列，获得 #y", " 点格挡，并在下回合开始时获得 #y", " 点能量。"]
   },
   "Ptilopsis:BigConstantPower": {
     "NAME": "大常数",
@@ -24,12 +24,12 @@
     "DESCRIPTIONS": ["本场战斗，当前及后续构造的加密／解密线程均为升级版，初始值增加 3。保留已有成长，不能重复升级。"]
   },
   "Ptilopsis:EncryptionGrowth": {
-    "NAME": "加密成长",
-    "DESCRIPTIONS": ["本场战斗所有加密的基础伤害增加 #y", "。新构造的加密继承此成长。"]
+    "NAME": "加密",
+    "DESCRIPTIONS": ["当前的加密数值为 #y", " 。"]
   },
   "Ptilopsis:DecryptionGrowth": {
-    "NAME": "解密成长",
-    "DESCRIPTIONS": ["本场战斗所有解密的基础格挡增加 #y", "。新构造的解密继承此成长。"]
+    "NAME": "解密",
+    "DESCRIPTIONS": ["当前的解密数值为 #y", " 。"]
   },
   "Ptilopsis:StaticPulsePower": {
     "NAME": "静态脉冲",
@@ -86,6 +86,13 @@
       " 次，不移除线程。",
       "回合结束时，触发最左、最右线程的析构效果各 #b",
       " 次，不移除线程。仅有 1 个时，次数翻倍。"
+    ]
+  },
+  "Ptilopsis:HoolheyakPower": {
+    "NAME": "霍尔海雅",
+    "DESCRIPTIONS": [
+      "本回合结束时，所有线程的回合结束效果额外触发 #b",
+      " 次。"
     ]
   }
 }

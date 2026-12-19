@@ -13,6 +13,7 @@ public class ExtremeDataConstruction extends AbstractPtilopsisCard {
 
     public ExtremeDataConstruction() {
         super(ID, 1, CardType.POWER, CardRarity.UNCOMMON, CardTarget.SELF);
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
         this.magicNumber = this.baseMagicNumber = 1;
     }
 

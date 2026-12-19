@@ -10,7 +10,7 @@ public class DistributedStrike extends AbstractPtilopsisCard {
 
     public DistributedStrike() {
         super(ID, 2, CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 6;
+        this.damage = this.baseDamage = 3;
         this.magicNumber = this.baseMagicNumber = 1;
     }
 
@@ -43,7 +43,7 @@ public class DistributedStrike extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(2);
+            upgradeDamage(1);
         }
     }
 }

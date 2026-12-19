@@ -14,8 +14,8 @@
   },
   "Ptilopsis:ClockSync": {
     "NAME": "时钟同步",
-    "DESCRIPTION": "获得 !Ptilopsis:M! 点 集中 。 NL 每当你 ptilopsis:构造 1 个固定 ptilopsis:线程 ，获得 #y3 点 格挡 。",
-    "UPGRADE_DESCRIPTION": "获得 !Ptilopsis:M! 点 集中 。 NL 每当你 ptilopsis:构造 1 个固定 ptilopsis:线程 ，获得 #y4 点 格挡 。"
+    "DESCRIPTION": "获得 !Ptilopsis:M! 点 集中 。 NL 每当你 ptilopsis:构造 1 个固定 ptilopsis:线程 ，获得 1 点 格挡 。",
+    "UPGRADE_DESCRIPTION": "获得 !Ptilopsis:M! 点 集中 。 NL 每当你 ptilopsis:构造 1 个固定 ptilopsis:线程 ，获得 2 点 格挡 。"
   },
   "Ptilopsis:BigConstant": {
     "NAME": "大常数",
@@ -66,7 +66,7 @@
   },
   "Ptilopsis:BubbleSort": {
     "NAME": "冒泡排序",
-    "DESCRIPTION": "将抽牌堆顶 !Ptilopsis:M! 张牌按费用升序排列（低费优先抽取）。 NL 造成 !Ptilopsis:D! 点伤害。该区间每个原有 ptilopsis:逆序对 使本次基础伤害增加 2。"
+    "DESCRIPTION": "将抽牌堆顶 !Ptilopsis:M! 张牌按费用升序排列（低费优先抽取）。 NL 造成 !Ptilopsis:D! 点伤害。该区间每个原有 ptilopsis:逆序对 使本次基础伤害增加 1。"
   },
   "Ptilopsis:MonotonicStack": {
     "NAME": "单调栈",
@@ -163,8 +163,8 @@
   },
   "Ptilopsis:Saria": {
     "NAME": "塞雷娅",
-    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害 3 次。 NL ptilopsis:击晕 目标。 NL ptilopsis:构造 1 个 ptilopsis:钙质化 ptilopsis:线程 。",
-    "UPGRADE_DESCRIPTION": "造成 !Ptilopsis:D! 点伤害 3 次。 NL ptilopsis:击晕 目标。 NL ptilopsis:构造 1 个 ptilopsis:钙质化+ ptilopsis:线程 。"
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害 3 次。 NL ptilopsis:击晕 目标。 NL ptilopsis:构造 1 个 ptilopsis:钙质化 ptilopsis:线程 。 NL 消耗 。",
+    "UPGRADE_DESCRIPTION": "造成 !Ptilopsis:D! 点伤害 3 次。 NL ptilopsis:击晕 目标。 NL ptilopsis:构造 1 个 ptilopsis:钙质化+ ptilopsis:线程 。 NL 消耗 。"
   },
   "Ptilopsis:Ifrit": {
     "NAME": "伊芙利特",
@@ -201,11 +201,11 @@
   },
   "Ptilopsis:Astgenne": {
     "NAME": "星源",
-    "DESCRIPTION": "对所有敌人造成 2 次 !Ptilopsis:D! 点伤害。 NL 每个固定 ptilopsis:线程 使每段基础伤害增加 !Ptilopsis:M! 。"
+    "DESCRIPTION": "对所有敌人造成 2 次 !Ptilopsis:D! 点伤害。 NL 给予所有敌人 !Ptilopsis:M! 层 ptilopsis:缓慢 。"
   },
   "Ptilopsis:Hoolheyak": {
     "NAME": "霍尔海雅",
-    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 触发所有 ptilopsis:线程 的回合结束效果 !Ptilopsis:M! 次。"
+    "DESCRIPTION": "对所有敌人造成 !Ptilopsis:D! 点伤害。 NL 本回合结束时，所有 ptilopsis:线程 的回合结束效果额外触发 !Ptilopsis:M! 次。 NL 结束你的回合。"
   },
   "Ptilopsis:Nasti": {
     "NAME": "娜斯提",
@@ -213,7 +213,7 @@
   },
   "Ptilopsis:RpPlusPlus": {
     "NAME": "RP++",
-    "DESCRIPTION": "抽 1 张牌。 NL 对目标造成等同于所抽牌当前费用 !Ptilopsis:M! 倍的伤害。 NL X 费和无法打出的牌计为 0 费。"
+    "DESCRIPTION": "抽 1 张牌。 NL 对所有敌人造成等同于所抽牌原始费用 !Ptilopsis:M! 倍的伤害。 NL X 费和无法打出的牌计为 0 费。"
   },
   "Ptilopsis:Kristen": {
     "NAME": "克里斯滕",
@@ -231,7 +231,7 @@
     "NAME": "钙质化",
     "DESCRIPTION": "获得 !Ptilopsis:B! 点 格挡 。",
     "EXTENDED_DESCRIPTION": [
-      "常驻：每次获得 格挡 时，额外获得 1 点。"
+      "常驻：每次获得格挡时，额外获得 1 点。"
     ]
   },
   "Ptilopsis:CalcificationRelease": {
@@ -244,8 +244,8 @@
   },
   "Ptilopsis:MedicalInstruction": {
     "NAME": "医者·典训",
-    "DESCRIPTION": "给予 !Ptilopsis:M! 层 易伤 ，造成 !Ptilopsis:D! 点伤害。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL ptilopsis:函数 ：对所有敌人造成 #y3 点伤害。 NL ptilopsis:析构 ：对所有敌人造成 #y6 点伤害。",
-    "UPGRADE_DESCRIPTION": "给予 !Ptilopsis:M! 层 易伤 ，造成 !Ptilopsis:D! 点伤害。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL ptilopsis:函数 ：对所有敌人造成 #y4 点伤害。 NL ptilopsis:析构 ：对所有敌人造成 #y8 点伤害。"
+    "DESCRIPTION": "给予 !Ptilopsis:M! 层 易伤 ，造成 !Ptilopsis:D! 点伤害。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL ptilopsis:函数 ：对所有敌人造成 3 点基础伤害。 NL ptilopsis:析构 ：对所有敌人造成 6 点基础伤害。",
+    "UPGRADE_DESCRIPTION": "给予 !Ptilopsis:M! 层 易伤 ，造成 !Ptilopsis:D! 点伤害。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL ptilopsis:函数 ：对所有敌人造成 4 点基础伤害。 NL ptilopsis:析构 ：对所有敌人造成 8 点基础伤害。"
   },
   "Ptilopsis:MedicalPulse": {
     "NAME": "诊疗脉冲",
@@ -264,7 +264,7 @@
     "DESCRIPTION": "获得 [E] 。 NL 抽 1 张牌。"
   },
   "Ptilopsis:NeuralStrike": {
-    "NAME": "神经冲击",
+    "NAME": "打击",
     "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。"
   },
   "Ptilopsis:BloodBrainBarrier": {
@@ -289,7 +289,7 @@
     "DESCRIPTION": "保留 。 NL 抽 !Ptilopsis:M! 张牌。 NL 将 1 张本牌的复制品加入手牌。"
   },
   "Ptilopsis:MemoryGuard": {
-    "NAME": "记忆防线",
+    "NAME": "防御",
     "DESCRIPTION": "获得 !Ptilopsis:B! 点 格挡 。"
   },
   "Ptilopsis:BootThread": {
@@ -302,8 +302,8 @@
   },
   "Ptilopsis:WakeRoutine": {
     "NAME": "昼夜节律",
-    "DESCRIPTION": "抽 1 张牌。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL 回合开始时，抽 1 张牌。 NL ptilopsis:析构 ：获得 [E] 并抽 1 张牌。",
-    "UPGRADE_DESCRIPTION": "固有 。 NL 抽 1 张牌。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL 回合开始时，抽 1 张牌。 NL ptilopsis:析构 ：获得 [E] 并抽 1 张牌。"
+    "DESCRIPTION": "抽 1 张牌。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL ptilopsis:函数 ：回合开始时，抽 1 张牌。 NL ptilopsis:析构 ：获得 [E] 并抽 1 张牌。",
+    "UPGRADE_DESCRIPTION": "固有 。 NL 抽 1 张牌。 NL ptilopsis:构造 1 个固定 ptilopsis:线程 。 NL ptilopsis:函数 ：回合开始时，抽 1 张牌。 NL ptilopsis:析构 ：获得 [E] 并抽 1 张牌。"
   },
   "Ptilopsis:CacheRefresh": {
     "NAME": "缓存刷新",
@@ -332,7 +332,7 @@
     "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 给予 !Ptilopsis:T! 层 ptilopsis:主定理 。"
   },
   "Ptilopsis:CoroutineYield": {
-    "NAME": "脉冲分泌",
+    "NAME": "析构广播",
     "DESCRIPTION": "消耗 。 NL 触发所有 ptilopsis:线程 的 ptilopsis:析构 效果 1 次。"
   },
   "Ptilopsis:ProtocolConcurrency": {
@@ -394,8 +394,8 @@
   },
   "Ptilopsis:Deadlock": {
     "NAME": "死锁",
-    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 给予 !Ptilopsis:M! 层 虚弱 和 !Ptilopsis:M! 层 易伤 。 NL 若目标意图攻击，使其本回合失去 #y4 点 力量 。",
-    "UPGRADE_DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 给予 !Ptilopsis:M! 层 虚弱 和 !Ptilopsis:M! 层 易伤 。 NL 若目标意图攻击，使其本回合失去 #y6 点 力量 。"
+    "DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 给予 !Ptilopsis:M! 层 虚弱 和 !Ptilopsis:M! 层 易伤 。 NL 若目标意图攻击，使其本回合失去 4 点 力量 。",
+    "UPGRADE_DESCRIPTION": "造成 !Ptilopsis:D! 点伤害。 NL 给予 !Ptilopsis:M! 层 虚弱 和 !Ptilopsis:M! 层 易伤 。 NL 若目标意图攻击，使其本回合失去 6 点 力量 。"
   },
   "Ptilopsis:ColdBoot": {
     "NAME": "冷启动",

@@ -12,7 +12,8 @@ public class BranchPruning extends AbstractPtilopsisCard {
 
     public BranchPruning() {
         super(ID, 1, CardType.ATTACK, CardRarity.COMMON, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 7;
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
+        this.damage = this.baseDamage = 3;
     }
 
     @Override
@@ -43,7 +44,7 @@ public class BranchPruning extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(3);
+            upgradeDamage(2);
         }
     }
 }

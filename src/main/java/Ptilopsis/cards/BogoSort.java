@@ -15,6 +15,7 @@ public class BogoSort extends AbstractPtilopsisCard {
 
     public BogoSort() {
         super(ID, 2, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.ALL_ENEMY);
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
         this.exhaust = true;
     }
 

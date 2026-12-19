@@ -11,7 +11,7 @@ public class Offline extends AbstractPtilopsisCard {
     public Offline() {
         super(ID, 2, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.SELF);
         this.magicNumber = this.baseMagicNumber = 2;
-        this.block = this.baseBlock = 4;
+        this.block = this.baseBlock = 2;
     }
 
     @Override

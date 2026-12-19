@@ -177,7 +177,7 @@ final class ThreadExpansionTest {
     private static void testOverload(AbstractPlayer player) {
         reset(player, 3);
         EmergencyOverload card = new EmergencyOverload();
-        check(card.cost == 1 && card.exhaust && card.baseBlock == 15
+        check(card.cost == 1 && card.exhaust && card.baseBlock == 7
                 && card.rarity == AbstractCard.CardRarity.UNCOMMON, "Emergency Overload base settings");
         card.use(player, null);
         drainActions();
@@ -186,29 +186,29 @@ final class ThreadExpansionTest {
         AbstractCard guard = AbstractDungeon.actionManager.cardQueue.remove(0).card;
         guard.applyPowers();
         guard.use(player, null);
-        assertBlock(30, 2);
+        assertBlock(14, 2);
         player.powers.add(new DexterityPower(player, 2));
         guard.applyPowers();
         guard.use(player, null);
-        assertBlock(34, 2);
+        assertBlock(18, 2);
         player.powers.clear();
 
         AbstractMonster excluded = AbstractDungeon.getMonsters().monsters.get(1);
         excluded.halfDead = true;
         guard.applyPowers();
         guard.use(player, null);
-        assertBlock(15, 1);
+        assertBlock(7, 1);
         excluded.halfDead = false;
         card.upgrade();
-        check(card.baseBlock == 20 && card.cost == 1 && card.exhaust, "upgrade changes only block");
-        EmergencyOverloadThreadEffect effect = new EmergencyOverloadThreadEffect("overload+", 20);
+        check(card.baseBlock == 10 && card.cost == 1 && card.exhaust, "upgrade changes only block");
+        EmergencyOverloadThreadEffect effect = new EmergencyOverloadThreadEffect("overload+", 10);
         AbstractCard upgradedGuard = effect.makeConstructPreviewCards().get(0);
         upgradedGuard.applyPowers();
         upgradedGuard.use(player, null);
-        assertBlock(40, 2);
+        assertBlock(20, 2);
 
         String tip = new ThreadPreview(effect, false).makeTips(0).get(0).body;
-        check(tip.contains("#y20") && tip.contains("3rd card") && tip.contains("Draw 2 cards")
+        check(tip.contains("#y10") && tip.contains("3rd card") && tip.contains("Draw 2 cards")
                 && !tip.contains("At turn end"), "preview shows all phases with the correct event timing");
         check(AbstractDungeon.actionManager.cardQueue.isEmpty(), "preview has no combat side effects");
 

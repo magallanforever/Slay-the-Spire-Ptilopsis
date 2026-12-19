@@ -15,6 +15,7 @@ public class RecursiveSpread extends AbstractPtilopsisCard {
 
     public RecursiveSpread() {
         super(ID, 1, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.ENEMY);
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
         this.exhaust = true;
     }
 

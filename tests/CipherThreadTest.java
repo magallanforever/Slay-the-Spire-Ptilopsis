@@ -75,6 +75,11 @@ final class CipherThreadTest {
             resolve(player, enemy, 1, false);
             check(CipherGrowthPower.baseValue(player, Kind.ENCRYPTION) == 3
                     && CipherGrowthPower.baseValue(player, Kind.DECRYPTION) == 2, "shared but independent growth");
+            AbstractPower encPower = player.getPower(Kind.ENCRYPTION.powerId());
+            AbstractPower decPower = player.getPower(Kind.DECRYPTION.powerId());
+            check(encPower != null && encPower.amount == 3 && encPower.description.contains("3")
+                    && decPower != null && decPower.amount == 2 && decPower.description.contains("2"),
+                    "cipher buff stack count and tooltip display current value");
             check(hover.makeTips(0).get(0).body.contains("#y6"), "an already-open hover refreshes growing values");
 
             encryption.onDestruct(player);
@@ -189,7 +194,7 @@ final class CipherThreadTest {
                 if (upgraded) { card.upgrade(); }
                 card.calculateCardDamage(enemy);
                 card.use(player, enemy);
-                checkCollisionDamage(actions.remove(0), enemy, upgraded ? 8 : 6);
+                checkCollisionDamage(actions.remove(0), enemy, upgraded ? 4 : 3);
                 check(actions.size() == 1, "queue the first Encryption after the attack");
                 int activations = upgraded ? 2 : 1;
                 for (int i = 1; i <= activations; i++) {
@@ -232,8 +237,8 @@ final class CipherThreadTest {
         player.powers.clear();
         player.orbs.clear();
         AbstractDungeon.actionManager = new GameActionManager();
-        player.powers.add(new CipherGrowthPower(player, Kind.ENCRYPTION, 2));
-        player.powers.add(new CipherGrowthPower(player, Kind.DECRYPTION, 3));
+        player.powers.add(new CipherGrowthPower(player, Kind.ENCRYPTION, 3));
+        player.powers.add(new CipherGrowthPower(player, Kind.DECRYPTION, 4));
         CipherThreadEffect encryption = new CipherThreadEffect(Kind.ENCRYPTION, false);
         CipherThreadEffect decryption = new CipherThreadEffect(Kind.DECRYPTION, true);
         player.orbs.add(new ThreadOrb(false, encryption));
@@ -320,7 +325,7 @@ final class CipherThreadTest {
                 }
                 UltimateExploit card = new UltimateExploit();
                 if (upgraded) { card.upgrade(); card.upgrade(); }
-                int base = upgraded ? 10 : 7;
+                int base = upgraded ? 5 : 3;
                 check(card.cost == 2 && card.rarity == AbstractCard.CardRarity.UNCOMMON
                         && card.type == AbstractCard.CardType.ATTACK && !card.exhaust
                         && card.timesUpgraded == (upgraded ? 1 : 0), "Ultimate Exploit card properties");
@@ -590,7 +595,7 @@ final class CipherThreadTest {
                 "growth belongs to player combat state");
         // Apply the native add/stack contract without graphical power-application effects.
         AbstractPower existing = player.getPower(incoming.ID);
-        if (existing == null) { player.powers.add(incoming); }
+        if (existing == null) { player.powers.add(incoming); incoming.onInitialApplication(); }
         else { existing.stackPower(incoming.amount); existing.updateDescription(); }
     }
 

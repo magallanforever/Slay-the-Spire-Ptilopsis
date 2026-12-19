@@ -121,7 +121,7 @@ final class WhiteCardBatchTest {
         play(card);
         check(this.drawPile.getTopCard() == pivot && this.drawPile.refreshes == 0, "partition waits for the action queue");
         drainActions();
-        equal(7, this.enemy.lastDamage, "base Quick Sort hit");
+        equal(3, this.enemy.lastDamage, "base Quick Sort hit");
         check(this.drawPile.group.equals(Arrays.asList(unplayable, xCost, equal, fallback, pivot, discounted)),
                 "the whole pile partitions stably with discounted, fallback, X and unplayable costs");
         check(this.player.hand.group.equals(Arrays.asList(low)), "draw the first card moved above the pivot");
@@ -131,7 +131,7 @@ final class WhiteCardBatchTest {
         card.upgrade();
         play(card);
         drainActions();
-        equal(10, this.enemy.lastDamage, "upgraded Quick Sort hit");
+        equal(5, this.enemy.lastDamage, "upgraded Quick Sort hit");
         check(this.player.hand.isEmpty(), "Quick Sort can draw from two empty piles");
         this.player.discardPile.addToTop(low);
         play(card);
@@ -153,7 +153,7 @@ final class WhiteCardBatchTest {
         List<AbstractCard> originalOrder = new ArrayList<>(this.drawPile.group);
         card.applyPowers();
         card.calculateCardDamage(this.enemy);
-        equal(6, card.damage, "the pre-play preview excludes inversions");
+        equal(3, card.damage, "the pre-play preview excludes inversions");
         play(card);
         check(this.drawPile.group.equals(originalOrder), "preview and use leave the pile intact until settlement");
         this.player.powers.add(new StrengthPower(this.player, 3));
@@ -162,25 +162,25 @@ final class WhiteCardBatchTest {
         int hits = this.enemy.hits;
         drainActions();
         equal(hits + 1, this.enemy.hits, "Bubble Sort makes one hit");
-        equal(21, this.enemy.lastDamage, "(6 + 2 * 5 inversions + 3 Strength) * Weak * Vulnerable");
+        equal(12, this.enemy.lastDamage, "(3 + 1 * 5 inversions + 3 Strength) * Weak * Vulnerable");
         check(this.drawPile.group.equals(Arrays.asList(bottom, belowWindow, three, two, one, zero)),
                 "positions below the selected window stay fixed");
-        equal(6, card.baseDamage, "Bubble Sort restores base damage");
-        equal(6, card.damage, "Bubble Sort restores the preview damage");
+        equal(3, card.baseDamage, "Bubble Sort restores base damage");
+        equal(3, card.damage, "Bubble Sort restores the preview damage");
         check(!card.isDamageModified, "Bubble Sort restores the preview flag");
 
         this.player.powers.clear();
         this.enemy.powers.clear();
         play(card);
         drainActions();
-        equal(6, this.enemy.lastDamage, "zero inversions deals only the base damage");
+        equal(3, this.enemy.lastDamage, "zero inversions deals only the base damage");
 
         card.upgrade();
         setPile(pileCard(4, 4), pileCard(5, 5), three, two, one, zero);
         play(card);
         drainActions();
-        equal(10, this.enemy.lastDamage, "upgraded Bubble Sort counts the inversion across the extra 2 cards");
-        equal(8, card.baseDamage, "upgraded base damage is restored");
+        equal(5, this.enemy.lastDamage, "upgraded Bubble Sort counts the inversion across the extra 2 cards");
+        equal(4, card.baseDamage, "upgraded base damage is restored");
     }
 
     private void testMonotonicStack() {
@@ -194,14 +194,14 @@ final class WhiteCardBatchTest {
         setPile(fifth, fourth, third, second, first);
         play(card);
         drainActions();
-        equal(6, this.enemy.lastDamage, "base Monotonic Stack hit");
+        equal(3, this.enemy.lastDamage, "base Monotonic Stack hit");
         check(this.player.hand.group.equals(Arrays.asList(first, second, third)), "base draws 1 + 2, including ties");
 
         card.upgrade();
         setPile(fifth, fourth, third, second, first);
         play(card);
         drainActions();
-        equal(9, this.enemy.lastDamage, "upgraded Monotonic Stack hit");
+        equal(4, this.enemy.lastDamage, "upgraded Monotonic Stack hit");
         check(this.player.hand.group.equals(Arrays.asList(first, second, third, fourth)), "upgraded draws 1 + 3");
         check(this.drawPile.getTopCard() == fifth, "stop at the limit even if the next cost is high enough");
 
@@ -258,8 +258,8 @@ final class WhiteCardBatchTest {
         this.player.powers.add(new AsymmetricEncryptionPower(this.player));
         play(card);
         drainActions();
-        check(this.player.blockGains.equals(Arrays.asList(7, 1)), "base Checksum grants block and 1 direct Decryption");
-        equal(1, stacks(this.player, Kind.DECRYPTION.powerId()), "base Checksum grows Decryption once");
+        check(this.player.blockGains.equals(Arrays.asList(3, 1)), "base Checksum grants block and 1 direct Decryption");
+        equal(2, stacks(this.player, Kind.DECRYPTION.powerId()), "base Checksum sets Decryption value to 2");
         AbstractPower growth = this.player.getPower(Kind.DECRYPTION.powerId());
         this.player.powers.remove(growth);
         this.player.blockGains.clear();
@@ -268,9 +268,9 @@ final class WhiteCardBatchTest {
         card.upgrade();
         play(card);
         drainActions();
-        check(this.player.blockGains.equals(Arrays.asList(10, 1, 2)),
+        check(this.player.blockGains.equals(Arrays.asList(5, 1, 2)),
                 "upgraded Checksum grows between activations and ignores Focus and Asymmetric Encryption");
-        equal(2, stacks(this.player, Kind.DECRYPTION.powerId()), "upgraded Checksum grows Decryption twice");
+        equal(3, stacks(this.player, Kind.DECRYPTION.powerId()), "upgraded Checksum sets Decryption value to 3");
         equal(0, stacks(this.player, Kind.ENCRYPTION.powerId()), "Decryption leaves Encryption untouched");
         check(this.player.orbs.isEmpty() && AbstractDungeon.actionManager.cardQueue.isEmpty(),
                 "direct activation needs no thread and adds no card play");
@@ -292,7 +292,7 @@ final class WhiteCardBatchTest {
             shielded.powers.add(new ArtifactPower(shielded, 1));
             play(card);
             drainActions();
-            check(this.player.blockGains.equals(Arrays.asList(weak == 1 ? 7 : 10)), "Signal Jam grants block once");
+            check(this.player.blockGains.equals(Arrays.asList(weak == 1 ? 3 : 5)), "Signal Jam grants block once");
             equal(weak, stacks(this.enemy, WeakPower.POWER_ID), "Signal Jam Weak on the first enemy");
             equal(weak, stacks(other, WeakPower.POWER_ID), "Signal Jam Weak on the second enemy");
             equal(0, stacks(shielded, WeakPower.POWER_ID), "Artifact negates Weak");

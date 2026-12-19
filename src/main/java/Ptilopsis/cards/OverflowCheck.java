@@ -9,7 +9,8 @@ public class OverflowCheck extends AbstractPtilopsisCard {
 
     public OverflowCheck() {
         super(ID, 2, CardType.SKILL, CardRarity.COMMON, CardTarget.ENEMY);
-        this.block = this.baseBlock = 14;
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
+        this.block = this.baseBlock = 7;
         this.magicNumber = this.baseMagicNumber = 8;
     }
 
@@ -23,7 +24,7 @@ public class OverflowCheck extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeBlock(3);
+            upgradeBlock(1);
             upgradeMagicNumber(2);
         }
     }

@@ -8,7 +8,7 @@
     <groupId>Ptilopsis</groupId>
     <!-- 改成你需要的名称 -->
     <artifactId>Ptilopsis</artifactId>
-    <version>0.0.1</version>
+    <version>0.1.0</version>
     <packaging>jar</packaging>
 
     <!-- 改成你需要的名称 -->

@@ -12,7 +12,8 @@ public class BubbleSort extends AbstractPtilopsisCard {
 
     public BubbleSort() {
         super(ID, 1, CardType.ATTACK, CardRarity.COMMON, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 6;
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
+        this.damage = this.baseDamage = 3;
         this.magicNumber = this.baseMagicNumber = 4;
     }
 
@@ -38,7 +39,7 @@ public class BubbleSort extends AbstractPtilopsisCard {
         int previewDamage = this.damage;
         boolean previewModified = this.isDamageModified;
         try {
-            this.baseDamage = (int) Math.min(Integer.MAX_VALUE, previewBase + 2L * inversions);
+            this.baseDamage = (int) Math.min(Integer.MAX_VALUE, previewBase + (long) inversions);
             calculateCardDamage(monster);
             return this.damage;
         } finally {
@@ -52,7 +53,7 @@ public class BubbleSort extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(2);
+            upgradeDamage(1);
             upgradeMagicNumber(2);
         }
     }

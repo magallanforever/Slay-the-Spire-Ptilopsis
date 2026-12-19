@@ -60,7 +60,7 @@ final class CommonCardBatchTest {
     private static void testSqrtDecomposition(AbstractPlayer player, AbstractMonster first,
             AbstractMonster second, AbstractMonster third) {
         SqrtDecomposition card = new SqrtDecomposition();
-        check(card.baseDamage == 12 && card.baseMagicNumber == 7
+        check(card.baseDamage == 6 && card.baseMagicNumber == 3
                 && card.target == AbstractCard.CardTarget.ALL_ENEMY, "base Sqrt Decomposition settings");
         player.powers.add(new StrengthPower(player, 2));
         player.powers.add(new WeakPower(player, 1, false));
@@ -68,12 +68,12 @@ final class CommonCardBatchTest {
 
         first.isEscaping = true;
         card.applyPowers();
-        check(card.multiDamage != null && card.magicNumber == 10 && card.isMagicNumberModified,
+        check(card.multiDamage != null && card.magicNumber == 5 && card.isMagicNumberModified,
                 "multi-enemy display uses the first living enemy with Vulnerable");
         card.calculateCardDamage(third);
-        check(card.magicNumber == 6 && card.multiDamage[1] == 10 && card.multiDamage[2] == 6,
+        check(card.magicNumber == 3 && card.multiDamage[1] == 5 && card.multiDamage[2] == 3,
                 "multi-enemy damage applies Strength, Weak, and individual Vulnerable");
-        check(card.baseDamage == 12 && card.baseMagicNumber == 7, "AoE calculations preserve both base values");
+        check(card.baseDamage == 6 && card.baseMagicNumber == 3, "AoE calculations preserve both base values");
         card.use(player, null);
         check(actions().size() == 1 && actions().get(0) instanceof DamageAllEnemiesAction,
                 "multi-enemy play queues one native area attack");
@@ -83,26 +83,26 @@ final class CommonCardBatchTest {
         first.halfDead = true;
         third.currentHealth = 0;
         card.applyPowers();
-        check(card.multiDamage == null && card.damage == 15
-                && card.magicNumber == 7, "single-enemy preview excludes half-dead and zero-HP enemies");
+        check(card.multiDamage == null && card.damage == 9
+                && card.magicNumber == 3, "single-enemy preview excludes half-dead and zero-HP enemies");
         card.calculateCardDamage(first);
-        check(card.damage == 15, "single-enemy calculation selects the actual survivor");
+        check(card.damage == 9, "single-enemy calculation selects the actual survivor");
         card.use(player, null);
-        assertDamage(second, 15);
-        check(Arrays.equals(queued, new int[] {6, 10, 6}), "queued AoE uses its own damage snapshot");
+        assertDamage(second, 9);
+        check(Arrays.equals(queued, new int[] {3, 5, 3}), "queued AoE uses its own damage snapshot");
 
         card.upgrade();
         card.upgrade();
         card.calculateCardDamage(null);
-        check(card.timesUpgraded == 1 && card.baseDamage == 16 && card.baseMagicNumber == 10
-                && card.damage == 20, "upgraded single hit uses 16 base damage");
+        check(card.timesUpgraded == 1 && card.baseDamage == 8 && card.baseMagicNumber == 5
+                && card.damage == 11, "upgraded single hit uses 8 base damage");
         card.use(player, null);
-        assertDamage(second, 20);
+        assertDamage(second, 11);
         third.currentHealth = third.maxHealth;
         card.use(player, null);
         queued = ReflectionHacks.getPrivate(actions().remove(0), DamageAllEnemiesAction.class, "damage");
-        check(queued[1] == 13 && queued[2] == 9 && card.baseDamage == 16,
-                "upgraded area hit uses 10 base damage per enemy");
+        check(queued[1] == 7 && queued[2] == 5 && card.baseDamage == 8,
+                "upgraded area hit uses 5 base damage per enemy");
 
         second.isDying = true;
         third.currentHealth = 0;
@@ -124,27 +124,27 @@ final class CommonCardBatchTest {
         theorem.amount = 5;
         first.powers.add(theorem);
         card.calculateCardDamage(first);
-        check(card.damage == 12 && card.isDamageModified && card.baseDamage == 7,
+        check(card.damage == 8 && card.isDamageModified && card.baseDamage == 3,
                 "Theorem contributes to the preview without changing base damage");
 
         player.powers.add(new StrengthPower(player, 2));
         player.powers.add(new WeakPower(player, 1, false));
         first.powers.add(new VulnerablePower(first, 1, false));
         card.calculateCardDamage(first);
-        check(card.damage == 15 && card.baseDamage == 7, "stack bonus precedes native damage modifiers");
+        check(card.damage == 11 && card.baseDamage == 3, "stack bonus precedes native damage modifiers");
         theorem.amount = 3;
         card.calculateCardDamage(first);
-        check(card.damage == 13, "the same target's preview reflects changed stacks");
+        check(card.damage == 9, "the same target's preview reflects changed stacks");
         card.use(player, first);
-        assertDamage(first, 13);
+        assertDamage(first, 9);
         card.calculateCardDamage(second);
-        check(card.damage == 6, "switching targets discards the previous stack bonus");
+        check(card.damage == 3, "switching targets discards the previous stack bonus");
         theorem.amount = 0;
         card.upgrade();
         card.calculateCardDamage(first);
-        check(card.baseDamage == 10 && card.damage == 13, "upgraded attack ignores zero stacks");
+        check(card.baseDamage == 5 && card.damage == 7, "upgraded attack ignores zero stacks");
         card.use(player, first);
-        assertDamage(first, 13);
+        assertDamage(first, 7);
         first.powers.clear();
         player.powers.clear();
     }
@@ -167,17 +167,17 @@ final class CommonCardBatchTest {
 
         HardwareInterrupt interrupt = new HardwareInterrupt();
         interrupt.use(player, enemy);
-        assertDamage(enemy, 7);
+        assertDamage(enemy, 3);
         updateNextAction();
         check(leftFunction.effects == 1 && leftFunction.destructs == 0 && rightFunction.effects == 0
                 && player.orbs.equals(Arrays.asList(emptyMutable, right, left, emptySlot)),
                 "Hardware Interrupt fires only the leftmost effect and keeps the orb");
         interrupt.upgrade();
-        check(interrupt.baseDamage == 10, "upgraded Hardware Interrupt damage");
+        check(interrupt.baseDamage == 5, "upgraded Hardware Interrupt damage");
 
         ContextSwitch contextSwitch = new ContextSwitch();
         contextSwitch.use(player, enemy);
-        assertDamage(enemy, 4);
+        assertDamage(enemy, 2);
         updateNextAction();
         assertDraw();
         check(player.orbs.equals(Arrays.asList(left, emptyMutable, right, emptySlot))
@@ -188,7 +188,7 @@ final class CommonCardBatchTest {
                 && leftFunction.constructs == 0 && rightFunction.constructs == 0,
                 "rotation never calls either lifecycle hook");
         contextSwitch.upgrade();
-        check(contextSwitch.baseDamage == 7 && contextSwitch.cost == 0, "upgraded Context Switch settings");
+        check(contextSwitch.baseDamage == 3 && contextSwitch.cost == 0, "upgraded Context Switch settings");
 
         GarbageCollection garbage = new GarbageCollection();
         garbage.use(player, null);

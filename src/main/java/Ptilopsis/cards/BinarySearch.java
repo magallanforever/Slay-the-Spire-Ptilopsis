@@ -13,7 +13,8 @@ public class BinarySearch extends AbstractPtilopsisCard {
 
     public BinarySearch() {
         super(ID, 1, CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ENEMY);
-        this.damage = this.baseDamage = 8;
+        this.tags.add(PtilopsisCardTags.ALGORITHM);
+        this.damage = this.baseDamage = 4;
     }
 
     @Override
@@ -42,7 +43,7 @@ public class BinarySearch extends AbstractPtilopsisCard {
     public void upgrade() {
         if (!this.upgraded) {
             upgradeName();
-            upgradeDamage(3);
+            upgradeDamage(1);
         }
     }
 }

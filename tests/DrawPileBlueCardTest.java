@@ -90,19 +90,19 @@ public final class DrawPileBlueCardTest {
     private void testQuickSelect(AbstractRoom nextRoom) {
         QuickSelect card = new QuickSelect();
         checkCard(card, 1, AbstractCard.CardType.SKILL, AbstractCard.CardTarget.SELF);
-        check(card.exhaust && card.baseBlock == 6, "Quick Select exhausts and has 6 base Block");
+        check(card.exhaust && card.baseBlock == 3, "Quick Select exhausts and has 3 base Block");
         combat.queue(card);
         combat.drain();
-        check(player.currentBlock == 6 && grid.opens == 0 && pile.isEmpty(), "empty pile skips selection");
+        check(player.currentBlock == 3 && grid.opens == 0 && pile.isEmpty(), "empty pile skips selection");
 
         card.upgrade();
-        check(card.exhaust && card.cost == 0 && card.baseBlock == 9, "upgraded Quick Select costs 0 and exhausts");
+        check(card.exhaust && card.cost == 0 && card.baseBlock == 4, "upgraded Quick Select costs 0 and exhausts");
         player.currentBlock = 0;
         AbstractCard top = pileCard(0);
         pile.addToTop(top);
         combat.queue(card);
         combat.drain();
-        check(player.currentBlock == 9 && grid.opens == 0 && pile.size() == 1 && pile.getTopCard() == top,
+        check(player.currentBlock == 4 && grid.opens == 0 && pile.size() == 1 && pile.getTopCard() == top,
                 "one card stays on top without a grid");
 
         AbstractCard selected = new Magallan();
@@ -164,7 +164,7 @@ public final class DrawPileBlueCardTest {
         combat.resolveNext();
         AbstractGameAction choice = actions.get(0);
         choice.update();
-        check(player.currentBlock == 9 && AbstractDungeon.isScreenUp, "Block resolves before the choice");
+        check(player.currentBlock == 4 && AbstractDungeon.isScreenUp, "Block resolves before the choice");
         return choice;
     }
 
@@ -238,7 +238,7 @@ public final class DrawPileBlueCardTest {
         combat.queue(card);
         combat.drain();
         AbstractPower cache = player.getPower(SortedCachePower.POWER_ID);
-        check(cache instanceof SortedCachePower && cache.amount == 8, "apply 8 Block per turn");
+        check(cache instanceof SortedCachePower && cache.amount == 4, "apply 4 Block per turn");
         cache.atEndOfTurnPreEndTurnCards(true);
         check(actions.isEmpty(), "empty pile gives no rewards");
         AbstractCard expensive = pileCard(12);
@@ -250,23 +250,23 @@ public final class DrawPileBlueCardTest {
         check(actions.isEmpty(), "enemy turns never trigger Sorted Cache");
         player.powers.add(new DexterityPower(player, 9));
         player.powers.add(new FrailPower(player, 1, false));
-        checkRewards(cache, 8, 1);
+        checkRewards(cache, 4, 1);
 
         card.upgrade();
-        check(card.cost == 1 && card.magicNumber == 12, "Sorted Cache upgrades to 12 without changing cost");
+        check(card.cost == 1 && card.magicNumber == 6, "Sorted Cache upgrades to 6 without changing cost");
         combat.queue(card);
         combat.drain();
-        check(player.getPower(SortedCachePower.POWER_ID) == cache && cache.amount == 20
-                && cache.description.contains("#y20 ") && cache.description.contains("#y2 "),
+        check(player.getPower(SortedCachePower.POWER_ID) == cache && cache.amount == 10
+                && cache.description.contains("#y10 ") && cache.description.contains("#y2 "),
                 "base and upgraded applications share one power with both totals");
-        checkRewards(cache, 20, 2);
+        checkRewards(cache, 10, 2);
 
         player.powers.remove(cache);
         pile.clear();
         pile.addToTop(expensive);
         combat.queue(card);
         combat.drain();
-        checkRewards(player.getPower(SortedCachePower.POWER_ID), 12, 1);
+        checkRewards(player.getPower(SortedCachePower.POWER_ID), 6, 1);
     }
 
     private void checkRewards(AbstractPower cache, int block, int energy) {
